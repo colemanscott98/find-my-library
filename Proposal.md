@@ -1,5 +1,34 @@
 # Find My Library
 
+## Problem Statement
+
+Outdoor libraries have been a way that people in a community can exchange, donate, or find new books in a specified location for free. Not all outdoor libraries have a wide variety of books and might need some kind of way to know what books are in said library. This can make it difficult for someone looking for a specific kind of books or if they wanted to donate a collection it could be hard not knowing how filled the libraries currently are. 
+
+## Technical Solution
+
+Create an application that displays nearby outdoor libraries and lets users donate and checkout books from them.
+
+### Scenario Mary
+
+Mary lives in a nice suburb but there are no libraries nearby and she want to pick up something random to read. She uses Find My Library to see what outdoor libraries are near her and what books they have. She sees a book she finds interesting, using the app finds the nearby outdoor library and checkout out the book she saw, then goes home and enjoys her new reading experience. 
+
+### Scenario Michael
+
+Michael is an avid reader of many books, but lately many of the books he read in the past are taking up space and collecting dust. He looks on the outdoor library app and see what outdoor libraries are in need of some books and goes around making donations to some outdoor locations. 
+
+## Glossary
+
+- Outdoor Library
+    - An outdoor library that has a collection of books that users can donate or checkout.
+- User
+    - A reader or someone looking to read a book from a outdoor library.
+- Admin
+    - A user with an administration role. They have more resposibilities and powers than users. All admins are users but not all usres are admins.
+- Checkout
+    - Removal of a book from an outdoor library by a user.
+- Donate
+    - The addition of a book to an outdoor library by a user.          
+
 ## High-level Requirements
 
 User is a outdoor library patron or admin.
@@ -22,18 +51,16 @@ User is a outdoor library patron or admin.
 
 ### Data
 
-- **UserId**: name that identifies where the panel is installed.
-- **Name**: name that identifies where the panel is installed.
+- **UserId**: Unique Id for the library.
+- **Name**: Name of library.
 - **Address**: determines if the panel is installed with sun-tracking hardware.
-- **Latitude**: determines if the panel is installed with sun-tracking hardware.
-- **Longitude**: determines if the panel is installed with sun-tracking hardware.
-- **libraryBooks**: Books that are present in teh libary
-
-
+- **Latitude**: used to help find axact location of library.
+- **Longitude**:  used to help find axact location of library.
+- **libraryBooks**: Books that are present in teh libary.
 
 ### Validation
 
-- **UserId**: name that identifies where the panel is installed.
+- **UserId**: Required.
 - **Name**: Required.
 - **Address**: Required.
 - **Latitude**: Required.
@@ -44,37 +71,37 @@ User is a outdoor library patron or admin.
 
 ### Data
 
-- **Username**: name that identifies where the panel is installed.
-- **Password**: determines if the panel is installed with sun-tracking hardware.
-- **Email**: determines if the panel is installed with sun-tracking hardware.
+- **UserId**: unique identifier for the user.
+- **Username**: name that identifies the user.
+- **Password**: user password.
+- **Email**: email of teh user, can be used for identification.
 - **Disabled**: determines if the user is disabled or not.
-- **Roles**: determines if the panel is installed with sun-tracking hardware.
-- **Checkouts**: determines if the panel is installed with sun-tracking hardware.
-- **Donations**: determines if the panel is installed with sun-tracking hardware.
-
-
+- **Roles**: determines what role the user is.
+- **Checkouts**: show list of checkouts the user has done.
+- **Donations**: show list of donations the user has done.
 
 ### Validation
 
-- **Username**: name that identifies where the panel is installed.
-- **Password**: determines if the panel is installed with sun-tracking hardware.
-- **Email**: determines if the panel is installed with sun-tracking hardware.
-- **Disabled**: determines if the user is disabled or not.
-- **Roles**: determines if the panel is installed with sun-tracking hardware.
-- **Checkouts**: determines if the panel is installed with sun-tracking hardware.
-- **Donations**: determines if the panel is installed with sun-tracking hardware.
+- **UserId**: required.
+- **Username**: required.
+- **Password**: required.
+- **Email**: required.
+- **Disabled**: required.
+- **Roles**: required.
+- **Checkouts**: can be empty.
+- **Donations**: can be empty.
 
 ## Book
 
 ### Data
 
-- **BookId**: Unique id for book.
-- **Title**: String title of the book.
-- **Author**: Author.
-- **Publisher**: determines if the panel is installed with sun-tracking hardware.
-- **PublishYear**: determines if the panel is installed with sun-tracking hardware.
-- **Genre**: determines if the panel is installed with sun-tracking hardware.
-- **Description**: determines if the panel is installed with sun-tracking hardware.
+- **BookId**: unique id for book.
+- **Title**: title of the book.
+- **Author**: name of the person who wrote the book.
+- **Publisher**: publisher of the book.
+- **PublishYear**: the year the book was published.
+- **Genre**: the subject of the book.
+- **Description**: a summary of the book.
 
 
 ### Validation
@@ -89,14 +116,11 @@ User is a outdoor library patron or admin.
 
 ## Technical Requirements
 
-- Three layer architecture
-- Data stored in a delimited file.
-- Repositories should throw a custom exception, never file-specific exceptions.
-- Repository and service classes must be fully tested with both negative and positive cases. Do not use your "production" data file to test your repository.
+- React project
 
 ## Package/Class Overview
 
-    ```
+```
 ├───client
 |   | index.html
 |   | main.js
@@ -157,7 +181,7 @@ User is a outdoor library patron or admin.
                         │        LibraryServiceTest.java           -- LibraryService tests
                         │        UserServiceTest.java           -- UserService tests
 
-    ```
+```
 
 ## Class Details
 

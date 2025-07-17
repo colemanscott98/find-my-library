@@ -122,14 +122,14 @@ User is a outdoor library patron or admin.
 
 ```
 ├───client
-|   | index.html
-|   | main.js
-|   | README.md
+|     index.html
+|     main.js
+|     README.md
 ├───server
     ├───sql
-    |   | library-schema-prod.sql
-    |   | library-schema-test.sql
-    ├───src
+    |            library-schema-prod.sql
+    |            library-schema-test.sql
+    └───src
         ├───main
         │   └───java
         │       └───learn
@@ -137,6 +137,12 @@ User is a outdoor library patron or admin.
         │               │   App.java                      -- app entry point
         │               │
         │               ├───data
+        |               |    └───mappers
+        |               |           BookMapper.java  -- mapper for book 
+        |               |           LibraryMapper.java     -- mapper for library
+        |               |           UserMapper.java     -- mapper for user 
+        |               | 
+        |               | 
         │               │       DataException.java        -- data layer custom exception
         │               │       BookJdbcTemplateRepository.java  -- concrete repository
         │               │       BookRepository.java      -- repository interface
@@ -154,8 +160,8 @@ User is a outdoor library patron or admin.
         │               │       UserService.java         -- panel validation/rules
         │               │
         │               ├───models
-        │               │       Book.java             -- enum representing the 5 materials
-        │               │       Library.java                -- library model
+        │               │       Book.java             -- book model
+        │               │       Library.java           -- library model
         │               │       User.java             -- user model
         │               │       Status.java             -- enum representing status 
         │               │
@@ -173,20 +179,21 @@ User is a outdoor library patron or admin.
                         │       BookControllerTest.java     -- BookController test
                         │       UserControllerTest.java     -- UserController test
                         ├───data
-                        │       BookJdbcTemplateTest.java    -- PanelFileRepository tests
-                        │       PanelRepositoryTestDouble.java  -- helps tests the service, implements PanelRepository
+                        │       BookJdbcTemplateTest.java    -- BookJdbcTemplateTest tests
+                        │       LibraryJdbcTemplateTest.java    -- LibraryJdbcTemplateTest tests
+                        │       UserJdbcTemplateTest.java    -- UserJdbcTemplateTest tests
                         │
-                        ├───domain
-                        │        BookServiceTest.java           -- BookService tests
-                        │        LibraryServiceTest.java           -- LibraryService tests
-                        │        UserServiceTest.java           -- UserService tests
+                        └───domain
+                                 BookServiceTest.java           -- BookService tests
+                                 LibraryServiceTest.java           -- LibraryService tests
+                                 UserServiceTest.java           -- UserService tests
 
 ```
 
 ## Class Details
 
 ### App
-- `public static void main(String[])` -- instantiate all required classes with valid arguments, dependency injection. run controller
+- `public static void main(String[])` -- instantiate all required classes with valid arguments, dependency injection.
 
 ### data.DataException
 
@@ -194,19 +201,33 @@ Custom data layer exception.
 
 - `public DataException(String, Throwable)` -- constructor, Throwable arg is the root cause exception
 
-### data.PanelFileRepository
+### data.BookJdbcTemplate
 - `private String filePath`
-- `public List<Panel> findBySection(String)` -- finds all Panels in a section, uses the private `findAll` method
-- `public Panel add(Panel)` -- create a Panel
-- `public boolean update(Panel)` -- update a Panel
-- `public boolean deleteById(int)` -- delete a Panel by its id
-- `private List<Panel> findAll()` -- finds all Panels in the data source (file), does not need to be public
-- `private String serialize(Panel)` -- convert a Panel into a String (a line) in the file
+- `public List<Book> findByLibrary(String)` -- finds all Books in a library, uses the private `findAll` method
+- `public Panel add(Book)` -- create a Panel
+- `public boolean deleteById(String)` -- delete a Book by its id
+- `private String serialize(Book)` -- convert a Panel into a String (a line) in the file
 - `private Panel deserialize(String)` -- convert a String into a Panel
 
-### data.PanelRepository (interface)
+### data.LibraryJdbcTemplate
+- `private String filePath`
+- `public List<Book> findByLibrary(String)` -- finds all Books in a library, uses the private `findAll` method
+- `public Panel add(Book)` -- create a Panel
+- `public boolean deleteById(String)` -- delete a Book by its id
+- `private String serialize(Book)` -- convert a Panel into a String (a line) in the file
+- `private Panel deserialize(String)` -- convert a String into a Panel
 
-Contract for PanelFileRepository and PanelRepositoryTestDouble.
+### data.UserJdbcTemplate
+- `private String filePath`
+- `public List<Book> findByLibrary(String)` -- finds all Books in a library, uses the private `findAll` method
+- `public Panel add(Book)` -- create a Panel
+- `public boolean deleteById(String)` -- delete a Book by its id
+- `private String serialize(Book)` -- convert a Panel into a String (a line) in the file
+- `private Panel deserialize(String)` -- convert a String into a Panel
+
+### data.BookRepository (interface)
+
+Contract for Book and PanelRepositoryTestDouble.
 
 - `List<Panel> findBySection(String)`
 - `Panel add(Panel)`

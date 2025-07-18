@@ -94,7 +94,7 @@ to "ADMIN" and allow "USER" to check out/donate books. Store assignments in user
 
 - **UserId**: Unique Id for the library.
 - **Name**: Name of library.
-- **Address**: determines if the panel is installed with sun-tracking hardware.
+- **Address**: Address of library.
 - **Latitude**: used to help find axact location of library.
 - **Longitude**:  used to help find axact location of library.
 - **libraryBooks**: Books that are present in teh libary.
@@ -206,10 +206,10 @@ to "ADMIN" and allow "USER" to check out/donate books. Store assignments in user
         |               |       Mappers.java
         │               │
         │               ├───domain
-        │               │       BookService.java         -- panel validation/rules
-        │               │       LibraryService.java         -- panel validation/rules
+        │               │       BookService.java         --  validation/rules
+        │               │       LibraryService.java         --  validation/rules
         │               │       Result<T>.java          -- domain result for handling success/failure
-        │               │       AppUserService.java         -- panel validation/rules
+        │               │       AppUserService.java         --  validation/rules
         |               |       LibraryBookService.java
         |               |       CheckoutService.java
         |               |       DonationService.java
@@ -290,8 +290,6 @@ to "ADMIN" and allow "USER" to check out/donate books. Store assignments in user
 24. Work on bug fixes.
 
 ## Class List 
-
-In this section, you will list all the classes that are part of your application. For each class, provide a brief description of its role in the system, and then include a list of methods and fields. The methods should describe what the class is capable of (e.g., creating a run, deleting a membership, etc.), while the fields represent the data it stores (e.g., a user’s name, a run’s date). This will give a comprehensive overview of your application’s components and their functionality. Be sure to include any constructors and important logic for each class to fully describe how it operates.
 
 ### Models
 - AppUser

@@ -137,56 +137,74 @@ User is a outdoor library patron or admin.
         │               │   App.java                      -- app entry point
         │               │
         │               ├───data
-        |               |    └───mappers
-        |               |           BookMapper.java  -- mapper for book 
-        |               |           LibraryMapper.java     -- mapper for library
-        |               |           UserMapper.java     -- mapper for user 
-        |               | 
-        |               | 
         │               │       DataException.java        -- data layer custom exception
         │               │       BookJdbcTemplateRepository.java  -- concrete repository
         │               │       BookRepository.java      -- repository interface
         │               │       LibraryJdbcTemplateRepository.java
         │               │       LibraryRepository.java
-        │               │       UserJdbcTemplateRepository.java
-        │               │       UserRepository.java
+        │               │       AppUserJdbcTemplateRepository.java
+        │               │       AppUserRepository.java
+        |               |       LibraryBookJdbcTemplateRepository.java
+        │               │       LibraryBookRepository.java
+        |               |       CheckoutJdbcTemplateRepository.java
+        │               │       CheckoutRepository.java
+        |               |       DonationJdbcTemplateRepository.java
+        |               |       DonationRepository.java
+        |               |       LibraryRepository.java
+        |               |       LibraryJdbcTemplateRepository.java
+        |               |       Mappers.java
         │               │
         │               ├───domain
-        │               │       BookResult.java          -- domain result for handling success/failure
         │               │       BookService.java         -- panel validation/rules
-        │               │       LibraryResult.java          -- domain result for handling success/failure
         │               │       LibraryService.java         -- panel validation/rules
-        │               │       UserResult.java          -- domain result for handling success/failure
-        │               │       UserService.java         -- panel validation/rules
+        │               │       Result<T>.java          -- domain result for handling success/failure
+        │               │       AppUserService.java         -- panel validation/rules
+        |               |       LibraryBookService.java
+        |               |       CheckoutService.java
+        |               |       DonationService.java
         │               │
         │               ├───models
         │               │       Book.java             -- book model
         │               │       Library.java           -- library model
-        │               │       User.java             -- user model
+        │               │       AppUser.java             -- user model
         │               │       Status.java             -- enum representing status 
+        |               |       LibraryBook.java
+        |               |       Checkout.java
+        |               |       Donation.java
         │               │
-        │               └───controllers
-        │                       BookController.java           -- controller
-        │                       LibraryController.java           -- UI controller
-        │                       UserController.java           -- UI controller
-        │
+        │               ├───controllers
+        │               |       BookController.java           
+        │               |       LibraryController.java           
+        │               |       AppUserController.java           
+        |               |       LibraryBookController.java
+        |               |       DonationController.java
+        |               |       CheckoutController.java
+        |               |       
+        |               |
+        │               └─── security
+        |                       JwtConverter
+        |                       JwtRequestFilter
+        |                       SecurityConfig
         └───test
             └───java
                 └───learn
                     └───library
-                        ├───controllers
-                        │       LibraryControllerTest.java  -- LibraryController test
-                        │       BookControllerTest.java     -- BookController test
-                        │       UserControllerTest.java     -- UserController test
                         ├───data
                         │       BookJdbcTemplateTest.java    -- BookJdbcTemplateTest tests
                         │       LibraryJdbcTemplateTest.java    -- LibraryJdbcTemplateTest tests
-                        │       UserJdbcTemplateTest.java    -- UserJdbcTemplateTest tests
+                        │       AppUserJdbcTemplateTest.java    -- UserJdbcTemplateTest tests
+                        |       LibraryBookJdbcTemplateTest.java
+                        |       DonationJdbcTemplateTest.java
+                        |       CheckoutJdbcTemplateTest.java
                         │
                         └───domain
                                  BookServiceTest.java           -- BookService tests
                                  LibraryServiceTest.java           -- LibraryService tests
-                                 UserServiceTest.java           -- UserService tests
+                                 AppUserServiceTest.java           -- UserService tests
+                                 LibraryBookServiceTest
+                                 DonationServiceTest
+                                 CheckoutServiceTest
+
 
 ```
 
@@ -577,7 +595,7 @@ In this section, you will provide a visual representation of the relationships b
 
 In this section, you will list all the classes that are part of your application. For each class, provide a brief description of its role in the system, and then include a list of methods and fields. The methods should describe what the class is capable of (e.g., creating a run, deleting a membership, etc.), while the fields represent the data it stores (e.g., a user’s name, a run’s date). This will give a comprehensive overview of your application’s components and their functionality. Be sure to include any constructors and important logic for each class to fully describe how it operates.
 
-Models
+### Models
 - AppUser
     - String userId (using a UUID)
     - String username
@@ -597,6 +615,7 @@ Models
 - Book
     - String bookId (using UUID)
     - String title
+    - String isbn
     - String author
     - String publisher
     - int publishYear
@@ -616,7 +635,7 @@ Models
     - LocalDate donationDate
 - Status (Enum)
     - AVAILABLE, NOT_AVAILABLE
-Data
+### Data
 - AppUserRepository Interface
     - AppUser findByUsername(String username) gets user by username
     - AppUser addUser(AppUser user) adds a user
@@ -625,7 +644,6 @@ Data
 - AppUserJdbcTemplateRepository implements AppUserRepository
     - Implements override methods
     - accepts a JdbcTemplate in its constructor
-    - AppUser UserMapper(ResultSet rs, int rowId) maps a result set to an AppUser
     - void updateRoles(AppUser user) updates the roles table with the data from the user
     - List<String> getRolesByUserID(String userId) gets the role data from the database for a user with the specified ID
 - BookRepository interface
@@ -636,18 +654,161 @@ Data
 - BookJdbcTemplateRepository implements BookRepository
     - Implements override methods
     - accepts a JdbcTemplate in its constructor
-    - Book bookMapper(ResultSet rs, int rowId) maps a result set to a Book
 - LibraryBookRepository interface
     - LibraryBook findByLibrary(String libraryId) gets all library books from a specific library
     - LibraryBook findByID(String libraryBookId) gets a library book with the specified ID
     - LibraryBook add(LibraryBook libraryBook) adds a library book to the database
     - boolean update(LibraryBook libraryBook) updates a library book in the database
     - boolean deleteById(String libraryBookId) deletes a library book from the database
-- LibraryBookJdbcTemplateRepository implements BookRepository
+- LibraryBookJdbcTemplateRepository implements LibraryBookRepository
     - Implements override methods
     - accepts a JdbcTemplate in its constructor
-    - LibraryBook libraryBookMapper(ResultSet rs, int rowId) maps a result set to a Book
-
+- LibraryRepository interface
+    - LibraryBook findAll(String libraryId) gets all libraries
+    - Library findByID(String libraryBookId) gets a library with the specified ID
+    - Library add(LibraryBook libraryBook) adds a libraryto the database
+    - boolean update(LibraryBook libraryBook) updates a library in the database
+    - boolean deleteById(String libraryBookId) deletes a library from the database
+- LibraryJdbcTemplateRepository implements LibraryRepository
+    - Implements override methods
+    - accepts a JdbcTemplate in its constructor
+- CheckoutRepository interface
+    - Checkout findByUser(String userId) gets all checkouts from a specific user
+    - Checkout findByID(String checkoutId) gets a checkout with the specified ID
+    - Checkout add(Checkout checkout) adds a checkout to the database
+    - boolean update(Checkout checkout) updates a checkout in the database
+    - boolean deleteById(String checkoutId) deletes a checkout from the database
+- CheckoutJdbcTemplateRepository implements CheckoutRepository
+    - Implements override methods
+    - accepts a JdbcTemplate in its constructor
+- DonationRepository interface
+    - Donation findByUser(String userId) gets all donations from a specific user
+    - Donation findByID(String donationId) gets a donation with the specified ID
+    - Donation add(Donation donation) adds a donation to the database
+    - boolean update(Donation donation) updates a donation in the database
+    - boolean deleteById(String donationId) deletes a checkout from the database
+- DonationJdbcTemplateRepository implements BookRepository
+    - Implements override methods
+    - accepts a JdbcTemplate in its constructor
+- DataException
+    - Custom data exception
+- Mappers 
+    - AppUser UserMapper(ResultSet rs, int rowId) maps a result set to an AppUser
+    - Book bookMapper(ResultSet rs, int rowId) maps a result set to a Book
+    - LibraryBook libraryBookMapper(ResultSet rs, int rowId) maps a result set to a LibraryBook
+    - Library libraryMapper(ResultSet rs, int rowId) maps a result set to a LibraryBook
+    - Donation donationMapper(ResultSet rs, int rowId) maps a result set to a Donation
+    - Checkout checkoutMapper(ResultSet rs, int rowId) maps a result set to a Checkout  
+     
+### Service
+- Result<T>
+    - Fields (w/getters and setters)
+    - T payload - object to attach to result if successful
+    - List<String> errorMessages - any error messages generated
+    - boolean isSuccess() - checks if any error messages are present
+    - void addMessage(String message) - adds message to error message list
+- AppUserService
+    - AppUserRepository userRepository (injected through constructor)
+    - PasswordEncoder encoder (injected through constructor)
+    - AppUser findByUsername(String username) gets user by username
+    - Result<AppUser> addUser(AppUser user) adds a valid user and returns a result with the added user as payload or returns a result with error messages
+    - Result<AppUser> updateUser(AppUser user) updates a valid user and returns a result with any generated error messages
+    - boolean deleteUser(String username) deletes a user, returns true if deleted and false otherwise
+    - List<Donation> getDonations gets the associated donations from the donationRepository to attach to the user
+    - List<Checkout> getCheckouts gets the associated checkouts from the checkoutRepository to attach to the user
+    - Result<AppUser> validate(AppUser) validates the user and attaches any generated error messages
+- BookService
+    - BookRepository repository (injected through constructor)
+    - Book findById(String bookId) gets a book by its ID
+    - Result<Book> addBook(Book book) adds a valid book and returns a result with the added book as payload or returns a result with error messages
+    - Result<Book> updateBook(Book book) updates a valid book and returns a result with any generated error messages
+    - boolean deleteBookById(String bookId) deletes a book, returns true if deleted and false otherwise
+- LibraryBookService
+    - LibraryBookRepository libraryBookRepository (injected through constructor)
+    - List<LibraryBook> findByLibrary(String libraryBookId) gets a list of library books associated with a library
+    - LibraryBook findById(String libraryBookId) gets a library book by its ID
+    - Result<LibraryBook> addLibraryBook(LibraryBook libraryBook) adds a valid library book and returns a result with the added LibraryBook as payload or returns a result with error messages
+    - Result<LibraryBook> updateLibraryBook(LibraryBook libraryBook) updates a valid library book and returns a result with any generated error messages
+    - boolean deleteLibraryBookById(String libraryBookId) deletes a library book, returns true if deleted and false otherwise
+- LibraryService
+    - LibraryRepository libraryRepository (injected through constructor)
+    - List<Library> findAll() - gets all libraries
+    - Library findById(String libraryId) - gets a library by ID with attached LibraryBooks
+    - Result<Library> addLibrary(Library library) adds a valid library and returns a result with the added library as payload or returns a result with error messages
+    - Result<Library> updateLibrary(Library library) updates a valid library and returns a result with any generated error messages
+    - boolean deleteLibraryById(String libraryId) deletes a library, returns true if deleted and false otherwise
+- CheckoutService
+    - CheckoutRepository checkoutRepository (injected through constructor)
+    - Checkout findByUser(String userId) gets all checkouts from a specific user
+    - Checkout findByID(String checkoutId) gets a checkout with the specified ID
+    - Result<Checkout> add(Checkout checkout) adds a valid checkout to the database, returns a result with the added checkout as payload or any generated error messages
+    - Result<Checkout> update(Checkout checkout) updates a valid checkout and returns a result with any generated error messages
+    - boolean deleteById(String checkoutId) deletes a checkout, returns true if deleted and false otherwise
+- DonationService
+    - DonationRepository donationRepository (injected through constructor)
+    - Donation findByUser(String userId) gets all donations from a specific user
+    - Donation findByID(String donationId) gets a donation with the specified ID
+    - Result<Donation> add(Donation donation) adds a valid donation to the database, returns a result with the added donation as payload or any generated error messages
+    - Result<Donation> update(Donation donation) updates a valid donation and returns a result with any generated error messages
+    - boolean deleteById(String donationId) deletes a donation, returns true if deleted and false otherwise
+### Controllers
+- AppUserController
+    - AuthenticationManager authenticationManager - inject through constructor
+    - JwtConverter converter - inject through constructor
+    - AppUserService appUserService - inject through constructor
+    - GET AppUser findByUsername()
+    - POST ResponseEntity<AppUser> authenticate(@RequestBody Map<String, String> credentials) 
+    - POST ResponseEntity<Void> addUser(@RequestBody AppUser user)
+    - PUT ResponseEntity<Void> updateUser(@PathVariable String userId, @RequestBody AppUser)
+    - DELETE deleteUser(@PathVariable String userId)
+- BookController
+    - BookService - inject through constructor
+    - GET Book findById(@PathVariable String bookId)
+    - POST ResponseEntity<Book> addBook(@RequestBody Book book)
+    - PUT ResponseEntity<Void> updateBook(@PathVariable String bookId, @RequestBody book)
+    - DELETE ResponseEntity<Void> deleteBookById(@PathVariable String bookId)
+- LibraryBookController
+    - LibraryBookService - inject through constructor
+    - GET LibraryBook findById(@PathVariable String libraryBookId)
+    - GET List<LibraryBook> findByLibrary(@PathVariable String libraryId)
+    - POST ResponseEntity<LibraryBook> addLibraryBook(@RequestBody LibraryBook libraryBook)
+    - PUT ResponseEntity<Void> updateLibraryBook(@PathVariable String libraryBookId, @RequestBody libraryBook)
+    - DELETE ResponseEntity<Void> deleteLibraryBookById(@PathVariable String libraryBookId)
+- LibraryController
+    - LibraryService - inject through constructor
+    - GET Library findById(@PathVariable String libraryId)
+    - POST ResponseEntity<Library> addLibrary(@RequestBody Library library)
+    - PUT ResponseEntity<Void> updateLibrary(@PathVariable String libraryId, @RequestBody library)
+    - DELETE ResponseEntity<Void> deleteLibraryById(@PathVariable String libraryId)
+- CheckoutController
+    - CheckoutService - inject through constructor
+    - GET Checkout findById(@PathVariable String checkoutId)
+    - Get List<Checkout> findbyUser(@PathVariable String userId)
+    - POST ResponseEntity<Checkout> addCheckout(@RequestBody Checkout checkout)
+    - PUT ResponseEntity<Void> updateCheckout(@PathVariable String checkoutId, @RequestBody checkout)
+    - DELETE ResponseEntity<Void> deleteCheckoutById(@PathVariable String checkoutId)
+- DonationController
+    - DonationService - inject through constructor
+    - GET Donation findById(@PathVariable String donationId)
+    - Get List<Donation> findbyUser(@PathVariable String userId)
+    - POST ResponseEntity<Donation> addDonation(@RequestBody Donation donation)
+    - PUT ResponseEntity<Void> updateDonation(@PathVariable String donationId, @RequestBody donation)
+    - DELETE ResponseEntity<Void> deleteDonationById(@PathVariable String donationId)
+### Security
+- SecurityConfig extends WebSecurityConfigurerAdapter
+    - Bean AuthenticationManager authenticationManager - gets an AuthenticationManager bean
+    - void configure(HttpSecurity http) - configures security
+    - Bean PasswordEncoder getEncoder() - gets a PasswordEncoder bean
+- JwtRequestFilter
+    - JwtConverter converter (injected into constructor)
+    - void doFilterInternal (HttpServletRequest request, HttpServletResponse response, FilterChain chain) 
+- JwtConverter
+    - Key key - use HS26 algorithm
+    - String issuer
+    - int EXPIRATION_MINUTES - set expiration time
+    - int EXPIRATION_MILLIS - convert to milliseconds
+    - String getTokenFromUser(AppUser user)
+    - String getUserFromToken(String token)
 
 ## Task List with estimated compeletion times 
 

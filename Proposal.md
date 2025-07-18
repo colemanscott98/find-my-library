@@ -159,7 +159,8 @@ to "ADMIN" and allow "USER" to check out/donate books. Store assignments in user
 
 - React project.
 - Has, data and service layers with controllers making request.
-- Has sql files and database for production and testing.
+- Has sql sqripts and database for production and testing.
+- Database migration scripts
 - Implements Google Maps api.
 - Implements Google Books api.
 - Global exception handling.
@@ -168,6 +169,9 @@ to "ADMIN" and allow "USER" to check out/donate books. Store assignments in user
 - Repository, service and controller classes happy and unhappy paths are tested.
 - Happy and unhappy HTTP request to verifycalls work.
 - App is hosted on AWS.
+- Setup and use docker to host.
+- Task breakson list with time estimates.
+- Configure enviorment to run cohesively. 
 
 ## Package/Class Overview
 

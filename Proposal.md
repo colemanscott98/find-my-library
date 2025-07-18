@@ -510,9 +510,7 @@ to "ADMIN" and allow "USER" to check out/donate books. Store assignments in user
     - String getTokenFromUser(AppUser user)
     - String getUserFromToken(String token)
 
-## Task List with estimated compeletion times 
-
-In this section, you will provide a detailed breakdown of the tasks required to complete your project (any task over 4 hours must be broken down further). List each task involved in building and implementing the system, from setting up the database to creating the UI and testing the functionality. For each task, estimate how much time you expect it to take to complete, based on its complexity. This will help you manage your time and ensure that the project stays on track. Tasks should be organized logically, and you should be as detailed as possible, covering all the components required for your application.
+## Task List Breakdown
 
 ### Infrastructure
 * Add Spring DI to the project (.5 hours)
@@ -521,7 +519,8 @@ In this section, you will provide a detailed breakdown of the tasks required to 
     * Setup pom file with needed maven, junit, and spring dependencies    
 
 ### Backend Development
-* Create models (.5 hours)
+* Create models (.5 hour)
+* Create DataException (.5 hour)
 * Build repositories in data layer (2 hours)
     * Adds JdbcTemplates
     * Adds needed repositories
@@ -529,6 +528,7 @@ In this section, you will provide a detailed breakdown of the tasks required to 
 * Add mapper helper methods for repositories (1 hour)
 * Build the service layer (2 hours)
     * Add required validations
+    * Add Result<T> for services.
 * Add unit tests (2 hours)
     * Test for Controller 
 * Security and JWT implementation (2 hours)
@@ -536,17 +536,29 @@ In this section, you will provide a detailed breakdown of the tasks required to 
 ### Frontend Development
 * Create and design layout for UI (2 hours)
 * Breakdown and create reusable components for main.js (2 hours)
+    * Implement with routes to make main.js succcint
 * Integrate Google Maps (1 hour)
+    * Add to needed components
 * Integrate Google Books (1 hour)
 * Add Routes to Main.js (.5 hours)
 * Create React app and set up components (1 hour)
 
 ### Integration & Testing
 * Add unit tests (2 hours)
+    * For data, service and controllers
 * Set Up Google Books API (1 hour)
 * Host app on AWS (1 hour)
 * End-to-end testing (1 hour) 
 
+## Roles
+
+### Front End
+* Tomas Ponce
+* Coleman Scott
+
+### Back End
+* Roy Duran
+* Jacob Swihart
 
 
 

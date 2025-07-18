@@ -24,19 +24,25 @@ Trying to make books more accessible for all.
 * [ ]  Set Up Google Books API (Jacob, 1 hour)
 * [ ]  Host app on AWS (Coleman 1 hour)
 * [ ]  Work on Proposal (All, 8 hours)
+* [ ]  Create user login (Jacob, 2 hours)
+* [ ]  Testing HTTP request(Coleman, 1 hour)
 
 
 (***Roy Duran***)
 * [x] Design Schema
+* [ ] Create sql schemas
 
 (***Tomas Ponse***)
 * [x] Design wireframe
+* [ ] Create Designs
 
 (***Coleman Scott***)
 * [x] Set up project
+* [ ] Create React app and push for use
 
 (***Jacob Swihart***)
 * [x] Design security
+* [ ] Configure security
 
 ### Issues/Bugs
 

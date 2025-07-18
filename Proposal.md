@@ -167,10 +167,10 @@ to "ADMIN" and allow "USER" to check out/donate books. Store assignments in user
 - Reusable react parts.
 - User login and authentification.
 - Repository, service and controller classes happy and unhappy paths are tested.
-- Happy and unhappy HTTP request to verifycalls work.
+- Happy and unhappy HTTP request to verify calls work.
 - App is hosted on AWS.
 - Setup and use docker to host.
-- Task breakson list with time estimates.
+- Task list with time estimates.
 - Configure enviorment to run cohesively. 
 
 ## Package/Class Overview
@@ -513,5 +513,40 @@ to "ADMIN" and allow "USER" to check out/donate books. Store assignments in user
 ## Task List with estimated compeletion times 
 
 In this section, you will provide a detailed breakdown of the tasks required to complete your project (any task over 4 hours must be broken down further). List each task involved in building and implementing the system, from setting up the database to creating the UI and testing the functionality. For each task, estimate how much time you expect it to take to complete, based on its complexity. This will help you manage your time and ensure that the project stays on track. Tasks should be organized logically, and you should be as detailed as possible, covering all the components required for your application.
+
+### Infrastructure
+* Add Spring DI to the project (.5 hours)
+* Docker setup and configuration (.5 hours)
+* Set up maven (.2 hours)
+    * Setup pom file with needed maven, junit, and spring dependencies    
+
+### Backend Development
+* Create models (.5 hours)
+* Build repositories in data layer (2 hours)
+    * Adds JdbcTemplates
+    * Adds needed repositories
+* Add controllers and mappers (1 hour)
+* Add mapper helper methods for repositories (1 hour)
+* Build the service layer (2 hours)
+    * Add required validations
+* Add unit tests (2 hours)
+    * Test for Controller 
+* Security and JWT implementation (2 hours)
+
+### Frontend Development
+* Create and design layout for UI (2 hours)
+* Breakdown and create reusable components for main.js (2 hours)
+* Integrate Google Maps (1 hour)
+* Integrate Google Books (1 hour)
+* Add Routes to Main.js (.5 hours)
+* Create React app and set up components (1 hour)
+
+### Integration & Testing
+* Add unit tests (2 hours)
+* Set Up Google Books API (1 hour)
+* Host app on AWS (1 hour)
+* End-to-end testing (1 hour) 
+
+
 
 

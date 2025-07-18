@@ -1,7 +1,7 @@
 # Outdoor Library System SQL Schema
 
 This is an outline of the SQL schema for an outdoor library system, designed to manage small local libraries where 
-users can check out, return, and donate books. The schema uses MySQL.
+users can check out, return, and donate books. The schema utilizes MySQL.
 
 ## Tables
 

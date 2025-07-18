@@ -116,7 +116,17 @@ User is a outdoor library patron or admin.
 
 ## Technical Requirements
 
-- React project
+- React project.
+- Has, data and service layers with controllers making request.
+- Has sql files and database for production and testing.
+- Implements Google Maps api.
+- Implements Google Books api.
+- Global exception handling.
+- Reusable react parts.
+- User login and authentification.
+- Repository, service and controller classes happy and unhappy paths are tested.
+- Happy and unhappy HTTP request to verifycalls work.
+- App is hosted on AWS.
 
 ## Package/Class Overview
 

@@ -31,7 +31,48 @@ Michael is an avid reader of many books, but lately many of the books he read in
 
 ## High-level Requirements
 
-User is a outdoor library patron or admin.
+Manage 4-7 Database Tables (Entities) that are Independent Concepts
+
+Plan to meet requirement:
+Implement five core entities (user, role, libraries, books, status) with unique attributes and relationships, 
+using user_role and library_books as bridge tables, and checkouts and donations for interactions. 
+Define the schema in MySQL with UUIDs for most IDs and foreign keys for integrity. 
+Use Spring Data JDBC to manage entities.
+
+MySQL for Data Management
+
+Plan to meet requirement:
+Use MySQL to store data, with a schema optimized for integrity and performance using foreign keys and indexes. 
+Configure Spring Data JDBC for efficient database access.
+
+Spring Boot, MVC, JDBC, Testing, React
+
+Plan to meet requirement:
+Develop the backend with Spring Boot using MVC, with Spring Data JDBC for database interactions. 
+Build a React frontend for the UI, connected via REST APIs. Test backend with JUnit.
+
+An HTML and CSS UI Built with React
+
+Plan to meet requirement:
+Create a responsive React UI with HTML and CSS, utilizing Bootstrap for styling. Including visual components for browsing 
+libraries, viewing books, checking and donating books. Integrate Google Maps API for library locations.
+
+Sensible Layering and Pattern Choices
+
+Plan to meet requirement:
+Use a layered architecture with controllers, services, and repositories in Spring Boot. Organize React components for
+reusability.
+
+A Full Test Suite that Covers the Domain and Data Layers
+
+Plan to meet requirement:
+Develop unit tests for services and repositories using JUnit and Mockito in Java. Manual testing for React UI components.
+
+Must Have at Least 2 Roles (User and Admin)
+
+Plan to meet requirement:
+Implement user accessing with Spring Security, defining "USER" and "ADMIN" roles in role table. Restrict library creation
+to "ADMIN" and allow "USER" to check out/donate books. Store assignments in user_role.
 
 ### Admin Can
 

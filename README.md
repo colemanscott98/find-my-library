@@ -20,17 +20,17 @@ Trying to make books more accessible for all.
 
 
 (***Roy Duran***)
-* [] Design Schema
+* [x] Design Schema
 
 
 (***Tomas Ponse***)
-* [] Design wireframe
+* [x] Design wireframe
 
 (***Coleman Scott***)
-* [] Set up project
+* [x] Set up project
 
 (***Jacob Swihart***)
-* [] Design security
+* [x] Design security
 
 ### Issues/Bugs
 

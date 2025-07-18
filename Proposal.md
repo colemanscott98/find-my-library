@@ -10,7 +10,7 @@ Create an application that displays nearby outdoor libraries and lets users dona
 
 ### Scenario Mary
 
-Mary lives in a nice suburb but there are no libraries nearby and she want to pick up something random to read. She uses Find My Library to see what outdoor libraries are near her and what books they have. She sees a book she finds interesting, using the app finds the nearby outdoor library and checkout out the book she saw, then goes home and enjoys her new reading experience. 
+Mary lives in a nice suburb but there are no libraries nearby, and she wants to pick up something random to read. She uses Find My Library to see what outdoor libraries are near her and what books they have. She sees a book she finds interesting, using the app finds the nearby outdoor library and checkout out the book she saw, then goes home and enjoys her new reading experience. 
 
 ### Scenario Michael
 
@@ -21,9 +21,9 @@ Michael is an avid reader of many books, but lately many of the books he read in
 - Outdoor Library
     - An outdoor library that has a collection of books that users can donate or checkout.
 - User
-    - A reader or someone looking to read a book from a outdoor library.
+    - A reader or someone looking to read a book from an outdoor library.
 - Admin
-    - A user with an administration role. They have more resposibilities and powers than users. All admins are users but not all usres are admins.
+    - A user with an administration role. They have more responsibilities and powers than users. All admins are users but not all uses are admins.
 - Checkout
     - Removal of a book from an outdoor library by a user.
 - Donate
@@ -95,9 +95,9 @@ to "ADMIN" and allow "USER" to check out/donate books. Store assignments in user
 - **UserId**: Unique Id for the library.
 - **Name**: Name of library.
 - **Address**: Address of library.
-- **Latitude**: used to help find axact location of library.
-- **Longitude**:  used to help find axact location of library.
-- **libraryBooks**: Books that are present in teh libary.
+- **Latitude**: Used to help find exact location of library.
+- **Longitude**:  Used to help find exact location of library.
+- **libraryBooks**: Books that are present in the library.
 
 ### Validation
 
@@ -115,7 +115,7 @@ to "ADMIN" and allow "USER" to check out/donate books. Store assignments in user
 - **UserId**: unique identifier for the user.
 - **Username**: name that identifies the user.
 - **Password**: user password.
-- **Email**: email of teh user, can be used for identification.
+- **Email**: email of the user, can be used for identification.
 - **Disabled**: determines if the user is disabled or not.
 - **Roles**: determines what role the user is.
 - **Checkouts**: show list of checkouts the user has done.
@@ -159,7 +159,7 @@ to "ADMIN" and allow "USER" to check out/donate books. Store assignments in user
 
 - React project.
 - Has, data and service layers with controllers making request.
-- Has sql sqripts and database for production and testing.
+- Has sql scripts and database for production and testing.
 - Database migration scripts
 - Implements Google Maps api.
 - Implements Google Books api.
@@ -171,7 +171,7 @@ to "ADMIN" and allow "USER" to check out/donate books. Store assignments in user
 - App is hosted on AWS.
 - Setup and use docker to host.
 - Task list with time estimates.
-- Configure enviorment to run cohesively. 
+- Configure environment to run cohesively. 
 
 ## Package/Class Overview
 
@@ -366,7 +366,7 @@ to "ADMIN" and allow "USER" to check out/donate books. Store assignments in user
 - LibraryRepository interface
     - LibraryBook findAll(String libraryId) gets all libraries
     - Library findByID(String libraryBookId) gets a library with the specified ID
-    - Library add(LibraryBook libraryBook) adds a libraryto the database
+    - Library add(LibraryBook libraryBook) adds a library to the database
     - boolean update(LibraryBook libraryBook) updates a library in the database
     - boolean deleteById(String libraryBookId) deletes a library from the database
 - LibraryJdbcTemplateRepository implements LibraryRepository
@@ -483,14 +483,14 @@ to "ADMIN" and allow "USER" to check out/donate books. Store assignments in user
 - CheckoutController
     - CheckoutService - inject through constructor
     - GET Checkout findById(@PathVariable String checkoutId)
-    - Get List<Checkout> findbyUser(@PathVariable String userId)
+    - Get List<Checkout> findByUser(@PathVariable String userId)
     - POST ResponseEntity<Checkout> addCheckout(@RequestBody Checkout checkout)
     - PUT ResponseEntity<Void> updateCheckout(@PathVariable String checkoutId, @RequestBody checkout)
     - DELETE ResponseEntity<Void> deleteCheckoutById(@PathVariable String checkoutId)
 - DonationController
     - DonationService - inject through constructor
     - GET Donation findById(@PathVariable String donationId)
-    - Get List<Donation> findbyUser(@PathVariable String userId)
+    - Get List<Donation> findByUser(@PathVariable String userId)
     - POST ResponseEntity<Donation> addDonation(@RequestBody Donation donation)
     - PUT ResponseEntity<Void> updateDonation(@PathVariable String donationId, @RequestBody donation)
     - DELETE ResponseEntity<Void> deleteDonationById(@PathVariable String donationId)
@@ -536,7 +536,7 @@ to "ADMIN" and allow "USER" to check out/donate books. Store assignments in user
 ### Frontend Development
 * Create and design layout for UI (2 hours)
 * Breakdown and create reusable components for main.js (2 hours)
-    * Implement with routes to make main.js succcint
+    * Implement with routes to make main.js succinct
 * Integrate Google Maps (1 hour)
     * Add to needed components
 * Integrate Google Books (1 hour)

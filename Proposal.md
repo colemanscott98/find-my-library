@@ -515,25 +515,27 @@ to "ADMIN" and allow "USER" to check out/donate books. Store assignments in user
 ### Infrastructure
 * Add Spring DI to the project (.5 hours)
 * Docker setup and configuration (.5 hours)
+* Set up MySQL database and schema (1 hour)
 * Set up maven (.2 hours)
     * Setup pom file with needed maven, junit, and spring dependencies    
 
 ### Backend Development
 * Create models (.5 hour)
 * Create DataException (.5 hour)
-* Build repositories in data layer (2 hours)
+* Build JDBC repositories in data layer (2 hours)
     * Adds JdbcTemplates
     * Adds needed repositories
-* Add controllers and mappers (1 hour)
+* Add REST controllers and mappers (1 hour)
 * Add mapper helper methods for repositories (1 hour)
 * Build the service layer (2 hours)
     * Add required validations
     * Add Result<T> for services.
 * Add unit tests (2 hours)
     * Test for Controller 
-* Security and JWT implementation (2 hours)
+* Implement Security and JWT implementation (2 hours)
 
 ### Frontend Development
+* Create React app and set up components (1 hour)
 * Create and design layout for UI (2 hours)
 * Breakdown and create reusable components for main.js (2 hours)
     * Implement with routes to make main.js succinct
@@ -541,14 +543,32 @@ to "ADMIN" and allow "USER" to check out/donate books. Store assignments in user
     * Add to needed components
 * Integrate Google Books (1 hour)
 * Add Routes to Main.js (.5 hours)
-* Create React app and set up components (1 hour)
+* Implement role-based UI (2 hours)
 
 ### Integration & Testing
-* Add unit tests (2 hours)
+* Write unit tests (2 hours)
     * For data, service and controllers
+* Write backend integration tests (3 hours)
+    * Test REST endpoints
 * Set Up Google Books API (1 hour)
 * Host app on AWS (1 hour)
 * End-to-end testing (1 hour) 
+* Bug fixes (2 hours)
+* Polish and dry run (2.5 hours)
+    * Refine UI, ensure consistent styling, and practice presentation
+
+### Final Deliverables
+* Prepare presentation (4–6 slides) (2 hours)
+  * Create slides covering team members, our programming history, and project overview (features, schema, tech stack)
+*Finalize deliverables** (2 hours)
+  * Ensure source code, schema script, seed data, setup instructions, and test suite are complete and error-free
+
+### Expected Timeline 
+**Monday**: Infrastructure, models, DataException, start repositories and UI setup 
+**Tuesday**: Complete repositories, services, controllers, UI components, and Google integrations
+**Wednesday**: Finish security, UI routing, role-based UI, and testing, feature freeze by 5:00 PM
+**Thursday (AM)**: Bug fixes
+**Thursday (PM)**: Polish, dry run, finalize deliverables
 
 ## Roles
 

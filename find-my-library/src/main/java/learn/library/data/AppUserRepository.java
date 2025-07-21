@@ -3,8 +3,8 @@ package learn.library.data;
 import learn.library.models.AppUser;
 
 public interface AppUserRepository {
-    AppUser findByUsername(String username);
-    AppUser addUser(AppUser user);
-    boolean updateUser(AppUser user);
-    boolean deleteUser(AppUser user);
+    AppUser findByEmail(String email);
+    AppUser add(AppUser user);
+    boolean update(AppUser user);
+    boolean deleteById(String appUserId);
 }

@@ -10,28 +10,40 @@ Trying to make books more accessible for all.
 
 ### New Development
 
-* [ ] Add Spring DI to the project (***developer 1***)
-* [ ] Create models (***developer 2***)
-* [ ] Build repositories in data layer (***developer 3***)
-* [ ] Add controllers and mappers (***developer 1***)
-  * [ ] Add unit tests (***developer 2***)
-* [ ] Build the service layer (***developer 3***)
-  * [ ] Add unit tests (***developer 1***)
+* [ ] Add Spring DI to the project (Coleman, .5 hours)
+* [ ] Create models (Jacob, .5 hours)
+* [ ] Build repositories in data layer (Roy, 2 hours)
+* [ ] Add controllers and mappers (Tomas, 2 hours)
+  * [ ] Add unit tests (Coleman, 1 hour)
+* [ ] Build the service layer (Jacob, 2 hours )
+  * [ ] Add unit tests (Coleman, 1 hour)
+* [ ]  Add Routes to Main.js (Coleman, .5 hours)
+* [ ]  Create and design layout for UI (Tomas, 2 hours)
+* [ ]  Breakdown and create reusable parts for main.js (Coleman, 2 hours)
+* [ ]  Set up GoogleMaps API (Roy, 1 hour)
+* [ ]  Set Up Google Books API (Jacob, 1 hour)
+* [ ]  Host app on AWS (Coleman 1 hour)
+* [ ]  Work on Proposal (All, 8 hours)
+* [ ]  Create user login (Jacob, 2 hours)
+* [ ]  Testing HTTP request(Coleman, 1 hour)
 
 
 (***Roy Duran***)
-* [] Design Schema
-
+* [x] Design Schema
+* [ ] Create sql schemas
 
 (***Tomas Ponse***)
-* [] Design wireframe
-
+* [x] Design wireframe
+* [ ] Create Designs
 
 (***Coleman Scott***)
-* [] Set up project
+* [x] Set up project
+* [ ] Create React app and push for use
 
 (***Jacob Swihart***)
-* [] Design security
+* [x] Design security
+* [ ] Configure security
+
 
 ### Issues/Bugs
 
@@ -41,3 +53,4 @@ Trying to make books more accessible for all.
 
 
 #### Medium Priority
+

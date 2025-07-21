@@ -4,6 +4,7 @@ import java.time.LocalDate;
 
 public class Checkout {
     private String checkoutId;
+    private String appUserId;
     private LibraryBook libraryBook;
     private LocalDate checkoutDate;
 
@@ -14,6 +15,10 @@ public class Checkout {
     public void setCheckoutId(String checkoutId) {
         this.checkoutId = checkoutId;
     }
+
+    public String getAppUserId() { return appUserId; }
+
+    public void setAppUserId(String appUserId) { this.appUserId = appUserId; }
 
     public LibraryBook getLibraryBook() {
         return libraryBook;

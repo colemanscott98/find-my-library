@@ -6,7 +6,7 @@ public class Book {
     private String isbn;
     private String author;
     private String publisher;
-    private int publishYear;
+    private int publicationYear;
     private String genre;
     private String description;
 
@@ -50,12 +50,12 @@ public class Book {
         this.publisher = publisher;
     }
 
-    public int getPublishYear() {
-        return publishYear;
+    public int getPublicationYear() {
+        return publicationYear;
     }
 
-    public void setPublishYear(int publishYear) {
-        this.publishYear = publishYear;
+    public void setPublicationYear(int publicationYear) {
+        this.publicationYear = publicationYear;
     }
 
     public String getGenre() {

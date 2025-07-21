@@ -1,7 +1,7 @@
 function Home() {
     return (
         <>
-            <header>
+            <header id="home">
                 <h1>Find My Library</h1>
             </header>
             <div className="container">

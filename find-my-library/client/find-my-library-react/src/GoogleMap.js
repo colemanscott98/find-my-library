@@ -3,7 +3,8 @@ import {
     APIProvider,
     Map,
     AdvancedMarker,
-    Pin
+    Pin,
+    InfoWindow
 } from "@vis.gl/react-google-maps"
 
 function GoogleMap() {
@@ -12,9 +13,9 @@ function GoogleMap() {
     const [open, setOpen] = useState(false);
 
     return (
-        <APIProvider apiKey={process.env.GOOGLE_MAPS_API_KEY}>
-            <div>
-                <Map zoom={7} center={defaultPosition} mapId={process.env.GOOGLE_MAPS_MAP_ID}>
+        <APIProvider apiKey="AIzaSyA5UnPBQN0PnmL9x5M52x7yEpQ5MV8qcC4">
+            <div style={{height: "50vh", width: "100%"}}>
+                <Map zoom={7} center={defaultPosition} mapId="76428f9cff90eac7470dbc22">
                     <AdvancedMarker position={position || defaultPosition} onClick={() => setOpen(true)}>
                         <Pin background={"green"} 
                         borderColor={"red"} 

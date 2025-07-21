@@ -44,6 +44,7 @@ Trying to make books more accessible for all.
 * [x] Design security
 * [ ] Configure security
 
+
 ### Issues/Bugs
 
 * [ ] find bugs that are preventing the project from running as expected and assign to developers and fix accordingly 
@@ -52,3 +53,4 @@ Trying to make books more accessible for all.
 
 
 #### Medium Priority
+

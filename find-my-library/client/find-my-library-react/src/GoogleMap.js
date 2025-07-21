@@ -1,10 +1,11 @@
-import { useState, useState } from "react";
+import { useEffect, useState, useState } from "react";
 import { 
     APIProvider,
     Map,
     AdvancedMarker,
     Pin,
-    InfoWindow
+    InfoWindow,
+    useMap
 } from "@vis.gl/react-google-maps"
 import { Marker, MarkerClusterer } from "@googlemaps/markerclusterer";
 
@@ -39,10 +40,42 @@ function GoogleMap() {
  }
 
  const Markers = ({libraries}) => {
+    const map = useMap();
+    const [markers, setMarkers] = useState({});
+    const clusterer = useRef(null);
+
+    useEffect(() => {
+        if(!map) { return; }
+        if(!clusterer.current) {
+            clusterer.current = new MarkerClusterer({ map });
+        }
+    }, map);
+
+    useEffect(() => {
+        clusterer.current?.clearMarkers();
+        clusterer.current?.addMarkers(Object.values(markers));
+    }, [markers]);
+    
+
+    const setMarkerRef = ((marker, key) => {
+        if(marker && markers[key]) { return;}
+        if(!marker && !markers[key]) { return; }
+
+        setMarkers(prev => {
+            if(marker) {
+                return {...prev, [key]: marker}
+            } else {
+                const newMarkers = {...prev};
+                delete newMarkers[key];
+                return newMarkers;
+            }
+        })
+    })
+
     return (
         <>
            {libraries.map(library => 
-                <AdvancedMarker>
+                <AdvancedMarker position={{lat: library.latitude, lng: library.longitude}} ref={marker => setMarkerRef(marker, library.key)}>
                     <span>📚</span>
                 </AdvancedMarker>
            )}

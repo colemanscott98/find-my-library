@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useState } from "react";
 import { 
     APIProvider,
     Map,
@@ -6,6 +6,9 @@ import {
     Pin,
     InfoWindow
 } from "@vis.gl/react-google-maps"
+import { Marker, MarkerClusterer } from "@googlemaps/markerclusterer";
+
+
 
 function GoogleMap() {
     const defaultPosition = { lat: 12, lng: 45 };
@@ -13,9 +16,9 @@ function GoogleMap() {
     const [open, setOpen] = useState(false);
 
     return (
-        <APIProvider apiKey="AIzaSyA5UnPBQN0PnmL9x5M52x7yEpQ5MV8qcC4">
+        <APIProvider apiKey={process.env.GOOGLE_MAPS_API_KEY}>
             <div style={{height: "50vh", width: "100%"}}>
-                <Map zoom={7} center={defaultPosition} mapId="76428f9cff90eac7470dbc22">
+                <Map zoom={7} center={defaultPosition} mapId={process.env.GOOGLE_MAPS_MAP_ID}>
                     <AdvancedMarker position={position || defaultPosition} onClick={() => setOpen(true)}>
                         <Pin background={"green"} 
                         borderColor={"red"} 
@@ -26,11 +29,25 @@ function GoogleMap() {
                         <InfoWindow position={defaultPosition} onCloseClick={() => setOpen(false)}>
                             <p>Information window</p>
                         </InfoWindow>)}
+
+                    <Markers libraries={[]}/>
                 </Map>
             </div>
         </APIProvider>
     )
 
+ }
+
+ const Markers = ({libraries}) => {
+    return (
+        <>
+           {libraries.map(library => 
+                <AdvancedMarker>
+                    <span>📚</span>
+                </AdvancedMarker>
+           )}
+        </>
+    )
  }
 
  export default GoogleMap;

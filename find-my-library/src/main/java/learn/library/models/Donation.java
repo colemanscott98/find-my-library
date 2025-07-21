@@ -3,15 +3,15 @@ package learn.library.models;
 import java.time.LocalDate;
 
 public class Donation {
-    private int donationId;
+    private String donationId;
     private LibraryBook libraryBook;
     private LocalDate donationDate;
 
-    public int getDonationId() {
+    public String getDonationId() {
         return donationId;
     }
 
-    public void setDonationId(int donationId) {
+    public void setDonationId(String donationId) {
         this.donationId = donationId;
     }
 

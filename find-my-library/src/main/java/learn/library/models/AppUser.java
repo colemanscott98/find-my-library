@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class AppUser {
-    private int userId;
+    private String userId;
     private String username;
     private String password;
     private String email;
@@ -13,11 +13,11 @@ public class AppUser {
     List<Donation> donations = new ArrayList<>();
     List<Checkout> checkouts = new ArrayList<>();
 
-    public int getUserId() {
+    public String getUserId() {
         return userId;
     }
 
-    public void setUserId(int userId) {
+    public void setUserId(String userId) {
         this.userId = userId;
     }
 

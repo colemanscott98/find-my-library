@@ -1,7 +1,7 @@
 package learn.library.models;
 
 public class Book {
-    private int bookId;
+    private String bookId;
     private String title;
     private String isbn;
     private String author;
@@ -10,11 +10,11 @@ public class Book {
     private String genre;
     private String description;
 
-    public int getBookId() {
+    public String getBookId() {
         return bookId;
     }
 
-    public void setBookId(int bookId) {
+    public void setBookId(String bookId) {
         this.bookId = bookId;
     }
 

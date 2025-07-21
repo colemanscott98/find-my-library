@@ -3,15 +3,15 @@ package learn.library.models;
 import java.time.LocalDate;
 
 public class Checkout {
-    private int checkoutId;
+    private String checkoutId;
     private LibraryBook libraryBook;
     private LocalDate checkoutDate;
 
-    public int getCheckoutId() {
+    public String getCheckoutId() {
         return checkoutId;
     }
 
-    public void setCheckoutId(int checkoutId) {
+    public void setCheckoutId(String checkoutId) {
         this.checkoutId = checkoutId;
     }
 

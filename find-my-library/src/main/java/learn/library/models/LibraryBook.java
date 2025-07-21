@@ -1,15 +1,15 @@
 package learn.library.models;
 
 public class LibraryBook {
-    private int libraryBookId;
+    private String libraryBookId;
     private Book book;
     private Status status;
 
-    public int getLibraryBookId() {
+    public String getLibraryBookId() {
         return libraryBookId;
     }
 
-    public void setLibraryBookId(int libraryBookId) {
+    public void setLibraryBookId(String libraryBookId) {
         this.libraryBookId = libraryBookId;
     }
 

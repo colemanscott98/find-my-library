@@ -4,18 +4,18 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Library {
-    private int libraryId;
+    private String libraryId;
     private String name;
     private String address;
     private double latitude;
     private double longitude;
     private List<LibraryBook> libraryBooks = new ArrayList<>();
 
-    public int getLibraryId() {
+    public String getLibraryId() {
         return libraryId;
     }
 
-    public void setLibraryId(int libraryId) {
+    public void setLibraryId(String libraryId) {
         this.libraryId = libraryId;
     }
 

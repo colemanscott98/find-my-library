@@ -31,9 +31,7 @@ public class BookController {
         if(book == null){
             return new ResponseEntity<>(HttpStatus.NOT_FOUND);
         }
-        else{
-            return ResponseEntity.ok(book);
-        }
+        return ResponseEntity.ok(book);
     }
 
     @PostMapping
@@ -59,7 +57,7 @@ public class BookController {
 
     @DeleteMapping("/{bookId}")
     public ResponseEntity<Void> deleteById(@PathVariable String bookId){
-        if(bookService.deleteBookById(bookId)){
+        if(bookService.deleteById(bookId)){
             return new ResponseEntity<>(HttpStatus.NO_CONTENT);
         }
         return new ResponseEntity<>(HttpStatus.NOT_FOUND);

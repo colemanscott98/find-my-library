@@ -24,7 +24,7 @@ public class BookService {
         return null;
     }
 
-    public boolean deleteBookById(String bookId){
+    public boolean deleteById(String bookId){
         return false;
     }
 }

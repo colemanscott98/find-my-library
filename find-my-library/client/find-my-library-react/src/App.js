@@ -5,9 +5,7 @@ import GoogleMap from './GoogleMap';
 function App() {
   return (
     <Router> 
-      <GoogleMap>
-        
-      </GoogleMap>
+
     </Router>
   );
 }

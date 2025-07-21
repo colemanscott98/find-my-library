@@ -43,7 +43,7 @@ function GoogleMap() {
         if(!clusterer.current) {
             clusterer.current = new MarkerClusterer({ map });
         }
-    }, map);
+    }, [map]);
 
     useEffect(() => {
         clusterer.current?.clearMarkers();

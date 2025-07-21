@@ -2,8 +2,8 @@ DROP DATABASE IF EXISTS find_my_library_test;
 CREATE DATABASE find_my_library_test;
 USE find_my_library_test;
 
-CREATE TABLE `user` (
-    user_id CHAR(36) PRIMARY KEY,
+CREATE TABLE app_user (
+    app_user_id CHAR(36) PRIMARY KEY,
     password_hash VARCHAR(2048) NOT NULL,
     disabled BOOLEAN NOT NULL DEFAULT FALSE,
     email VARCHAR(100) NOT NULL UNIQUE,
@@ -16,12 +16,12 @@ CREATE TABLE `role` (
     name VARCHAR(50) NOT NULL UNIQUE
 );
 
-CREATE TABLE user_role (
-    user_id CHAR(36) NOT NULL,
+CREATE TABLE app_user_role (
+    app_user_id CHAR(36) NOT NULL,
     role_id CHAR(36) NOT NULL,
-    CONSTRAINT pk_user_role PRIMARY KEY (user_id, role_id),
-    CONSTRAINT fk_user_role_user_id FOREIGN KEY (user_id) REFERENCES `user`(user_id) ON DELETE CASCADE,
-    CONSTRAINT fk_user_role_role_id FOREIGN KEY (role_id) REFERENCES `role`(role_id) ON DELETE CASCADE
+    CONSTRAINT pk_app_user_role PRIMARY KEY (app_user_id, role_id),
+    CONSTRAINT fk_app_user_role_app_user_id FOREIGN KEY (app_user_id) REFERENCES app_user (app_user_id) ON DELETE CASCADE,
+    CONSTRAINT fk_app_user_role_role_id FOREIGN KEY (role_id) REFERENCES `role`(role_id) ON DELETE CASCADE
 );
 
 CREATE TABLE libraries (
@@ -65,20 +65,20 @@ CREATE TABLE library_books (
 
 CREATE TABLE checkouts (
     checkout_id CHAR(36) PRIMARY KEY,
-    user_id CHAR(36) NOT NULL,
+    app_user_id CHAR(36) NOT NULL,
     library_book_id CHAR(36) NOT NULL,
     checkout_date DATE NOT NULL,
-    FOREIGN KEY (user_id) REFERENCES `user`(user_id) ON DELETE CASCADE,
+    FOREIGN KEY (app_user_id) REFERENCES app_user (app_user_id) ON DELETE CASCADE,
     FOREIGN KEY (library_book_id) REFERENCES library_books(library_book_id) ON DELETE CASCADE
 );
 
 CREATE TABLE donations (
     donation_id CHAR(36) PRIMARY KEY,
-    user_id CHAR(36) NOT NULL,
+    app_user_id CHAR(36) NOT NULL,
     library_id CHAR(36) NOT NULL,
     isbn VARCHAR(13) NOT NULL,
     donation_date DATE NOT NULL,
-    FOREIGN KEY (user_id) REFERENCES `user`(user_id) ON DELETE CASCADE,
+    FOREIGN KEY (app_user_id) REFERENCES app_user (app_user_id) ON DELETE CASCADE,
     FOREIGN KEY (library_id) REFERENCES libraries(library_id) ON DELETE CASCADE,
     FOREIGN KEY (isbn) REFERENCES books(isbn) ON DELETE CASCADE
 );
@@ -90,8 +90,8 @@ BEGIN
 	DELETE FROM checkouts;
     DELETE FROM donations;
     DELETE FROM library_books;
-    DELETE FROM user_role;
-	DELETE FROM `user`;
+    DELETE FROM app_user_role;
+	DELETE FROM app_user;
 	DELETE FROM libraries;
 	DELETE FROM books;
 	DELETE FROM `status`;
@@ -104,13 +104,13 @@ INSERT INTO role (role_id, name) VALUES
 	(UUID(), 'USER'),
 	(UUID(), 'ADMIN');
 
-INSERT INTO user (user_id, password_hash, email, first_name, last_name, disabled) VALUES
+INSERT INTO app_user (app_user_id, password_hash, email, first_name, last_name, disabled) VALUES
 	(UUID(), 'testhashedpa$$word', 'user@mail.com', 'John', 'User', FALSE),
 	(UUID(), 'testhashedpa$$wordd', 'admin@mail.com', 'Jane', 'Admin', FALSE);
 
-INSERT INTO user_role (user_id, role_id) VALUES
-	((SELECT user_id FROM user WHERE email = 'user@mail.com'), (SELECT role_id FROM `role` WHERE name = 'USER')),
-	((SELECT user_id FROM user WHERE email = 'admin@mail.com'), (SELECT role_id FROM `role` WHERE name = 'ADMIN'));
+INSERT INTO app_user_role (app_user_id, role_id) VALUES
+	((SELECT app_user_id FROM app_user WHERE email = 'user@mail.com'), (SELECT role_id FROM `role` WHERE name = 'USER')),
+	((SELECT app_user_id FROM app_user WHERE email = 'admin@mail.com'), (SELECT role_id FROM `role` WHERE name = 'ADMIN'));
 
 INSERT INTO libraries (library_id, `name`, address, latitude, longitude) VALUES
 	(UUID(), 'Main Library', '123 Main St', 28.415938, -81.342027),

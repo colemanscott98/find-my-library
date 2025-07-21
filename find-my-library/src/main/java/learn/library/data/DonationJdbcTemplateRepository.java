@@ -1,0 +1,103 @@
+package learn.library.data;
+
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.support.GeneratedKeyHolder;
+import org.springframework.jdbc.support.KeyHolder;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.sql.Date;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.Statement;
+
+@Repository
+public class DonationJdbcTemplateRepository {
+
+    private final JdbcTemplate jdbcTemplate;
+
+    public DonationJdbcTemplateRepository(JdbcTemplate jdbcTemplate) {
+        this.jdbcTemplate = jdbcTemplate;
+    }
+
+    @Transactional
+    public Donation findById(String donationId) {
+        final String sql = "select donation_id, app_user_id, library_id, isbn, donation_date " +
+                "from donations " +
+                "where donation_id = ?;";
+        return jdbcTemplate.query(sql, this::map, donationId)
+                .stream()
+                .findFirst()
+                .orElse(null);
+    }
+
+    @Transactional
+    public List<Donation> findByAppUserId(String appUserId) {
+        final String sql = "select donation_id, app_user_id, library_id, isbn, donation_date " +
+                "from donations " +
+                "where app_user_id = ?;";
+        return jdbcTemplate.query(sql, this::map, appUserId);
+    }
+
+    @Transactional
+    public List<Donation> findByLibraryId(String libraryId) {
+        final String sql = "select donation_id, app_user_id, library_id, isbn, donation_date " +
+                "from donations " +
+                "where library_id = ?;";
+        return jdbcTemplate.query(sql, this::map, libraryId);
+    }
+
+    @Transactional
+    public List<Donation> findByIsbn(String isbn) {
+        final String sql = "select donation_id, app_user_id, library_id, isbn, donation_date " +
+                "from donations " +
+                "where isbn = ?;";
+        return jdbcTemplate.query(sql, this::map, isbn);
+    }
+
+    @Transactional
+    public Donation add(Donation donation) {
+        final String sql = "insert into donations (donation_id, app_user_id, library_id, isbn, donation_date) " +
+                "values (?, ?, ?, ?, ?);";
+
+        KeyHolder keyHolder = new GeneratedKeyHolder();
+        int rowsAffected = jdbcTemplate.update(connection -> {
+            PreparedStatement ps = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
+            ps.setString(1, donation.getDonationId()); // UUID string
+            ps.setString(2, donation.getAppUserId());
+            ps.setString(3, donation.getLibraryId());
+            ps.setString(4, donation.getIsbn());
+            ps.setDate(5, Date.valueOf(donation.getDonationDate()));
+            return ps;
+        }, keyHolder);
+
+        if (rowsAffected <= 0) {
+            return null;
+        }
+
+        return donation;
+    }
+
+    @Transactional
+    public boolean update(Donation donation) {
+        final String sql = "update donations set " +
+                "app_user_id = ?, library_id = ?, isbn = ?, donation_date = ? " +
+                "where donation_id = ?;";
+
+        return jdbcTemplate.update(sql,
+                donation.getAppUserId(),
+                donation.getLibraryId(),
+                donation.getIsbn(),
+                Date.valueOf(donation.getDonationDate()),
+                donation.getDonationId()) > 0;
+    }
+
+    @Transactional
+    public boolean deleteById(String donationId) {
+        return jdbcTemplate.update("delete from donations where donation_id = ?;", donationId) > 0;
+    }
+
+    // Mappers in separate class - Map row to AppUser, Map row to Library, Map row to Book,
+
+
+}

@@ -60,13 +60,13 @@ class DonationJdbcTemplateRepositoryTest {
     @Test
     void shouldAdd() {
         Donation donation = repository.findById(DONATION_ID);
-        donation.setDonationId("8f0b21cb-e7e4-4429-aeec-43c54ff31d8d");
+        donation.setDonationId("8f0b21cb-e7e4-4429-aeec8d");
         donation.setDonationDate(LocalDate.now());
         donation.setIsbn("1338878921");
         Donation actual = repository.add(donation);
 
         assertNotNull(actual);
-        assertEquals("8f0b21cb-e7e4-4429-aeec-43c54ff31d8d", actual.getDonationId());
+        assertEquals("8f0b21cb-e7e4-4429-aeec8d", actual.getDonationId());
         assertEquals("1338878921", actual.getIsbn());
     }
 

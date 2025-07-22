@@ -4,37 +4,30 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class AppUser {
-    private String userId;
-    private String username;
-    private String password;
+    private String appUserId;
+    private String passwordHash;
     private String email;
+    private String firstName;
+    private String lastName;
     private boolean disabled;
     List<String> roles;
     List<Donation> donations = new ArrayList<>();
     List<Checkout> checkouts = new ArrayList<>();
 
-    public String getUserId() {
-        return userId;
+    public String getAppUserId() {
+        return appUserId;
     }
 
-    public void setUserId(String userId) {
-        this.userId = userId;
+    public void setAppUserId(String appUserId) {
+        this.appUserId = appUserId;
     }
 
-    public String getUsername() {
-        return username;
+    public String getPasswordHash() {
+        return passwordHash;
     }
 
-    public void setUsername(String username) {
-        this.username = username;
-    }
-
-    public String getPassword() {
-        return password;
-    }
-
-    public void setPassword(String password) {
-        this.password = password;
+    public void setPasswordHash(String passwordHash) {
+        this.passwordHash = passwordHash;
     }
 
     public String getEmail() {
@@ -43,6 +36,22 @@ public class AppUser {
 
     public void setEmail(String email) {
         this.email = email;
+    }
+
+    public String getFirstName() {
+        return firstName;
+    }
+
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
+    }
+
+    public String getLastName() {
+        return lastName;
+    }
+
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
     }
 
     public boolean isDisabled() {

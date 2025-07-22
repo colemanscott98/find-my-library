@@ -1,5 +1,7 @@
 package learn.library.data;
 
+import learn.library.data.mappers.BookMapper;
+import learn.library.models.Book;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.jdbc.support.KeyHolder;
@@ -9,9 +11,10 @@ import org.springframework.transaction.annotation.Transactional;
 import java.sql.Date;
 import java.sql.PreparedStatement;
 import java.sql.Statement;
+import java.util.List;
 
 @Repository
-public class BookJdbcTemplateRepository {
+public class BookJdbcTemplateRepository implements BookRepository {
 
     private final JdbcTemplate jdbcTemplate;
 
@@ -20,23 +23,25 @@ public class BookJdbcTemplateRepository {
     }
 
     @Transactional
+    @Override
     public List<Book> findAll() {
         final String sql = "select book_id, isbn, title, author, publisher, publication_year, genre, description " +
                 "from books;";
 
-        List<Book> books = jdbcTemplate.query(sql, this::map);
+        List<Book> books = jdbcTemplate.query(sql, new BookMapper());
         books.forEach(this::addLibraries);
         return books;
     }
 
     @Transactional
+    @Override
     public Book findByIsbn(String isbn) {
 
         final String sql = "select book_id, isbn, title, author, publisher, publication_year, genre, description "
                 + "from books "
                 + "where isbn = ?;";
 
-        Book book = jdbcTemplate.query(sql, this::map, isbn).stream().findFirst().orElse(null);
+        Book book = jdbcTemplate.query(sql, new BookMapper(), isbn).stream().findFirst().orElse(null);
 
         if (book != null) {
             addLibraries(book);
@@ -46,6 +51,7 @@ public class BookJdbcTemplateRepository {
     }
 
     @Transactional
+    @Override
     public Book add(Book book) {
         final String sql = "insert int books (isbn, title, author, publisher, publication_year, genre, description) " +
                 "values (?, ?, ?, ?, ?, ?, ?);";
@@ -72,6 +78,7 @@ public class BookJdbcTemplateRepository {
     }
 
     @Transactional
+    @Override
     public boolean update(Book book) {
         final String sql = "update books set " +
                 "isbn = ?, title = ?, author = ?, publisher = ?, " +
@@ -90,6 +97,7 @@ public class BookJdbcTemplateRepository {
     }
 
     @Transactional
+    @Override
     public boolean deleteById(String bookId) {
         // First, delete any associations in library_books
         jdbcTemplate.update("delete from library_books where book_id = ?;", bookId);

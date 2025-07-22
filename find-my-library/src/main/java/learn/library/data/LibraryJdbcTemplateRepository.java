@@ -1,5 +1,9 @@
 package learn.library.data;
 
+import learn.library.data.mappers.BookMapper;
+import learn.library.data.mappers.LibraryBookMapper;
+import learn.library.data.mappers.LibraryMapper;
+import learn.library.models.Library;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.jdbc.support.KeyHolder;
@@ -7,9 +11,11 @@ import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.sql.PreparedStatement;
+import java.sql.Statement;
+import java.util.List;
 
 @Repository
-public class LibraryJdbcTemplateRepository {
+public class LibraryJdbcTemplateRepository implements LibraryRepository {
 
     private final JdbcTemplate jdbcTemplate;
 
@@ -18,21 +24,23 @@ public class LibraryJdbcTemplateRepository {
     }
 
     @Transactional
+    @Override
     public List<Library> findAll() {
         final String sql = "select library_id, name, address, latitude, longitude " +
                 "from libraries;";
-        List<Library> libraries = jdbcTemplate.query(sql, this::map);
+        List<Library> libraries = jdbcTemplate.query(sql, new LibraryMapper());
         libraries.forEach(this::addBooks);
         return libraries;
     }
 
     @Transactional
+    @Override
     public Library findById(String libraryId) {
         final String sql = "select library_id, name, address, latitude, longitude " +
                 "from libraries " +
                 "where library_id = ?;";
 
-        Library library = jdbcTemplate.query(sql, this::map, libraryId)
+        Library library = jdbcTemplate.query(sql, new LibraryMapper(), libraryId)
                 .stream()
                 .findFirst()
                 .orElse(null);
@@ -45,6 +53,7 @@ public class LibraryJdbcTemplateRepository {
     }
 
     @Transactional
+    @Override
     public Library add(Library library) {
         final String sql = "insert into libraries (library_id, name, address, latitude, longitude) " +
                 "values (?, ?, ?, ?, ?);";
@@ -68,6 +77,7 @@ public class LibraryJdbcTemplateRepository {
     }
 
     @Transactional
+    @Override
     public boolean update(Library library) {
         final String sql = "update libraries set " +
                 "name = ?, address = ?, latitude = ?, longitude = ? " +
@@ -82,6 +92,7 @@ public class LibraryJdbcTemplateRepository {
     }
 
     @Transactional
+    @Override
     public boolean deleteById(String libraryId) {
 
         jdbcTemplate.update("delete from library_books where library_id = ?;", libraryId);
@@ -94,7 +105,4 @@ public class LibraryJdbcTemplateRepository {
     private void addBooks(Library library) {
         // TODO
     }
-
-
-
 }

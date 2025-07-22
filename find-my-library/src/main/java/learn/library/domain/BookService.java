@@ -50,7 +50,7 @@ public class BookService {
         }
 
         if(!bookRepository.update(book)){
-            result.addMessage(String.format("Book with id %s not found", book.getBookId()),
+            result.addMessage(String.format("Book with ID %s not found", book.getBookId()),
                     ResultType.NOT_FOUND);
         }
         return result;
@@ -77,6 +77,14 @@ public class BookService {
         }
         if(book.getPublicationYear() > LocalDate.now().getYear()){
             result.addMessage("Publication year must be in the past", ResultType.BAD_REQUEST);
+        }
+        if(!result.isSuccess()){
+            return result;
+        }
+        //checks if there's a book with a duplicate ISBN and verifies that it isn't the book being updated
+        Book possibleDuplicate = bookRepository.findByIsbn(book.getIsbn());
+        if(possibleDuplicate != null && !possibleDuplicate.getBookId().equals(book.getBookId())){
+            result.addMessage("ISBN must be unique", ResultType.BAD_REQUEST);
         }
         return result;
     }

@@ -63,10 +63,12 @@ class LibraryBookJdbcTemplateRepositoryTest {
 
     @Test
     void update() {
-        LibraryBook lb = makeLibraryBook();
+        LibraryBook lb = repository.add(makeLibraryBook());
         lb.setAddedOn(LocalDate.now().plusDays(1));
         assertTrue(repository.update(lb));
 
+        LibraryBook actual = repository.findById(lb.getLibraryBookId());
+        assertEquals(lb.getLibraryBookId(), actual.getLibraryBookId());
     }
 
     @Test

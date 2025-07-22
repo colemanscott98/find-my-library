@@ -10,6 +10,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
 import java.time.LocalDate;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -27,14 +28,28 @@ class LibraryBookJdbcTemplateRepositoryTest {
 
     @Test
     void findById() {
+        LibraryBook lb = makeLibraryBook();
+        LibraryBook add = repository.add(lb);
+        assertNotNull(add);
+
+        LibraryBook actual = repository.findById(add.getLibraryBookId());
+        assertNotNull(actual);
     }
 
     @Test
     void findByLibraryId() {
+        List<LibraryBook> all = repository.findByLibraryId("d77a60c5-9438-4616-bcf3-dcdee81ef151");
+        assertNotNull(all);
     }
 
     @Test
     void findByBookId() {
+        LibraryBook lb = makeLibraryBook();
+        LibraryBook add = repository.add(lb);
+        assertNotNull(add);
+
+        LibraryBook actual = repository.findById(add.getLibraryBookId());
+        assertNotNull(actual);
     }
 
     @Test

@@ -24,6 +24,26 @@ public class AppUserJdbcTemplateRepository implements AppUserRepository{
 
     @Override
     @Transactional
+    public AppUser findByAppUserId(String appUserId) {
+
+        final String sql = "select app_user_id, password_hash, email, first_name, last_name, disabled "
+                + "from app_user "
+                + "where app_user_id = ?;";
+
+        AppUser user = jdbcTemplate.query(sql, new AppUserMapper(), appUserId)
+                .stream()
+                .findFirst()
+                .orElse(null);
+
+        if (user != null) {
+            addRolesToUser(user);
+        }
+
+        return user;
+    }
+
+    @Override
+    @Transactional
     public AppUser findByEmail(String email) {
 
         final String sql = "select app_user_id, password_hash, email, first_name, last_name, disabled "

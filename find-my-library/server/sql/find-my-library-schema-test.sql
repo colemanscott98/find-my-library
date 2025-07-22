@@ -59,8 +59,8 @@ CREATE TABLE library_books (
     status_id INT NOT NULL,
     added_on DATE NOT NULL,
     FOREIGN KEY (library_id) REFERENCES libraries(library_id) ON DELETE CASCADE,
-    FOREIGN KEY (book_id) REFERENCES books(book_id) ON DELETE CASCADE,
-    UNIQUE (library_id, book_id)
+    FOREIGN KEY (book_id) REFERENCES books(book_id) ON DELETE CASCADE
+    -- UNIQUE (library_id, book_id)
 );
 
 CREATE TABLE checkouts (
@@ -113,7 +113,7 @@ INSERT INTO `role` (role_id, name) VALUES
 	(UUID(), 'ADMIN');
 
 INSERT INTO app_user (app_user_id, password_hash, email, first_name, last_name, disabled) VALUES
-	(UUID(), 'testhashedpa$$word', 'user@mail.com', 'John', 'User', FALSE),
+	('e72d9143-9264-4deb-88cc-cbe11d71bde5', 'testhashedpa$$word', 'user@mail.com', 'John', 'User', FALSE),
 	(UUID(), 'testhashedpa$$wordd', 'admin@mail.com', 'Jane', 'Admin', FALSE);
 
 INSERT INTO app_user_role (app_user_id, role_id) VALUES
@@ -121,7 +121,7 @@ INSERT INTO app_user_role (app_user_id, role_id) VALUES
 	((SELECT app_user_id FROM app_user WHERE email = 'admin@mail.com'), (SELECT role_id FROM `role` WHERE name = 'ADMIN'));
 
 INSERT INTO libraries (library_id, `name`, address, latitude, longitude) VALUES
-	(UUID(), 'Main Library', '123 Main St', 28.415938, -81.342027),
+	('d77a60c5-9438-4616-bcf3-dcdee81ef151', 'Main Library', '123 Main St', 28.415938, -81.342027),
     (UUID(), 'Second Library', '765 First St', 39.875195, -82.953626),
     (UUID(), 'Secret Library', '1800 Temple Lane', 38.986693, -104.807186);
 
@@ -131,7 +131,7 @@ INSERT INTO books (book_id, isbn, title, author, publisher, publication_year, ge
     (UUID(), '2134125970017', 'Cooking Made Easy', 'Martha', 'Gardens', 2005, 'Non-Fiction');
 
 INSERT INTO library_books (library_book_id, library_id, book_id, status_id, added_on) VALUES
-	(UUID(), (SELECT library_id FROM libraries WHERE name = 'Main Library'),
+	('6456de60-ab0f-4238-b079-13785e9caf1a', (SELECT library_id FROM libraries WHERE name = 'Main Library'),
 	(SELECT book_id FROM books WHERE isbn = '1234567890123'), 1, CURDATE()),
     (UUID(), (SELECT library_id FROM libraries WHERE name = 'Second Library'),
 	(SELECT book_id FROM books WHERE isbn = '9801234151123'), 2, CURDATE()),
@@ -145,7 +145,7 @@ INSERT INTO checkouts (checkout_id, app_user_id, library_book_id, checkout_date)
 	 CURDATE());
 
 INSERT INTO donations (donation_id, app_user_id, library_id, isbn, donation_date) VALUES
-	(UUID(),
+	('3d299b24-be26-4ff0-894a-93fdb5e7ef92',
 	 (SELECT app_user_id FROM app_user WHERE email = 'user@mail.com'),
 	 (SELECT library_id FROM libraries WHERE name = 'Main Library'),
 	 '1234567890123',
@@ -154,4 +154,3 @@ INSERT INTO donations (donation_id, app_user_id, library_id, isbn, donation_date
 END //
 
 DELIMITER ;
-

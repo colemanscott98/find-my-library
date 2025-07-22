@@ -1,79 +1,61 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { 
     APIProvider,
     Map,
-    AdvancedMarker,
-    InfoWindow,
-    useMap
+    InfoWindow
 } from "@vis.gl/react-google-maps"
-import { MarkerClusterer } from "@googlemaps/markerclusterer";
+import { useApiIsLoaded } from "@vis.gl/react-google-maps";
+import Markers from "./Markers";
 
 
 
-function GoogleMap() {
+function GoogleMap({libraries}) {
     const defaultPosition = { lat: 12, lng: 45 };
     const [open, setOpen] = useState(false);
+    const [currentPosition, setCurrentPosition] = useState(defaultPosition);
+    const { isLoaded } = useApiIsLoaded({
+        googleMapsApiKey: process.env.GOOGLE_MAPS_API_KEY,
+        libraries: libraries || []
+    });
 
-    return (
+    useEffect(() => {
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(
+            (position) => {
+                setCurrentPosition({
+                    lat: position.coords.latitude,
+                    lng: position.coords.longitude
+                })
+
+            },
+            (error) => {
+                console.error("Error getting location:", error);
+            }, 
+                {
+                    enableHighAccuracy: true,
+                    timeout: 5000,
+                    maximumAge: 0
+                });
+            }
+    }, []);
+
+    return isLoaded ? (
         <APIProvider apiKey={process.env.GOOGLE_MAPS_API_KEY}>
             <div style={{height: "50vh", width: "100%"}}>
-                <Map zoom={7} center={defaultPosition} mapId={process.env.GOOGLE_MAPS_MAP_ID}>
+                <Map zoom={10} center={currentPosition || defaultPosition} mapId={process.env.GOOGLE_MAPS_MAP_ID}>
                     <Markers libraries={[]}/>
 
 
                     {open && (
-                        <InfoWindow position={defaultPosition} onCloseClick={() => setOpen(false)}>
+                        <InfoWindow position={currentPosition } onCloseClick={() => setOpen(false)}>
                             <p>Information window</p>
                         </InfoWindow>)}
 
                 </Map>
             </div>
         </APIProvider>
-    )
-
- }
-
- const Markers = ({libraries}) => {
-    const map = useMap();
-    const [markers, setMarkers] = useState({});
-    const clusterer = useRef(null);
-
-    useEffect(() => {
-        if(!map) { return; }
-        if(!clusterer.current) {
-            clusterer.current = new MarkerClusterer({ map });
-        }
-    }, [map]);
-
-    useEffect(() => {
-        clusterer.current?.clearMarkers();
-        clusterer.current?.addMarkers(Object.values(markers));
-    }, [markers]);
-    
-
-    const setMarkerRef = ((marker, key) => {
-        if(marker && markers[key]) { return;}
-        if(!marker && !markers[key]) { return; }
-
-        setMarkers(prev => {
-            if(marker) {
-                return {...prev, [key]: marker}
-            } else {
-                const newMarkers = {...prev};
-                delete newMarkers[key];
-                return newMarkers;
-            }
-        })
-    })
-
-    return (
-        <>
-           {libraries.map(library => 
-                <AdvancedMarker position={{lat: library.latitude, lng: library.longitude}} ref={marker => setMarkerRef(marker, library.key)}>
-                    <span>📚</span>
-                </AdvancedMarker>
-           )}
-        </>
+    ) : (
+        <p>Map Loading</p>
     )
  }
 

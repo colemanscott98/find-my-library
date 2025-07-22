@@ -3,7 +3,8 @@ import { Link } from "react-router-dom";
 
 function BooksList() {
     const [books, setBooks] = useState([]);
-    const url = 'https://localhost:8080/api//account/admin/manage/books'
+    //const url = 'https://localhost:8080/api//account/admin/manage/books'
+    const url = ""
 
     // Handle Delete
     const handleDeleteBook = (bookId) => {

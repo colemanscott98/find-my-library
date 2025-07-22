@@ -75,7 +75,7 @@ nav {
 }
 
 #login {
-  height: 60vh;
+  height: 60em;
   background-image: url(https://images.unsplash.com/photo-1529539795054-3c162aab037a?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D);
   display: flex;
   justify-content: center;
@@ -99,7 +99,7 @@ nav {
 }
 
 #admin {
-  height: 60vh;
+  height: auto;
   background-image: url(https://images.unsplash.com/photo-1488190211105-8b0e65b80b4e?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D);
   display: flex;
   justify-content: center;
@@ -111,7 +111,7 @@ nav {
 }
 
 #search {
-  height: 60vh;
+  height: 60em;
   background-image: url(https://images.unsplash.com/photo-1699215395165-f5171c7f9556?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D);
   display: flex;
   justify-content: center;
@@ -135,7 +135,7 @@ nav {
 }
 
 #find {
-  height: 60vh;
+  height: 60em;
   background-image: url(https://images.unsplash.com/photo-1511337308774-9ed6a725ad6b?q=80&w=1332&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D);
   display: flex;
   justify-content: center;

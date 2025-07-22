@@ -10,7 +10,7 @@ import java.util.List;
 @Service
 public class LibraryService {
 
-    LibraryRepository libraryRepository;
+    private final LibraryRepository libraryRepository;
 
     public LibraryService(LibraryRepository libraryRepository) {
         this.libraryRepository = libraryRepository;

@@ -30,15 +30,14 @@ Trying to make books more accessible for all.
 
 (***Roy Duran***)
 * [x] Design Schema
-* [ ] Create sql schemas
+* [x] Create sql schemas
 
 (***Tomas Ponse***)
 * [x] Design wireframe
-* [ ] Create Designs
+* [x] Create Designs
 
 (***Coleman Scott***)
 * [x] Set up project
-* [ ] Create React app and push for use
 
 (***Jacob Swihart***)
 * [x] Design security

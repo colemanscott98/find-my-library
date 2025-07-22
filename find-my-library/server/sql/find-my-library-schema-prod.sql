@@ -114,3 +114,16 @@ INSERT INTO library_books (library_book_id, library_id, book_id, status_id, adde
 	(SELECT book_id FROM books WHERE isbn = '9801234151123'), 2, CURDATE()),
     (UUID(), (SELECT library_id FROM libraries WHERE name = 'Secret Library'),
 	(SELECT book_id FROM books WHERE isbn = '2134125970017'), 2, CURDATE());
+
+INSERT INTO checkouts (checkout_id, app_user_id, library_book_id, checkout_date) VALUES
+	(UUID(),
+	 (SELECT app_user_id FROM app_user WHERE email = 'user@mail.com'),
+	 (SELECT library_book_id FROM library_books WHERE library_id = (SELECT library_id FROM libraries WHERE name = 'Main Library')),
+	 CURDATE());
+
+INSERT INTO donations (donation_id, app_user_id, library_id, isbn, donation_date) VALUES
+	(UUID(),
+	 (SELECT app_user_id FROM app_user WHERE email = 'user@mail.com'),
+	 (SELECT library_id FROM libraries WHERE name = 'Main Library'),
+	 '1234567890123',
+	 CURDATE());

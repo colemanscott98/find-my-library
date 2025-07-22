@@ -49,8 +49,8 @@ CREATE TABLE `status` (
 );
 
 INSERT INTO `status` (status_id, `name`) VALUES
-(1, 'available'),
-(2, 'not available');
+	(1, 'available'),
+	(2, 'not available');
 
 CREATE TABLE library_books (
     library_book_id CHAR(36) PRIMARY KEY,
@@ -83,10 +83,14 @@ CREATE TABLE donations (
     FOREIGN KEY (isbn) REFERENCES books(isbn) ON DELETE CASCADE
 );
 
-delimiter //
+DELIMITER //
+
 CREATE PROCEDURE set_known_good_state()
 BEGIN
 
+	SET FOREIGN_KEY_CHECKS = 0;
+
+	TRUNCATE TABLE `role`;
 	DELETE FROM checkouts;
     DELETE FROM donations;
     DELETE FROM library_books;
@@ -96,11 +100,15 @@ BEGIN
 	DELETE FROM books;
 	DELETE FROM `status`;
 
+	ALTER TABLE `status` AUTO_INCREMENT = 1;
+
+	SET FOREIGN_KEY_CHECKS = 1;
+
 INSERT INTO `status` (status_id, `name`) VALUES
 	(1, 'available'),
 	(2, 'not available');
 
-INSERT INTO role (role_id, name) VALUES
+INSERT INTO `role` (role_id, name) VALUES
 	(UUID(), 'USER'),
 	(UUID(), 'ADMIN');
 
@@ -130,6 +138,20 @@ INSERT INTO library_books (library_book_id, library_id, book_id, status_id, adde
     (UUID(), (SELECT library_id FROM libraries WHERE name = 'Secret Library'),
 	(SELECT book_id FROM books WHERE isbn = '2134125970017'), 2, CURDATE());
 
+INSERT INTO checkouts (checkout_id, app_user_id, library_book_id, checkout_date) VALUES
+	(UUID(),
+	 (SELECT app_user_id FROM app_user WHERE email = 'user@mail.com'),
+	 (SELECT library_book_id FROM library_books WHERE library_id = (SELECT library_id FROM libraries WHERE name = 'Main Library')),
+	 CURDATE());
+
+INSERT INTO donations (donation_id, app_user_id, library_id, isbn, donation_date) VALUES
+	(UUID(),
+	 (SELECT app_user_id FROM app_user WHERE email = 'user@mail.com'),
+	 (SELECT library_id FROM libraries WHERE name = 'Main Library'),
+	 '1234567890123',
+	 CURDATE());
+
 END //
 
 DELIMITER ;
+

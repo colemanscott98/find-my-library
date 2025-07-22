@@ -12,6 +12,7 @@ import java.sql.Date;
 import java.sql.PreparedStatement;
 import java.sql.Statement;
 import java.util.List;
+import java.util.UUID;
 
 @Repository
 public class BookJdbcTemplateRepository implements BookRepository {
@@ -22,7 +23,6 @@ public class BookJdbcTemplateRepository implements BookRepository {
         this.jdbcTemplate = jdbcTemplate;
     }
 
-    @Transactional
     @Override
     public List<Book> findAll() {
         final String sql = "select book_id, isbn, title, author, publisher, publication_year, genre, description " +
@@ -33,8 +33,8 @@ public class BookJdbcTemplateRepository implements BookRepository {
         return books;
     }
 
-    @Transactional
     @Override
+    @Transactional
     public Book findByIsbn(String isbn) {
 
         final String sql = "select book_id, isbn, title, author, publisher, publication_year, genre, description "
@@ -50,16 +50,16 @@ public class BookJdbcTemplateRepository implements BookRepository {
         return book;
     }
 
-    @Transactional
     @Override
     public Book add(Book book) {
-        final String sql = "insert int books (isbn, title, author, publisher, publication_year, genre, description) " +
-                "values (?, ?, ?, ?, ?, ?, ?);";
+
+        final String sql = "insert into books (book_id, isbn, title, author, publisher, publication_year, genre, description) " +
+                "VALUES (?, ?, ?, ?, ?, ?, ?, ?);";
 
         KeyHolder keyHolder = new GeneratedKeyHolder();
         int rowsAffected = jdbcTemplate.update(connection -> {
             PreparedStatement ps = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
-            ps.setString(1, book.getBookId()); // Assuming bookId is a UUID string
+            ps.setString(1, book.getBookId());
             ps.setString(2, book.getIsbn());
             ps.setString(3, book.getTitle());
             ps.setString(4, book.getAuthor());
@@ -77,7 +77,6 @@ public class BookJdbcTemplateRepository implements BookRepository {
         return book;
     }
 
-    @Transactional
     @Override
     public boolean update(Book book) {
         final String sql = "update books set " +
@@ -96,8 +95,8 @@ public class BookJdbcTemplateRepository implements BookRepository {
                 book.getBookId()) > 0;
     }
 
-    @Transactional
     @Override
+    @Transactional
     public boolean deleteById(String bookId) {
         // First, delete any associations in library_books
         jdbcTemplate.update("delete from library_books where book_id = ?;", bookId);

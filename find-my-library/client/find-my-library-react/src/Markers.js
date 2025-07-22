@@ -1,11 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { 
-    APIProvider,
-    Map,
     AdvancedMarker,
-    InfoWindow,
     useMap,
-    useJsApiLoader
 } from "@vis.gl/react-google-maps"
 import { MarkerClusterer } from "@googlemaps/markerclusterer";
 import { useNavigate } from 'react-router-dom'; 

@@ -61,7 +61,7 @@ public class BookJdbcTemplateRepository implements BookRepository {
         KeyHolder keyHolder = new GeneratedKeyHolder();
         int rowsAffected = jdbcTemplate.update(connection -> {
             PreparedStatement ps = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
-            ps.setString(1, book.getBookId());
+            ps.setString(1, java.util.UUID.randomUUID().toString());
             ps.setString(2, book.getIsbn());
             ps.setString(3, book.getTitle());
             ps.setString(4, book.getAuthor());

@@ -10,7 +10,7 @@ public class AppUser {
     private String firstName;
     private String lastName;
     private boolean disabled;
-    List<String> roles;
+    List<String> roles = new ArrayList<>();
     List<Donation> donations = new ArrayList<>();
     List<Checkout> checkouts = new ArrayList<>();
 

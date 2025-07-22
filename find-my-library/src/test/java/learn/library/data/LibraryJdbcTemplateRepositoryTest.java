@@ -54,7 +54,12 @@ class LibraryJdbcTemplateRepositoryTest {
     void update() {
         Library lib = makeLibrary();
         lib.setAddress("12345 I Am Dr.");
+        lib.setLibraryId("testtesttesterteestertesr-2653-235642");
         assertTrue(repository.update(lib));
+
+        Library actual = repository.findById("testtesttesterteestertesr-2653-235642");
+        assertNotNull(actual);
+        assertEquals("12345 I Am Dr.", actual.getAddress());
     }
 
     @Test

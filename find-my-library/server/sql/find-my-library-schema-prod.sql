@@ -59,8 +59,8 @@ CREATE TABLE library_books (
     status_id INT NOT NULL,
     added_on DATE NOT NULL,
     FOREIGN KEY (library_id) REFERENCES libraries(library_id) ON DELETE CASCADE,
-    FOREIGN KEY (book_id) REFERENCES books(book_id) ON DELETE CASCADE,
-    UNIQUE (library_id, book_id)
+    FOREIGN KEY (book_id) REFERENCES books(book_id) ON DELETE CASCADE
+    -- UNIQUE (library_id, book_id)
 );
 
 CREATE TABLE checkouts (

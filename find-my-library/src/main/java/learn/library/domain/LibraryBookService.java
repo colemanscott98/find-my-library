@@ -66,10 +66,10 @@ public class LibraryBookService {
             result.addMessage("Library book cannot be null", ResultType.BAD_REQUEST);
             return result;
         }
-        if(libraryBook.getLibrary() == null){
+        if(libraryBook.getLibrary() == null || Validations.isNullOrBlank(libraryBook.getLibrary().getLibraryId())){
             result.addMessage("Library is required", ResultType.BAD_REQUEST);
         }
-        if(libraryBook.getBook() == null){
+        if(libraryBook.getBook() == null || Validations.isNullOrBlank(libraryBook.getBook().getBookId())){
             result.addMessage("Book is required", ResultType.BAD_REQUEST);
         }
         if(libraryBook.getStatus() == null){

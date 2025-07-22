@@ -33,10 +33,15 @@ class BookServiceTest {
 
     @Test
     void shouldNotAddInvalidBooks(){
+        //null book
+        Result<Book> result = bookService.add(null);
+        assertFalse(result.isSuccess());
+        assertEquals(ResultType.BAD_REQUEST, result.getType());
+        assertEquals("Book cannot be null", result.getMessages().get(0));
         //missing title
         Book book = createValidBook();
         book.setTitle("");
-        Result<Book> result = bookService.add(book);
+        result = bookService.add(book);
         assertFalse(result.isSuccess());
         assertEquals(ResultType.BAD_REQUEST, result.getType());
         assertEquals("Title is required", result.getMessages().get(0));
@@ -76,8 +81,7 @@ class BookServiceTest {
         assertEquals("ISBN must be unique", result.getMessages().get(0));
 
         //ID should not be set when adding
-        book = createValidBook();
-        book.setBookId("12345");
+        book = createValidBookWithId();
         result = bookService.add(book);
         assertFalse(result.isSuccess());
         assertEquals(ResultType.BAD_REQUEST, result.getType());
@@ -86,8 +90,7 @@ class BookServiceTest {
 
     @Test
     void shouldUpdateValidBooks(){
-        Book book = createValidBook();
-        book.setBookId("12345");
+        Book book = createValidBookWithId();
         when(bookRepository.update(book)).thenReturn(true);
 
         Result<Book> result = bookService.update(book);
@@ -95,10 +98,8 @@ class BookServiceTest {
         assertEquals(ResultType.SUCCESS, result.getType());
 
         //duplicate ISBN is allowed if it's in the book being updated
-        book = createValidBook();
-        book.setBookId("12345");
-        Book mockOut = createValidBook();
-        mockOut.setBookId("12345");
+        book = createValidBookWithId();
+        Book mockOut = book = createValidBookWithId();
         when(bookRepository.findByIsbn("12345")).thenReturn(mockOut);
         when(bookRepository.update(book)).thenReturn(true);
 
@@ -110,8 +111,7 @@ class BookServiceTest {
     @Test
     void shouldNotUpdateInvalidBooks(){
         //missing title
-        Book book = createValidBook();
-        book.setBookId("12345");
+        Book book = createValidBookWithId();
         book.setTitle("");
         Result<Book> result = bookService.update(book);
         assertFalse(result.isSuccess());
@@ -119,8 +119,7 @@ class BookServiceTest {
         assertEquals("Title is required", result.getMessages().get(0));
 
         //missing ISBN
-        book = createValidBook();
-        book.setBookId("12345");
+        book = createValidBookWithId();
         book.setIsbn(null);
         result = bookService.update(book);
         assertFalse(result.isSuccess());
@@ -128,8 +127,7 @@ class BookServiceTest {
         assertEquals("ISBN is required", result.getMessages().get(0));
 
         //missing author
-        book = createValidBook();
-        book.setBookId("12345");
+        book = createValidBookWithId();
         book.setAuthor("");
         result = bookService.update(book);
         assertFalse(result.isSuccess());
@@ -137,8 +135,7 @@ class BookServiceTest {
         assertEquals("Author is required", result.getMessages().get(0));
 
         //future publication year
-        book = createValidBook();
-        book.setBookId("12345");
+        book = createValidBookWithId();
         book.setPublicationYear(3000);
         result = bookService.update(book);
         assertFalse(result.isSuccess());
@@ -146,8 +143,7 @@ class BookServiceTest {
         assertEquals("Publication year must be in the past", result.getMessages().get(0));
 
         //duplicate ISBN that isn't the book being updated
-        book = createValidBook();
-        book.setBookId("12345");
+        book = createValidBookWithId();
         book.setIsbn("DUPLICATE");
         Book mockOut = createValidBook();
         mockOut.setBookId("6789");
@@ -166,7 +162,7 @@ class BookServiceTest {
         assertEquals("Book ID is required for update operation", result.getMessages().get(0));
 
         //book to update not found
-        book.setBookId("12345");
+        book = createValidBookWithId();
         when(bookRepository.update(book)).thenReturn(false);
         result = bookService.update(book);
         assertFalse(result.isSuccess());
@@ -179,6 +175,12 @@ class BookServiceTest {
         book.setTitle("Valid Book Title");
         book.setAuthor("Valid Author Name");
         book.setIsbn("12345");
+        return book;
+    }
+
+    private Book createValidBookWithId(){
+        Book book = createValidBook();
+        book.setBookId("12345");
         return book;
     }
 }

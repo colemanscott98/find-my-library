@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
 import java.util.List;
+import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -33,7 +34,7 @@ class BookJdbcTemplateRepositoryTest {
     }
 
     @Test
-    void shouldFindSample() {
+    void shouldFindByIsbn() {
         Book sample = repository.findByIsbn("1234567890123");
         assertEquals("Sample Book", sample.getTitle());
         assertEquals("Author Name", sample.getAuthor());
@@ -42,24 +43,51 @@ class BookJdbcTemplateRepositoryTest {
         assertEquals("Fiction", sample.getGenre());
     }
 
-
     @Test
-    void findAll() {
+    void shouldAddBook() {
+        Book book = new Book();
+        book.setBookId(UUID.randomUUID().toString());
+        book.setIsbn("9780362189513");
+        book.setTitle("Secret Book");
+        book.setAuthor("Secret Author");
+
+        Book added = repository.add(book);
+
+        assertNotNull(added);
+        assertEquals("Secret Book", added.getTitle());
+        Book found = repository.findByIsbn("9780362189513");
+        assertNotNull(found);
     }
 
     @Test
-    void findByIsbn() {
+    void shouldUpdateBook() {
+        Book book = new Book();
+        book.setBookId(UUID.randomUUID().toString());
+        book.setIsbn("9780362189513");
+        book.setTitle("Original Title");
+        book.setAuthor("Test Author");
+        repository.add(book);
+
+        book.setTitle("Updated Title");
+        boolean updated = repository.update(book);
+
+        assertTrue(updated);
+        Book found = repository.findByIsbn("9780362189513");
+        assertEquals("Updated Title", found.getTitle());
     }
 
     @Test
-    void add() {
-    }
+    void shouldDeleteBook() {
+        Book book = new Book();
+        book.setBookId(UUID.randomUUID().toString());
+        book.setIsbn("9780362189513");
+        book.setTitle("Test Book");
+        book.setAuthor("Test Author");
+        repository.add(book);
 
-    @Test
-    void update() {
-    }
+        boolean deleted = repository.deleteById(book.getBookId());
 
-    @Test
-    void deleteById() {
+        assertTrue(deleted);
+        assertNull(repository.findByIsbn("9780362189513"));
     }
 }

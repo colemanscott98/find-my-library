@@ -1,5 +1,7 @@
 package learn.library.models;
 
+import java.util.List;
+
 public class Book {
     private String bookId;
     private String title;
@@ -72,5 +74,9 @@ public class Book {
 
     public void setDescription(String description) {
         this.description = description;
+    }
+
+    public void setLibraries(List<Library> libraries) {
+
     }
 }

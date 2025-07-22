@@ -11,6 +11,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.sql.PreparedStatement;
 import java.sql.Statement;
 import java.util.List;
+import java.util.UUID;
 
 @Repository
 public class AppUserJdbcTemplateRepository implements AppUserRepository{
@@ -65,20 +66,22 @@ public class AppUserJdbcTemplateRepository implements AppUserRepository{
     @Override
     @Transactional
     public AppUser add(AppUser user) {
+        String userId = UUID.randomUUID().toString();
+        user.setAppUserId(userId);
+
         final String sql = "insert into app_user (app_user_id, password_hash, disabled, email, first_name, last_name) " +
                 "VALUES (?, ?, ?, ?, ?, ?);";
 
-        KeyHolder keyHolder = new GeneratedKeyHolder();
         int rowsAffected = jdbcTemplate.update(connection -> {
-            PreparedStatement ps = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
-            ps.setString(1, java.util.UUID.randomUUID().toString());
+            PreparedStatement ps = connection.prepareStatement(sql);
+            ps.setString(1, userId);
             ps.setString(2, user.getPasswordHash());
             ps.setBoolean(3, user.isDisabled());
             ps.setString(4, user.getEmail());
             ps.setString(5, user.getFirstName());
             ps.setString(6, user.getLastName());
             return ps;
-        }, keyHolder);
+        });
 
         if (rowsAffected <= 0) {
             return null;
@@ -130,8 +133,6 @@ public class AppUserJdbcTemplateRepository implements AppUserRepository{
             jdbcTemplate.update(sql, user.getAppUserId(), roleName);
         }
     }
-
-    // Mappers in separate folder/classes
 
     private List getRolesByUserId(int appUserId) {
 

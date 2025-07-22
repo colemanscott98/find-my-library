@@ -49,6 +49,10 @@ class AppUserJdbcTemplateRepositoryTest {
         user.setEmail("appuser@gmail.com");
         assertTrue(repository.update(user));
 
+        AppUser actual = repository.findByEmail("appuser@gmail.com");
+        assertNotNull(actual);
+        assertEquals("Jessica", actual.getFirstName());
+
         assertNull(repository.findByEmail(APP_USER_EMAIL));
     }
 

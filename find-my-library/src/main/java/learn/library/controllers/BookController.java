@@ -11,7 +11,7 @@ import java.util.List;
 
 @RestController
 @CrossOrigin()
-@RequestMapping("api/book")
+@RequestMapping("/api/book")
 public class BookController {
 
     private final BookService bookService;

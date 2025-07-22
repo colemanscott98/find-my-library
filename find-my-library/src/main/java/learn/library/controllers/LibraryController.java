@@ -11,7 +11,7 @@ import java.util.List;
 
 @RestController
 @CrossOrigin()
-@RequestMapping("api/library")
+@RequestMapping("/api/library")
 public class LibraryController {
 
     private final LibraryService libraryService;

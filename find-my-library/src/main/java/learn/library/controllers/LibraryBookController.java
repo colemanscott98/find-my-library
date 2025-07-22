@@ -14,7 +14,7 @@ import java.util.List;
 @RequestMapping("/api/library-book")
 public class LibraryBookController {
 
-    private LibraryBookService libraryBookService;
+    private final LibraryBookService libraryBookService;
 
     public LibraryBookController(LibraryBookService libraryBookService) {
         this.libraryBookService = libraryBookService;

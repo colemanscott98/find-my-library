@@ -71,7 +71,7 @@ public class AppUserJdbcTemplateRepository implements AppUserRepository{
         KeyHolder keyHolder = new GeneratedKeyHolder();
         int rowsAffected = jdbcTemplate.update(connection -> {
             PreparedStatement ps = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
-            ps.setString(1, user.getAppUserId());
+            ps.setString(1, java.util.UUID.randomUUID().toString());
             ps.setString(2, user.getPasswordHash());
             ps.setBoolean(3, user.isDisabled());
             ps.setString(4, user.getEmail());

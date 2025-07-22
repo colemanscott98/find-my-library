@@ -62,7 +62,7 @@ public class CheckoutJdbcTemplateRepository implements CheckoutRepository {
         KeyHolder keyHolder = new GeneratedKeyHolder();
         int rowsAffected = jdbcTemplate.update(connection -> {
             PreparedStatement ps = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
-            ps.setString(1, checkout.getCheckoutId());
+            ps.setString(1, java.util.UUID.randomUUID().toString());
             ps.setString(2, checkout.getAppUserId());
             ps.setString(3, checkout.getLibraryBook().getLibraryBookId());
             ps.setDate(4, Date.valueOf(checkout.getCheckoutDate()));

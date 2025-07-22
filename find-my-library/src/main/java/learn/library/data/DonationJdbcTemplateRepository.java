@@ -71,7 +71,7 @@ public class DonationJdbcTemplateRepository implements DonationRepository {
         KeyHolder keyHolder = new GeneratedKeyHolder();
         int rowsAffected = jdbcTemplate.update(connection -> {
             PreparedStatement ps = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
-            ps.setString(1, donation.getDonationId()); // UUID string
+            ps.setString(1, java.util.UUID.randomUUID().toString()); // UUID string
             ps.setString(2, donation.getAppUserId());
             ps.setString(3, donation.getLibraryId());
             ps.setString(4, donation.getIsbn());

@@ -2,9 +2,9 @@ import { useEffect, useState } from "react";
 import { 
     APIProvider,
     Map,
-    InfoWindow,
-    useJsApiLoader
+    InfoWindow
 } from "@vis.gl/react-google-maps"
+import { useApiIsLoaded } from "@vis.gl/react-google-maps";
 import Markers from "./Markers";
 
 
@@ -13,7 +13,7 @@ function GoogleMap({libraries}) {
     const defaultPosition = { lat: 12, lng: 45 };
     const [open, setOpen] = useState(false);
     const [currentPosition, setCurrentPosition] = useState(defaultPosition);
-    const { isLoaded } = useJsApiLoader({
+    const { isLoaded } = useApiIsLoaded({
         googleMapsApiKey: process.env.GOOGLE_MAPS_API_KEY,
         libraries: libraries || []
     });

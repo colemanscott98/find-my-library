@@ -40,7 +40,7 @@ public class BookController {
         if(result.isSuccess()){
             return new ResponseEntity<>(result.getPayload(), HttpStatus.CREATED);
         }
-        return new ResponseEntity<>(result.getMessages(), HttpStatus.BAD_REQUEST);
+        return ErrorResponse.build(result);
     }
 
     @PutMapping("/{bookId}")
@@ -52,7 +52,7 @@ public class BookController {
         if(result.isSuccess()){
             return new ResponseEntity<>(HttpStatus.NO_CONTENT);
         }
-        return new ResponseEntity<>(result.getMessages(), HttpStatus.BAD_REQUEST);
+        return ErrorResponse.build(result);
     }
 
     @DeleteMapping("/{bookId}")

@@ -51,9 +51,7 @@ public class DonationController {
         if(result.isSuccess()){
             return new ResponseEntity<>(result.getPayload(), HttpStatus.CREATED);
         }
-        else{
-            return new ResponseEntity<>(result.getMessages(), HttpStatus.BAD_REQUEST);
-        }
+        return ErrorResponse.build(result);
     }
 
     @PutMapping("/{donationId}")
@@ -65,9 +63,7 @@ public class DonationController {
         if(result.isSuccess()){
             return new ResponseEntity<>(HttpStatus.NO_CONTENT);
         }
-        else{
-            return new ResponseEntity<>(result.getMessages(), HttpStatus.BAD_REQUEST);
-        }
+        return ErrorResponse.build(result);
     }
 
     @DeleteMapping("/{donationId}")

@@ -1,4 +1,5 @@
-import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { Route, BrowserRouter as Router, Routes } from "react-router-dom";
+import GoogleMap from './GoogleMap';
 import NavBar from "./NavBar";
 import Home from "./Home";
 import NotFound from "./NotFound";
@@ -22,7 +23,7 @@ import DonateBook from "./DonateABook";
 function App() {
   return (
     <>
-      <BrowserRouter>
+      <Router>
         <NavBar/>
         <Routes>
           <Route path="/" element={<Home/>}/>
@@ -44,9 +45,9 @@ function App() {
           <Route path="/about-us" element={<AboutUs/>}/>
           <Route path="*" element={<NotFound/>}/>
         </Routes>
-      </BrowserRouter>
+      </Router>
     </>
-  );
+  )
 }
 
 export default App;

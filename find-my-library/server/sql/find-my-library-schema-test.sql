@@ -1,0 +1,135 @@
+DROP DATABASE IF EXISTS find_my_library_test;
+CREATE DATABASE find_my_library_test;
+USE find_my_library_test;
+
+CREATE TABLE app_user (
+    app_user_id CHAR(36) PRIMARY KEY,
+    password_hash VARCHAR(2048) NOT NULL,
+    disabled BOOLEAN NOT NULL DEFAULT FALSE,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    first_name VARCHAR(50),
+    last_name VARCHAR(50)
+);
+
+CREATE TABLE `role` (
+    role_id CHAR(36) PRIMARY KEY,
+    name VARCHAR(50) NOT NULL UNIQUE
+);
+
+CREATE TABLE app_user_role (
+    app_user_id CHAR(36) NOT NULL,
+    role_id CHAR(36) NOT NULL,
+    CONSTRAINT pk_app_user_role PRIMARY KEY (app_user_id, role_id),
+    CONSTRAINT fk_app_user_role_app_user_id FOREIGN KEY (app_user_id) REFERENCES app_user (app_user_id) ON DELETE CASCADE,
+    CONSTRAINT fk_app_user_role_role_id FOREIGN KEY (role_id) REFERENCES `role`(role_id) ON DELETE CASCADE
+);
+
+CREATE TABLE libraries (
+    library_id CHAR(36) PRIMARY KEY,
+    `name` VARCHAR(100) NOT NULL,
+    address VARCHAR(255) NOT NULL,
+    latitude DECIMAL(9, 6) NOT NULL,
+    longitude DECIMAL(9, 6) NOT NULL
+);
+
+CREATE TABLE books (
+    book_id CHAR(36) PRIMARY KEY,
+    isbn VARCHAR(13) NOT NULL UNIQUE,
+    title VARCHAR(255) NOT NULL,
+    author VARCHAR(100) NOT NULL,
+    publisher VARCHAR(100),
+    publication_year INT,
+    genre VARCHAR(50),
+    `description` TEXT
+);
+
+CREATE TABLE `status` (
+    status_id INT PRIMARY KEY AUTO_INCREMENT,
+    `name` VARCHAR(50) NOT NULL UNIQUE
+);
+
+INSERT INTO `status` (status_id, `name`) VALUES
+(1, 'available'),
+(2, 'not available');
+
+CREATE TABLE library_books (
+    library_book_id CHAR(36) PRIMARY KEY,
+    library_id CHAR(36) NOT NULL,
+    book_id CHAR(36) NOT NULL,
+    status_id INT NOT NULL,
+    added_on DATE NOT NULL,
+    FOREIGN KEY (library_id) REFERENCES libraries(library_id) ON DELETE CASCADE,
+    FOREIGN KEY (book_id) REFERENCES books(book_id) ON DELETE CASCADE,
+    UNIQUE (library_id, book_id)
+);
+
+CREATE TABLE checkouts (
+    checkout_id CHAR(36) PRIMARY KEY,
+    app_user_id CHAR(36) NOT NULL,
+    library_book_id CHAR(36) NOT NULL,
+    checkout_date DATE NOT NULL,
+    FOREIGN KEY (app_user_id) REFERENCES app_user (app_user_id) ON DELETE CASCADE,
+    FOREIGN KEY (library_book_id) REFERENCES library_books(library_book_id) ON DELETE CASCADE
+);
+
+CREATE TABLE donations (
+    donation_id CHAR(36) PRIMARY KEY,
+    app_user_id CHAR(36) NOT NULL,
+    library_id CHAR(36) NOT NULL,
+    isbn VARCHAR(13) NOT NULL,
+    donation_date DATE NOT NULL,
+    FOREIGN KEY (app_user_id) REFERENCES app_user (app_user_id) ON DELETE CASCADE,
+    FOREIGN KEY (library_id) REFERENCES libraries(library_id) ON DELETE CASCADE,
+    FOREIGN KEY (isbn) REFERENCES books(isbn) ON DELETE CASCADE
+);
+
+delimiter //
+CREATE PROCEDURE set_known_good_state()
+BEGIN
+
+	DELETE FROM checkouts;
+    DELETE FROM donations;
+    DELETE FROM library_books;
+    DELETE FROM app_user_role;
+	DELETE FROM app_user;
+	DELETE FROM libraries;
+	DELETE FROM books;
+	DELETE FROM `status`;
+
+INSERT INTO `status` (status_id, `name`) VALUES
+	(1, 'available'),
+	(2, 'not available');
+
+INSERT INTO role (role_id, name) VALUES
+	(UUID(), 'USER'),
+	(UUID(), 'ADMIN');
+
+INSERT INTO app_user (app_user_id, password_hash, email, first_name, last_name, disabled) VALUES
+	(UUID(), 'testhashedpa$$word', 'user@mail.com', 'John', 'User', FALSE),
+	(UUID(), 'testhashedpa$$wordd', 'admin@mail.com', 'Jane', 'Admin', FALSE);
+
+INSERT INTO app_user_role (app_user_id, role_id) VALUES
+	((SELECT app_user_id FROM app_user WHERE email = 'user@mail.com'), (SELECT role_id FROM `role` WHERE name = 'USER')),
+	((SELECT app_user_id FROM app_user WHERE email = 'admin@mail.com'), (SELECT role_id FROM `role` WHERE name = 'ADMIN'));
+
+INSERT INTO libraries (library_id, `name`, address, latitude, longitude) VALUES
+	(UUID(), 'Main Library', '123 Main St', 28.415938, -81.342027),
+    (UUID(), 'Second Library', '765 First St', 39.875195, -82.953626),
+    (UUID(), 'Secret Library', '1800 Temple Lane', 38.986693, -104.807186);
+
+INSERT INTO books (book_id, isbn, title, author, publisher, publication_year, genre) VALUES
+	(UUID(), '1234567890123', 'Sample Book', 'Author Name', 'Publisher', 2020, 'Fiction'),
+    (UUID(), '9801234151123', 'Life Manual', 'PJ Author', 'RandomHouse', 1987, 'Non-Fiction'),
+    (UUID(), '2134125970017', 'Cooking Made Easy', 'Martha', 'Gardens', 2005, 'Non-Fiction');
+
+INSERT INTO library_books (library_book_id, library_id, book_id, status_id, added_on) VALUES
+	(UUID(), (SELECT library_id FROM libraries WHERE name = 'Main Library'),
+	(SELECT book_id FROM books WHERE isbn = '1234567890123'), 1, CURDATE()),
+    (UUID(), (SELECT library_id FROM libraries WHERE name = 'Second Library'),
+	(SELECT book_id FROM books WHERE isbn = '9801234151123'), 2, CURDATE()),
+    (UUID(), (SELECT library_id FROM libraries WHERE name = 'Secret Library'),
+	(SELECT book_id FROM books WHERE isbn = '2134125970017'), 2, CURDATE());
+
+END //
+
+DELIMITER ;

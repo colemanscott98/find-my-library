@@ -18,11 +18,9 @@ import java.util.List;
 public class LibraryJdbcTemplateRepository implements LibraryRepository {
 
     private final JdbcTemplate jdbcTemplate;
-    private final LibraryMapper libraryMapper;
 
-    public LibraryJdbcTemplateRepository(JdbcTemplate jdbcTemplate, LibraryMapper libraryMapper) {
+    public LibraryJdbcTemplateRepository(JdbcTemplate jdbcTemplate) {
         this.jdbcTemplate = jdbcTemplate;
-        this.libraryMapper = libraryMapper;
     }
 
     @Transactional
@@ -30,7 +28,7 @@ public class LibraryJdbcTemplateRepository implements LibraryRepository {
     public List<Library> findAll() {
         final String sql = "select library_id, name, address, latitude, longitude " +
                 "from libraries;";
-        List<Library> libraries = jdbcTemplate.query(sql, libraryMapper);
+        List<Library> libraries = jdbcTemplate.query(sql, new LibraryMapper());
         libraries.forEach(this::addBooks);
         return libraries;
     }
@@ -42,7 +40,7 @@ public class LibraryJdbcTemplateRepository implements LibraryRepository {
                 "from libraries " +
                 "where library_id = ?;";
 
-        Library library = jdbcTemplate.query(sql, libraryMapper, libraryId)
+        Library library = jdbcTemplate.query(sql, new LibraryMapper(), libraryId)
                 .stream()
                 .findFirst()
                 .orElse(null);

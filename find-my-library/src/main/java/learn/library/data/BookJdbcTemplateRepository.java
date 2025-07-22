@@ -17,11 +17,9 @@ import java.util.List;
 public class BookJdbcTemplateRepository implements BookRepository {
 
     private final JdbcTemplate jdbcTemplate;
-    private final BookMapper bookMapper;
 
-    public BookJdbcTemplateRepository(JdbcTemplate jdbcTemplate, BookMapper bookMapper) {
+    public BookJdbcTemplateRepository(JdbcTemplate jdbcTemplate) {
         this.jdbcTemplate = jdbcTemplate;
-        this.bookMapper = bookMapper;
     }
 
     @Transactional
@@ -30,7 +28,7 @@ public class BookJdbcTemplateRepository implements BookRepository {
         final String sql = "select book_id, isbn, title, author, publisher, publication_year, genre, description " +
                 "from books;";
 
-        List<Book> books = jdbcTemplate.query(sql, bookMapper);
+        List<Book> books = jdbcTemplate.query(sql, new BookMapper());
         books.forEach(this::addLibraries);
         return books;
     }
@@ -43,7 +41,7 @@ public class BookJdbcTemplateRepository implements BookRepository {
                 + "from books "
                 + "where isbn = ?;";
 
-        Book book = jdbcTemplate.query(sql, bookMapper, isbn).stream().findFirst().orElse(null);
+        Book book = jdbcTemplate.query(sql, new BookMapper(), isbn).stream().findFirst().orElse(null);
 
         if (book != null) {
             addLibraries(book);

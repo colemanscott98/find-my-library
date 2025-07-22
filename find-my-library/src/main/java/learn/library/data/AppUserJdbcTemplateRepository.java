@@ -16,11 +16,10 @@ import java.util.List;
 public class AppUserJdbcTemplateRepository implements AppUserRepository{
 
     private final JdbcTemplate jdbcTemplate;
-    private final AppUserMapper appUserMapper;
 
-    public AppUserJdbcTemplateRepository(JdbcTemplate jdbcTemplate, AppUserMapper appUserMapper) {
+    public AppUserJdbcTemplateRepository(JdbcTemplate jdbcTemplate) {
         this.jdbcTemplate = jdbcTemplate;
-        this.appUserMapper = appUserMapper;
+//        this.appUserMapper = appUserMapper;
     }
 
     @Override
@@ -31,7 +30,7 @@ public class AppUserJdbcTemplateRepository implements AppUserRepository{
                 + "from app_user "
                 + "where email = ?;";
 
-        AppUser user = jdbcTemplate.query(sql, appUserMapper, email)
+        AppUser user = jdbcTemplate.query(sql, new AppUserMapper(), email)
                 .stream()
                 .findFirst()
                 .orElse(null);

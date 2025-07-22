@@ -38,7 +38,7 @@ function DonateBook() {
         //         console.log(data)
         //     })
 
-        fetch(`${url}q=intitle:${book.searchTerm}&key=${apiKey}`)
+        fetch(`${url}?q=intitle:${book.searchTerm}&key=${apiKey}`)
             .then(response => response.json())
             .then(data => {
                 // Process our data

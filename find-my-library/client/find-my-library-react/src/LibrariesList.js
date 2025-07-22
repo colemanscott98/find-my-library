@@ -1,9 +1,98 @@
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+
 function LibrariesList() {
+    const [libraries, setLibraries] = useState([]);
+    const url = "";
+
+    // useEffect to fetch data when components mount
+    useEffect(() => {
+        fetch(url)
+            .then((response) => {
+                if (response.status === 200) { // Request has succeeded 
+                    return response.json();
+                } else { // Request has failed
+                    return Promise.reject(`Unexpected Status Code: ${response.status}`);
+                }
+            })
+            .then(data => 
+                // Set form state with the existing state data
+                setLibraries(data)
+            )
+            .catch(console.log)
+    }, [])
+
+    const handleDeleteLibrary = (libraryId) => {
+        const library = libraries.find(lib => lib.library_id === libraryId);
+
+        if (window.confirm( 
+            `Delete library: ${library.name} at ${library.address}`)) {
+            const init = {
+                method: 'DELETE'
+            }
+
+            fetch(`${url}/${libraryId}`, init)
+                .then(response => {
+                    if (response.status === 204) {
+                        // Create a copy of the array
+                        // Remove the library
+                        const newLibraries = libraries.filter(lib => lib.library_id !== libraryId);
+
+                        // Update the library state
+                        setLibraries(newLibraries);
+                    } else {
+                        return Promise.reject(`Unexpected Status Code: ${response.status}`);
+                    }
+                })
+                .catch(console.log)
+        }
+    }
+
     return (
         <>
             <section>
                 <div class="line"></div>
-                <h2>Libraries</h2>
+                <h2 className="mb-4">Libraries</h2>
+                <Link
+                    className="btn btn-success mb-4 ml-2"
+                    to={'/libraries/add'}
+                >
+                    Add Library 
+                </Link>
+                <table className="table table-striped table dark">
+                    <thead className="thead-dark">
+                        <tr>
+                            <th>Name</th>
+                            <th>Address</th>
+                            <th>Latitude</th>
+                            <th>Longitude</th>
+                        </tr>
+                    </thead>
+                </table>
+                <tbody>
+                    {libraries.map((library) => (
+                        <tr key={library.library_id}>
+                            <td>{library.name}</td>
+                            <td>{library.address}</td>
+                            <td>{library.latitude}</td>
+                            <td>{library.longitude}</td>
+                            <td>
+                                <Link
+                                    className="btn btn-warning mr-4"
+                                    to={`/libraries/edit/${library.library_id}`}
+                                >
+                                    Update
+                                </Link>
+                                <button
+                                    className="btn btn-danger mr-4"
+                                    onClick={() => handleDeleteLibrary(library.library_id)}
+                                >
+                                    Delete
+                                </button>
+                            </td>
+                        </tr>
+                    ))}
+                </tbody>
             </section>
         </>
     )

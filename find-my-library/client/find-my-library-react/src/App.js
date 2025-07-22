@@ -14,8 +14,7 @@ import LibrariesList from "./LibrariesList";
 import BookSearchResults from "./BookSearchResults";
 import AboutUs from "./AboutUs";
 import AddBook from "./AddABook";
-import UpdateLibrary from "./UpdateLibrary";
-import AddLibrary from "./AddLibrary";
+import LibraryForm from "./LibraryForm";
 import CheckedOutBooks from "./CheckedOutBooks";
 import BooksList from "./BooksList";
 import DonateBook from "./DonateABook";
@@ -34,8 +33,8 @@ function App() {
           <Route path="/account/admin" element={<AdminAccount/>}/>
           <Route path="/account/admin/manage" element={<Manage/>}/>
           <Route path="/account/admin/manage/libraries" element={<LibrariesList/>}/>
-          <Route path="/account/admin/manage/libraries/add" element={<AddLibrary/>}/>
-          <Route path="/account/admin/manage/libraries/update" element={<UpdateLibrary/>}/>
+          <Route path="/account/admin/manage/libraries/add" element={<LibraryForm/>}/>
+          <Route path="/account/admin/manage/libraries/edit/:id" element={<LibraryForm/>}/>
           <Route path="/account/admin/manage/books" element={<BooksList/>}/>
           <Route path="/account/admin/manage/books/add" element={<AddBook/>}/>
           <Route path="/book-search" element={<BookSearch/>}/>

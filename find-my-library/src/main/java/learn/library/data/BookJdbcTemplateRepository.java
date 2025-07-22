@@ -1,7 +1,9 @@
 package learn.library.data;
 
 import learn.library.data.mappers.BookMapper;
+import learn.library.data.mappers.LibraryMapper;
 import learn.library.models.Book;
+import learn.library.models.Library;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.jdbc.support.KeyHolder;
@@ -98,15 +100,19 @@ public class BookJdbcTemplateRepository implements BookRepository {
     @Override
     @Transactional
     public boolean deleteById(String bookId) {
-        // First, delete any associations in library_books
         jdbcTemplate.update("delete from library_books where book_id = ?;", bookId);
-        // Then, delete the book
         return jdbcTemplate.update("delete from books where book_id = ?;", bookId) > 0;
     }
 
     // Mappers in separate class - Map Row to Book and Map Row to Library
 
     private void addLibraries(Book book) {
-        // TODO
+        final String sql = "select l.library_id, l.name, l.address, l.latitude, l.longitude " +
+                "from libraries l " +
+                "join library_books lb ON l.library_id = lb.library_id " +
+                "where lb.book_id = ?;";
+
+        List<Library> libraries = jdbcTemplate.query(sql, new LibraryMapper(), book.getBookId());
+        book.setLibraries(libraries);
     }
 }

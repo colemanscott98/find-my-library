@@ -13,6 +13,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.Statement;
 import java.util.List;
+import java.util.UUID;
 
 @Repository
 public class DonationJdbcTemplateRepository implements DonationRepository {
@@ -65,19 +66,21 @@ public class DonationJdbcTemplateRepository implements DonationRepository {
     @Transactional
     @Override
     public Donation add(Donation donation) {
+        String donationId = UUID.randomUUID().toString();
+        donation.setDonationId(donationId);
+
         final String sql = "insert into donations (donation_id, app_user_id, library_id, isbn, donation_date) " +
                 "values (?, ?, ?, ?, ?);";
 
-        KeyHolder keyHolder = new GeneratedKeyHolder();
         int rowsAffected = jdbcTemplate.update(connection -> {
-            PreparedStatement ps = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
-            ps.setString(1, java.util.UUID.randomUUID().toString()); // UUID string
+            PreparedStatement ps = connection.prepareStatement(sql);
+            ps.setString(1, donationId);
             ps.setString(2, donation.getAppUserId());
             ps.setString(3, donation.getLibraryId());
             ps.setString(4, donation.getIsbn());
             ps.setDate(5, Date.valueOf(donation.getDonationDate()));
             return ps;
-        }, keyHolder);
+        });
 
         if (rowsAffected <= 0) {
             return null;
@@ -106,8 +109,4 @@ public class DonationJdbcTemplateRepository implements DonationRepository {
     public boolean deleteById(String donationId) {
         return jdbcTemplate.update("delete from donations where donation_id = ?;", donationId) > 0;
     }
-
-    // Mappers in separate class - Map row to AppUser, Map row to Library, Map row to Book,
-
-
 }

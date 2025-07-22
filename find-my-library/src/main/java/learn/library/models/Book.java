@@ -11,6 +11,7 @@ public class Book {
     private int publicationYear;
     private String genre;
     private String description;
+    private List<LibraryBook> libraryBooks;
 
     public String getBookId() {
         return bookId;

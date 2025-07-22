@@ -19,9 +19,6 @@ import java.util.List;
 public class LibraryBookJdbcTemplateRepository implements LibraryBookRepository {
 
     private final JdbcTemplate jdbcTemplate;
-    private final LibraryBookMapper libraryBookMapper = new LibraryBookMapper();
-    private final LibraryMapper libraryMapper = new LibraryMapper();
-    private final BookMapper bookMapper = new BookMapper();
 
     public LibraryBookJdbcTemplateRepository(JdbcTemplate jdbcTemplate) {
         this.jdbcTemplate = jdbcTemplate;
@@ -33,7 +30,7 @@ public class LibraryBookJdbcTemplateRepository implements LibraryBookRepository 
         final String sql = "select library_book_id, library_id, book_id, status_id, added_on " +
                 "from library_books " +
                 "where library_book_id = ?;";
-        return jdbcTemplate.query(sql, libraryBookMapper, libraryBookId)
+        return jdbcTemplate.query(sql, new LibraryBookMapper(), libraryBookId)
                 .stream()
                 .findFirst()
                 .orElse(null);
@@ -45,7 +42,7 @@ public class LibraryBookJdbcTemplateRepository implements LibraryBookRepository 
         final String sql = "select library_book_id, library_id, book_id, status_id, added_on " +
                 "from library_books " +
                 "where library_id = ?;";
-        return jdbcTemplate.query(sql, libraryBookMapper, libraryId);
+        return jdbcTemplate.query(sql, new LibraryBookMapper(), libraryId);
     }
 
     @Transactional
@@ -54,7 +51,7 @@ public class LibraryBookJdbcTemplateRepository implements LibraryBookRepository 
         final String sql = "select library_book_id, library_id, book_id, status_id, added_on " +
                 "from library_books " +
                 "where book_id = ?;";
-        return jdbcTemplate.query(sql, libraryBookMapper, bookId);
+        return jdbcTemplate.query(sql, new LibraryBookMapper(), bookId);
     }
 
     @Transactional

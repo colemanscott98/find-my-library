@@ -18,11 +18,9 @@ import java.util.List;
 public class CheckoutJdbcTemplateRepository implements CheckoutRepository {
 
     private final JdbcTemplate jdbcTemplate;
-    private final CheckoutMapper checkoutMapper;
 
-    public CheckoutJdbcTemplateRepository(JdbcTemplate jdbcTemplate, CheckoutMapper checkoutMapper) {
+    public CheckoutJdbcTemplateRepository(JdbcTemplate jdbcTemplate) {
         this.jdbcTemplate = jdbcTemplate;
-        this.checkoutMapper = checkoutMapper;
     }
 
     @Transactional
@@ -31,7 +29,7 @@ public class CheckoutJdbcTemplateRepository implements CheckoutRepository {
         final String sql = "select checkout_id, app_user_id, library_book_id, checkout_date " +
                 "from checkouts " +
                 "where checkout_id = ?;";
-        return jdbcTemplate.query(sql, checkoutMapper, checkoutId)
+        return jdbcTemplate.query(sql, new CheckoutMapper(), checkoutId)
                 .stream()
                 .findFirst()
                 .orElse(null);
@@ -43,7 +41,7 @@ public class CheckoutJdbcTemplateRepository implements CheckoutRepository {
         final String sql = "SELECT checkout_id, app_user_id, library_book_id, checkout_date " +
                 "from checkouts " +
                 "where app_user_id = ?;";
-        return jdbcTemplate.query(sql, checkoutMapper, appUserId);
+        return jdbcTemplate.query(sql, new CheckoutMapper(), appUserId);
     }
 
     @Transactional
@@ -52,7 +50,7 @@ public class CheckoutJdbcTemplateRepository implements CheckoutRepository {
         final String sql = "select checkout_id, app_user_id, library_book_id, checkout_date " +
                 "from checkouts " +
                 "where library_book_id = ?;";
-        return jdbcTemplate.query(sql, checkoutMapper, libraryBookId);
+        return jdbcTemplate.query(sql, new CheckoutMapper(), libraryBookId);
     }
 
     @Transactional

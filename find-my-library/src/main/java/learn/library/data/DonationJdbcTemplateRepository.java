@@ -18,11 +18,9 @@ import java.util.List;
 public class DonationJdbcTemplateRepository implements DonationRepository {
 
     private final JdbcTemplate jdbcTemplate;
-    private final DonationMapper donationMapper;
 
-    public DonationJdbcTemplateRepository(JdbcTemplate jdbcTemplate, DonationMapper donationMapper) {
+    public DonationJdbcTemplateRepository(JdbcTemplate jdbcTemplate ){
         this.jdbcTemplate = jdbcTemplate;
-        this.donationMapper = donationMapper;
     }
 
     @Transactional
@@ -31,7 +29,7 @@ public class DonationJdbcTemplateRepository implements DonationRepository {
         final String sql = "select donation_id, app_user_id, library_id, isbn, donation_date " +
                 "from donations " +
                 "where donation_id = ?;";
-        return jdbcTemplate.query(sql, donationMapper, donationId)
+        return jdbcTemplate.query(sql, new DonationMapper(), donationId)
                 .stream()
                 .findFirst()
                 .orElse(null);
@@ -43,7 +41,7 @@ public class DonationJdbcTemplateRepository implements DonationRepository {
         final String sql = "select donation_id, app_user_id, library_id, isbn, donation_date " +
                 "from donations " +
                 "where app_user_id = ?;";
-        return jdbcTemplate.query(sql, donationMapper, appUserId);
+        return jdbcTemplate.query(sql, new DonationMapper(), appUserId);
     }
 
     @Transactional
@@ -52,7 +50,7 @@ public class DonationJdbcTemplateRepository implements DonationRepository {
         final String sql = "select donation_id, app_user_id, library_id, isbn, donation_date " +
                 "from donations " +
                 "where library_id = ?;";
-        return jdbcTemplate.query(sql, donationMapper, libraryId);
+        return jdbcTemplate.query(sql, new DonationMapper(), libraryId);
     }
 
     @Transactional
@@ -61,7 +59,7 @@ public class DonationJdbcTemplateRepository implements DonationRepository {
         final String sql = "select donation_id, app_user_id, library_id, isbn, donation_date " +
                 "from donations " +
                 "where isbn = ?;";
-        return jdbcTemplate.query(sql, donationMapper, isbn);
+        return jdbcTemplate.query(sql, new DonationMapper(), isbn);
     }
 
     @Transactional

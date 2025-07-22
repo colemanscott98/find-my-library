@@ -27,10 +27,12 @@ public class LibraryBookMapper implements RowMapper<LibraryBook> {
     }
 
     private Status mapStatus(int statusId) {
-        return switch (statusId) {
-            case 1 -> Status.AVAILABLE;
-            case 2 -> Status.NOT_AVAILABLE;
-            default -> throw new IllegalArgumentException("Unknown status_id: " + statusId);
-        };
+        switch (statusId) {
+            case 1:
+                return Status.AVAILABLE;
+            case 2:
+                return Status.NOT_AVAILABLE;
+            default: throw new IllegalArgumentException("Unknown status_id: " + statusId);
+        }
     }
 }

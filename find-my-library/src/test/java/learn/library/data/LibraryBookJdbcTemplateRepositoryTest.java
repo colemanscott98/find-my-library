@@ -1,10 +1,29 @@
 package learn.library.data;
 
+import learn.library.models.Book;
+import learn.library.models.Library;
+import learn.library.models.LibraryBook;
+import learn.library.models.Status;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+
+import java.time.LocalDate;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+@SpringBootTest
 class LibraryBookJdbcTemplateRepositoryTest {
+
+    @Autowired
+    LibraryBookJdbcTemplateRepository repository;
+
+    @Autowired
+    KnownGoodState knownGoodState;
+
+    @BeforeEach
+    void setup() { knownGoodState.set();}
 
     @Test
     void findById() {
@@ -19,14 +38,46 @@ class LibraryBookJdbcTemplateRepositoryTest {
     }
 
     @Test
-    void add() {
+    void shouldAdd() {
+        LibraryBook lb = makeLibraryBook();
+        LibraryBook actual = repository.add(lb);
+
+        assertNotNull(actual);
+        assertEquals(lb, actual);
     }
 
     @Test
     void update() {
+        LibraryBook lb = makeLibraryBook();
+        lb.setAddedOn(LocalDate.now().plusDays(1));
+        assertTrue(repository.update(lb));
+
     }
 
     @Test
     void deleteById() {
+        LibraryBook lb = makeLibraryBook();
+        LibraryBook actual = repository.add(lb);
+
+        assertTrue(repository.deleteById(actual.getLibraryBookId()));
+        assertFalse(repository.deleteById(actual.getLibraryBookId()));
+    }
+
+    LibraryBook makeLibraryBook() {
+        LibraryBook lb = new LibraryBook();
+        lb.setStatus(Status.AVAILABLE);
+
+        Book book = new Book();
+        book.setAuthor("AT");
+        book.setTitle("Title");
+        lb.setBook(book);
+
+        Library library = new Library();
+        library.setName("test");
+        lb.setLibrary(library);
+
+        lb.setAddedOn(LocalDate.now());
+
+        return lb;
     }
 }

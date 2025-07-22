@@ -146,19 +146,7 @@ nav {
   color: white;
 }
 
-#addLibrary {
-  height: 60vh;
-  background-image: url(https://images.unsplash.com/photo-1531834685032-c34bf0d84c77?q=80&w=1397&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  background-size: cover;
-  background-repeat: no-repeat;
-  color: white;
-}
-
-#updateLibrary {
+#editLibrary {
   height: 60vh;
   background-image: url(https://images.unsplash.com/photo-1716641818730-377d944725c6?q=80&w=1456&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D);
   display: flex;

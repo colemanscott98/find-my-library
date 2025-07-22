@@ -13,6 +13,7 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.Statement;
 import java.util.List;
+import java.util.UUID;
 
 @Repository
 public class CheckoutJdbcTemplateRepository implements CheckoutRepository {
@@ -56,18 +57,20 @@ public class CheckoutJdbcTemplateRepository implements CheckoutRepository {
     @Transactional
     @Override
     public Checkout add(Checkout checkout) {
+        String checkoutId = UUID.randomUUID().toString();
+        checkout.setCheckoutId(checkoutId);
+
         final String sql = "insert into checkouts (checkout_id, app_user_id, library_book_id, checkout_date) " +
                 "values (?, ?, ?, ?);";
 
-        KeyHolder keyHolder = new GeneratedKeyHolder();
         int rowsAffected = jdbcTemplate.update(connection -> {
-            PreparedStatement ps = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
-            ps.setString(1, java.util.UUID.randomUUID().toString());
+            PreparedStatement ps = connection.prepareStatement(sql);
+            ps.setString(1, checkoutId);
             ps.setString(2, checkout.getAppUserId());
             ps.setString(3, checkout.getLibraryBook().getLibraryBookId());
             ps.setDate(4, Date.valueOf(checkout.getCheckoutDate()));
             return ps;
-        }, keyHolder);
+        });
 
         if (rowsAffected <= 0) {
             return null;

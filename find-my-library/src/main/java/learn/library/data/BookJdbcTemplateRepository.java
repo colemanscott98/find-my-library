@@ -55,13 +55,15 @@ public class BookJdbcTemplateRepository implements BookRepository {
     @Override
     public Book add(Book book) {
 
+        String bookId = UUID.randomUUID().toString();
+        book.setBookId(bookId);
+
         final String sql = "insert into books (book_id, isbn, title, author, publisher, publication_year, genre, description) " +
                 "VALUES (?, ?, ?, ?, ?, ?, ?, ?);";
 
-        KeyHolder keyHolder = new GeneratedKeyHolder();
         int rowsAffected = jdbcTemplate.update(connection -> {
-            PreparedStatement ps = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
-            ps.setString(1, java.util.UUID.randomUUID().toString());
+            PreparedStatement ps = connection.prepareStatement(sql);
+            ps.setString(1, bookId);
             ps.setString(2, book.getIsbn());
             ps.setString(3, book.getTitle());
             ps.setString(4, book.getAuthor());
@@ -70,7 +72,7 @@ public class BookJdbcTemplateRepository implements BookRepository {
             ps.setString(7, book.getGenre());
             ps.setString(8, book.getDescription());
             return ps;
-        }, keyHolder);
+        });
 
         if (rowsAffected <= 0) {
             return null;
@@ -103,8 +105,6 @@ public class BookJdbcTemplateRepository implements BookRepository {
         jdbcTemplate.update("delete from library_books where book_id = ?;", bookId);
         return jdbcTemplate.update("delete from books where book_id = ?;", bookId) > 0;
     }
-
-    // Mappers in separate class - Map Row to Book and Map Row to Library
 
     private void addLibraries(Book book) {
         final String sql = "select l.library_id, l.name, l.address, l.latitude, l.longitude " +

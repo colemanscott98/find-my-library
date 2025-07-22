@@ -29,7 +29,6 @@ class BookJdbcTemplateRepositoryTest {
     void shouldFindAllBooks() {
         List<Book> books = repository.findAll();
         assertNotNull(books);
-        System.out.println(books);
         assertTrue(books.size() > 0);
     }
 

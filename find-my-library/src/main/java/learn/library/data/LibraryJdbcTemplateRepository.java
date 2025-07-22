@@ -13,6 +13,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.sql.PreparedStatement;
 import java.sql.Statement;
 import java.util.List;
+import java.util.UUID;
 
 @Repository
 public class LibraryJdbcTemplateRepository implements LibraryRepository {
@@ -55,25 +56,23 @@ public class LibraryJdbcTemplateRepository implements LibraryRepository {
     @Transactional
     @Override
     public Library add(Library library) {
+        String libraryId = UUID.randomUUID().toString();
+        library.setLibraryId(libraryId);
+
         final String sql = "insert into libraries (library_id, name, address, latitude, longitude) " +
                 "values (?, ?, ?, ?, ?);";
 
-        KeyHolder keyHolder = new GeneratedKeyHolder();
         int rowsAffected = jdbcTemplate.update(connection -> {
-            PreparedStatement ps = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
-            ps.setString(1, java.util.UUID.randomUUID().toString());
+            PreparedStatement ps = connection.prepareStatement(sql);
+            ps.setString(1, libraryId);
             ps.setString(2, library.getName());
             ps.setString(3, library.getAddress());
             ps.setBigDecimal(4, library.getLatitude());
             ps.setBigDecimal(5, library.getLongitude());
             return ps;
-        }, keyHolder);
+        });
 
-        if (rowsAffected <= 0) {
-            return null;
-        }
-
-        return library;
+        return rowsAffected > 0 ? library : null;
     }
 
     @Transactional

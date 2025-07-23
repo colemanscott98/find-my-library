@@ -35,7 +35,7 @@ public class DonationController {
         return donationService.findByAppUserId(userId);
     }
 
-    @GetMapping("/library/{userId}")
+    @GetMapping("/library/{libraryId}")
     public List<Donation> findByLibraryId(@PathVariable String libraryId){
         return donationService.findByLibraryId(libraryId);
     }

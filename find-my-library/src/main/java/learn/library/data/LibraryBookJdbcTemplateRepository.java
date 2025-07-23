@@ -28,9 +28,13 @@ public class LibraryBookJdbcTemplateRepository implements LibraryBookRepository 
     @Transactional
     @Override
     public LibraryBook findById(String libraryBookId) {
-        final String sql = "select library_book_id, library_id, book_id, status_id, added_on " +
-                "from library_books " +
-                "where library_book_id = ?;";
+        final String sql = "select lb.library_book_id, lb.library_id, lb.book_id, lb.status_id, lb.added_on, " +
+                "b.book_id as book_identity, b.title, b.author, b.isbn as isbn, b.genre, b.description, b.publication_year, b.publisher, " +
+                "l.library_id as library_identity, l.`name`, l.address, l.latitude, l.longitude " +
+                "from library_books lb " +
+                "join books b on lb.book_id = b.book_id " +
+                "join libraries l on lb.library_id = l.library_id " +
+                "where lb.library_book_id = ?;";
         return jdbcTemplate.query(sql, new LibraryBookMapper(), libraryBookId)
                 .stream()
                 .findFirst()
@@ -40,9 +44,13 @@ public class LibraryBookJdbcTemplateRepository implements LibraryBookRepository 
     @Transactional
     @Override
     public List<LibraryBook> findByLibraryId(String libraryId) {
-        final String sql = "select library_book_id, library_id, book_id, status_id, added_on " +
-                "from library_books " +
-                "where library_id = ?;";
+        final String sql = "select lb.library_book_id, lb.library_id, lb.book_id, lb.status_id, lb.added_on, " +
+                "b.book_id as book_identity, b.title, b.author, b.isbn as isbn, b.genre, b.description, b.publication_year, b.publisher, " +
+                "l.library_id as library_identity, l.`name`, l.address, l.latitude, l.longitude " +
+                "from library_books lb " +
+                "join books b on lb.book_id = b.book_id " +
+                "join libraries l on lb.library_id = l.library_id " +
+                "where lb.library_id = ?;";
         return jdbcTemplate.query(sql, new LibraryBookMapper(), libraryId);
     }
 
@@ -101,4 +109,7 @@ public class LibraryBookJdbcTemplateRepository implements LibraryBookRepository 
     public boolean deleteById(String libraryBookId) {
         return jdbcTemplate.update("delete from library_books where library_book_id = ?;", libraryBookId) > 0;
     }
+
+    // Mappers in separate class - Map Row to LibraryBook, Map row to Book, Map Row to Library
+
 }

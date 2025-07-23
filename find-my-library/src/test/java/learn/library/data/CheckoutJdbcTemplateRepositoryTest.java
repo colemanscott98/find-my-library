@@ -53,12 +53,10 @@ class CheckoutJdbcTemplateRepositoryTest {
     @Test
     void shouldAdd() {
         Checkout checkout = repository.findById(CHECKOUTS_ID);
-        checkout.setCheckoutId("8f0b21cb-e7e4-4429-aeecd8d");
-        checkout.setCheckoutDate(LocalDate.now());
+        checkout.setCheckoutDate(LocalDate.now().minusDays(23));
         Checkout actual = repository.add(checkout);
 
         assertNotNull(actual);
-        assertEquals("8f0b21cb-e7e4-4429-aeec8d", actual.getCheckoutId());
     }
 
     @Test

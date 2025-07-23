@@ -126,7 +126,7 @@ INSERT INTO libraries (library_id, `name`, address, latitude, longitude) VALUES
     (UUID(), 'Secret Library', '1800 Temple Lane', 38.986693, -104.807186);
 
 INSERT INTO books (book_id, isbn, title, author, publisher, publication_year, genre) VALUES
-	(UUID(), '1234567890123', 'Sample Book', 'Author Name', 'Publisher', 2020, 'Fiction'),
+	('c36e16c3-a30a-4a56-8324-3d13f95bc413', '1234567890123', 'Sample Book', 'Author Name', 'Publisher', 2020, 'Fiction'),
     (UUID(), '9801234151123', 'Life Manual', 'PJ Author', 'RandomHouse', 1987, 'Non-Fiction'),
     (UUID(), '2134125970017', 'Cooking Made Easy', 'Martha', 'Gardens', 2005, 'Non-Fiction');
 
@@ -139,7 +139,7 @@ INSERT INTO library_books (library_book_id, library_id, book_id, status_id, adde
 	(SELECT book_id FROM books WHERE isbn = '2134125970017'), 2, CURDATE());
 
 INSERT INTO checkouts (checkout_id, app_user_id, library_book_id, checkout_date) VALUES
-	(UUID(),
+	('f2325511-5aa7-4879-9ef8-a5f7c4558591',
 	 (SELECT app_user_id FROM app_user WHERE email = 'user@mail.com'),
 	 (SELECT library_book_id FROM library_books WHERE library_id = (SELECT library_id FROM libraries WHERE name = 'Main Library')),
 	 CURDATE());
@@ -150,7 +150,7 @@ INSERT INTO donations (donation_id, app_user_id, library_id, isbn, donation_date
 	 (SELECT library_id FROM libraries WHERE name = 'Main Library'),
 	 '1234567890123',
 	 CURDATE());
-
+     
 END //
 
 DELIMITER ;

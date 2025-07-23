@@ -1,6 +1,7 @@
 package learn.library.controllers;
 
 import learn.library.domain.BookService;
+import learn.library.domain.GoogleBooksService;
 import learn.library.domain.Result;
 import learn.library.models.Book;
 import org.springframework.http.HttpStatus;
@@ -15,14 +16,22 @@ import java.util.List;
 public class BookController {
 
     private final BookService bookService;
+    private final GoogleBooksService googleBooksService;
 
-    public BookController(BookService bookService){
+    public BookController(BookService bookService, GoogleBooksService googleBooksService){
         this.bookService = bookService;
+        this.googleBooksService = googleBooksService;
     }
 
     @GetMapping
     public List<Book> findAll(){
         return bookService.findAll();
+    }
+
+    @GetMapping("/search")
+    public ResponseEntity<List<Book>> searchBooks(@RequestParam(name="q") String q) throws Exception {
+        List<Book> data = googleBooksService.searchBooks(q);
+        return ResponseEntity.ok(data);
     }
 
     @GetMapping("/{isbn}")

@@ -215,6 +215,7 @@ class DonationServiceTest {
         Donation donation = new Donation();
         donation.setAppUserId("USERID");
         donation.setLibraryId("LIBRARYID");
+        donation.setIsbn("ABCDE");
         LibraryBook libraryBook = new LibraryBook();
         libraryBook.setLibraryBookId("12345");
         donation.setLibraryBook(libraryBook);

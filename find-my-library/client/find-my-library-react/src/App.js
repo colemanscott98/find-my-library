@@ -1,5 +1,4 @@
 import { Route, BrowserRouter as Router, Routes } from "react-router-dom";
-import GoogleMap from './GoogleMap';
 import Navbar from "./Navbar";
 import Home from "./Home";
 import NotFound from "./NotFound";

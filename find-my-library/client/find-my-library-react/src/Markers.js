@@ -48,11 +48,12 @@ import { useNavigate } from 'react-router-dom';
         <>
            {libraries.map(library => 
                 <AdvancedMarker 
+                    key={library.libraryId}
                     position={{lat: library.latitude, lng: library.longitude}} 
-                    ref={marker => setMarkerRef(marker, library.key)}
-                    onClick={() => handleMarkerClick(library.getId())}
+                    ref={marker => setMarkerRef(marker, library.libraryId)}
+                    onClick={() => handleMarkerClick(library.libraryId)}
                 >
-                    <span>📚</span>
+                    <span style={{fontSize: "24px"}}>📚</span>
                 </AdvancedMarker>
            )}
         </>

@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { APIProvider } from "@vis.gl/react-google-maps";
+import GoogleMap from "./GoogleMap";
 
 function LibrariesList() {
     const [libraries, setLibraries] = useState([]);
@@ -51,6 +53,9 @@ function LibrariesList() {
     return (
         <>
             <section>
+                <APIProvider apiKey={process.env.REACT_APP_GOOGLE_MAPS_API_KEY}>
+                    <GoogleMap libraries={libraries}/>
+                </APIProvider>
                 <div class="line"></div>
                 <h2 className="mb-4">Libraries</h2>
                 <Link

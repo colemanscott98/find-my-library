@@ -1,0 +1,186 @@
+# library.http
+
+# Variables
+@host = http://localhost:8080
+@contentType = application/json
+@userToken =
+@adminToken =
+
+@libraryId =
+
+@newLibraryId = 
+
+### Register a new USER
+POST {{host}}/api/user/register
+Content-Type: {{contentType}}
+
+{
+  "username": "testuser@example.com",
+  "password": "testpassword123"
+}
+
+
+
+### Register an existing USER (expect 400 Bad Request)
+POST {{host}}/api/user/register
+Content-Type: {{contentType}}
+
+{
+  "username": "user@mail.com",
+  "password": "password123"
+}
+
+### Authenticate as USER
+POST {{host}}/api/user/authenticate
+Content-Type: {{contentType}}
+
+{
+  "username": "user@mail.com",
+  "password": "password123"
+}
+
+
+
+### Authenticate as ADMIN
+POST {{host}}/api/user/authenticate
+Content-Type: {{contentType}}
+
+{
+  "username": "admin@mail.com",
+  "password": "adminpassword"
+}
+
+
+### Get all libraries (USER role)
+GET {{host}}/api/library
+Content-Type: {{contentType}}
+Authorization: Bearer {{userToken}}
+
+
+
+### Get all libraries (ADMIN role)
+GET {{host}}/api/library
+Content-Type: {{contentType}}
+Authorization: Bearer {{adminToken}}
+
+### Get library by ID (USER role)
+GET {{host}}/api/library/{{libraryId}}
+Content-Type: {{contentType}}
+Authorization: Bearer {{userToken}}
+
+### Get library by invalid ID (USER role, expect 404 Not Found)
+GET {{host}}/api/library/doesnotexist
+Content-Type: {{contentType}}
+Authorization: Bearer {{userToken}}
+
+### Add a library (ADMIN role)
+POST {{host}}/api/library
+Content-Type: {{contentType}}
+Authorization: Bearer {{adminToken}}
+
+{
+  "name": "New Library",
+  "address": "456 New St",
+  "latitude": 40.123456,
+  "longitude": -83.654321,
+  "libraryBooks": []
+}
+
+
+
+### Add a library with invalid data (ADMIN role, expect 400 Bad Request)
+POST {{host}}/api/library
+Content-Type: {{contentType}}
+Authorization: Bearer {{adminToken}}
+
+{
+  "name": "",
+  "address": "789 Invalid St",
+  "latitude": 40.123456,
+  "longitude": -83.654321,
+  "libraryBooks": []
+}
+
+### Add a library (USER role, expect 403 Forbidden)
+POST {{host}}/api/library
+Content-Type: {{contentType}}
+Authorization: Bearer {{userToken}}
+
+{
+  "name": "Unauthorized Library",
+  "address": "123 Forbidden St",
+  "latitude": 42.123456,
+  "longitude": -82.654321,
+  "libraryBooks": []
+}
+
+### Update a library (ADMIN role)
+PUT {{host}}/api/library/{{libraryId}}
+Content-Type: {{contentType}}
+Authorization: Bearer {{adminToken}}
+
+{
+  "libraryId": "{{libraryId}}",
+  "name": "Updated Library",
+  "address": "789 Updated St",
+  "latitude": 41.123456,
+  "longitude": -81.654321,
+  "libraryBooks": []
+}
+
+### Update a library with mismatched ID (ADMIN role, expect 409 Conflict)
+PUT {{host}}/api/library/{{libraryId}}
+Content-Type: {{contentType}}
+Authorization: Bearer {{adminToken}}
+
+{
+  "libraryId": "999e4567-e89b-12d3-a456-426614174999",
+  "name": "Mismatched Library",
+  "address": "123 Mismatch St",
+  "latitude": 28.415938,
+  "longitude": -81.342027,
+  "libraryBooks": []
+}
+
+### Update a library with invalid data (ADMIN role, expect 400 Bad Request)
+PUT {{host}}/api/library/{{libraryId}}
+Content-Type: {{contentType}}
+Authorization: Bearer {{adminToken}}
+
+{
+  "libraryId": "{{libraryId}}",
+  "name": "",
+  "address": "789 Invalid St",
+  "latitude": 41.123456,
+  "longitude": -81.654321,
+  "libraryBooks": []
+}
+
+### Update a library (USER role, expect 403 Forbidden)
+PUT {{host}}/api/library/{{libraryId}}
+Content-Type: {{contentType}}
+Authorization: Bearer {{userToken}}
+
+{
+  "libraryId": "{{libraryId}}",
+  "name": "Unauthorized Update",
+  "address": "123 Unauthorized St",
+  "latitude": 42.123456,
+  "longitude": -82.654321,
+  "libraryBooks": []
+}
+
+### Delete a library (ADMIN role)
+DELETE {{host}}/api/library/{{newLibraryId}}
+Content-Type: {{contentType}}
+Authorization: Bearer {{adminToken}}
+
+### Delete a library with invalid ID (ADMIN role, expect 404 Not Found)
+DELETE {{host}}/api/library/notvalidid
+Content-Type: {{contentType}}
+Authorization: Bearer {{adminToken}}
+
+### Delete a library (USER role, expect 403 Forbidden)
+DELETE {{host}}/api/library/{{libraryId}}
+Content-Type: {{contentType}}
+Authorization: Bearer {{userToken}}

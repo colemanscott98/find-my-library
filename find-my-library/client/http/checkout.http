@@ -1,0 +1,217 @@
+# requests.http
+
+# Variables
+@host = http://localhost:8080
+@contentType = application/json
+@userToken = eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJmaW5kLW15LWxpYnJhcnkiLCJzdWIiOiJ1c2VyQG1haWwuY29tIiwiYXV0aG9yaXRpZXMiOiJST0xFX1VTRVIiLCJleHAiOjE3NTMyNjIyOTd9.p9p-bEUrRl8q-8PKOs8e6gIuV1s5fE7-NEe0p_nugHc
+@adminToken = eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJmaW5kLW15LWxpYnJhcnkiLCJzdWIiOiJ1c2VyQG1haWwuY29tIiwiYXV0aG9yaXRpZXMiOiJST0xFX1VTRVIiLCJleHAiOjE3NTMyNjIxMzB9.0HP6UFKJTLFr7Om1mSZGK0wPRdZxQRiSJATfHGez1Qw
+@userId = ceb4d7e4-54ff-4398-9bc0-fa17aa46c725
+@libraryId = 123e4567-e89b-12d3-a456-426614174004
+@bookId = 123e4567-e89b-12d3-a456-426614174002
+@libraryBookId = 123e4567-e89b-12d3-a456-426614174005
+@checkoutId = 123e4567-e89b-12d3-a456-426614174006
+@newCheckoutId = 
+
+### Authenticate as USER
+POST {{host}}/api/user/authenticate
+Content-Type: {{contentType}}
+
+{
+  "username": "user@mail.com",
+  "password": "password123"
+}
+
+### Authenticate as ADMIN
+POST {{host}}/api/user/authenticate
+Content-Type: {{contentType}}
+
+{
+  "username": "admin@mail.com",
+  "password": "adminpassword"
+}
+
+### Get checkout by ID (USER role)
+GET {{host}}/api/checkout/{{checkoutId}}
+Content-Type: {{contentType}}
+Authorization: Bearer {{userToken}}
+
+### Get checkout by invalid ID (USER role, expect 404)
+GET {{host}}/api/checkout/999e4567-e89b-12d3-a456-426614174999
+Content-Type: {{contentType}}
+Authorization: Bearer {{userToken}}
+
+### Get checkouts by user ID (USER role)
+GET {{host}}/api/checkout/user/{{userId}}
+Content-Type: {{contentType}}
+Authorization: Bearer {{userToken}}
+
+### Get checkouts by library book ID (USER role)
+GET {{host}}/api/checkout/library-book/{{libraryBookId}}
+Content-Type: {{contentType}}
+Authorization: Bearer {{userToken}}
+
+### Add a checkout (ADMIN role)
+POST {{host}}/api/checkout
+Content-Type: {{contentType}}
+Authorization: Bearer {{adminToken}}
+
+{
+  "appUserId": "{{userId}}",
+  "libraryBook": {
+    "libraryBookId": "{{libraryBookId}}",
+    "library": { "libraryId": "{{libraryId}}", "name": "Main Library", "address": "123 Main St", "latitude": 28.415938, "longitude": -81.342027 },
+    "book": { "bookId": "{{bookId}}", "title": "The Great Gatsby", "author": "F. Scott Fitzgerald", "isbn": "9780743273565" },
+    "status": "AVAILABLE",
+    "addedOn": "2025-07-01"
+  },
+  "checkoutDate": "2025-07-23"
+}
+
+### Add a checkout with missing appUserId (ADMIN role, expect 400, "App user is required")
+POST {{host}}/api/checkout
+Content-Type: {{contentType}}
+Authorization: Bearer {{adminToken}}
+
+{
+  "appUserId": null,
+  "libraryBook": {
+    "libraryBookId": "{{libraryBookId}}",
+    "library": { "libraryId": "{{libraryId}}", "name": "Main Library", "address": "123 Main St", "latitude": 28.415938, "longitude": -81.342027 },
+    "book": { "bookId": "{{bookId}}", "title": "The Great Gatsby", "author": "F. Scott Fitzgerald", "isbn": "9780743273565" },
+    "status": "AVAILABLE",
+    "addedOn": "2025-07-01"
+  },
+  "checkoutDate": "2025-07-23"
+}
+
+### Add a checkout with missing libraryBook (ADMIN role, expect 400, "Library book is required")
+POST {{host}}/api/checkout
+Content-Type: {{contentType}}
+Authorization: Bearer {{adminToken}}
+
+{
+  "appUserId": "{{userId}}",
+  "libraryBook": null,
+  "checkoutDate": "2025-07-23"
+}
+
+### Add a checkout with missing checkoutDate (ADMIN role, expect 400, "Checkout date is required")
+POST {{host}}/api/checkout
+Content-Type: {{contentType}}
+Authorization: Bearer {{adminToken}}
+
+{
+  "appUserId": "{{userId}}",
+  "libraryBook": {
+    "libraryBookId": "{{libraryBookId}}",
+    "library": { "libraryId": "{{libraryId}}", "name": "Main Library", "address": "123 Main St", "latitude": 28.415938, "longitude": -81.342027 },
+    "book": { "bookId": "{{bookId}}", "title": "The Great Gatsby", "author": "F. Scott Fitzgerald", "isbn": "9780743273565" },
+    "status": "AVAILABLE",
+    "addedOn": "2025-07-01"
+  },
+  "checkoutDate": null
+}
+
+### Add a checkout (USER role, expect 403)
+POST {{host}}/api/checkout
+Content-Type: {{contentType}}
+Authorization: Bearer {{userToken}}
+
+{
+  "appUserId": "{{userId}}",
+  "libraryBook": {
+    "libraryBookId": "{{libraryBookId}}",
+    "library": { "libraryId": "{{libraryId}}", "name": "Main Library", "address": "123 Main St", "latitude": 28.415938, "longitude": -81.342027 },
+    "book": { "bookId": "{{bookId}}", "title": "The Great Gatsby", "author": "F. Scott Fitzgerald", "isbn": "9780743273565" },
+    "status": "AVAILABLE",
+    "addedOn": "2025-07-01"
+  },
+  "checkoutDate": "2025-07-23"
+}
+
+### Update a checkout (ADMIN role)
+PUT {{host}}/api/checkout/{{checkoutId}}
+Content-Type: {{contentType}}
+Authorization: Bearer {{adminToken}}
+
+{
+  "checkoutId": "{{checkoutId}}",
+  "appUserId": "{{userId}}",
+  "libraryBook": {
+    "libraryBookId": "{{libraryBookId}}",
+    "library": { "libraryId": "{{libraryId}}", "name": "Main Library", "address": "123 Main St", "latitude": 28.415938, "longitude": -81.342027 },
+    "book": { "bookId": "{{bookId}}", "title": "The Great Gatsby", "author": "F. Scott Fitzgerald", "isbn": "9780743273565" },
+    "status": "AVAILABLE",
+    "addedOn": "2025-07-01"
+  },
+  "checkoutDate": "2025-07-23"
+}
+
+### Update a checkout with mismatched ID (ADMIN role, expect 409)
+PUT {{host}}/api/checkout/{{checkoutId}}
+Content-Type: {{contentType}}
+Authorization: Bearer {{adminToken}}
+
+{
+  "checkoutId": "999e4567-e89b-12d3-a456-426614174999",
+  "appUserId": "{{userId}}",
+  "libraryBook": {
+    "libraryBookId": "{{libraryBookId}}",
+    "library": { "libraryId": "{{libraryId}}", "name": "Main Library", "address": "123 Main St", "latitude": 28.415938, "longitude": -81.342027 },
+    "book": { "bookId": "{{bookId}}", "title": "The Great Gatsby", "author": "F. Scott Fitzgerald", "isbn": "9780743273565" },
+    "status": "AVAILABLE",
+    "addedOn": "2025-07-01"
+  },
+  "checkoutDate": "2025-07-23"
+}
+
+### Update a checkout with missing appUserId (ADMIN role, expect 400, "App user is required")
+PUT {{host}}/api/checkout/{{checkoutId}}
+Content-Type: {{contentType}}
+Authorization: Bearer {{adminToken}}
+
+{
+  "checkoutId": "{{checkoutId}}",
+  "appUserId": null,
+  "libraryBook": {
+    "libraryBookId": "{{libraryBookId}}",
+    "library": { "libraryId": "{{libraryId}}", "name": "Main Library", "address": "123 Main St", "latitude": 28.415938, "longitude": -81.342027 },
+    "book": { "bookId": "{{bookId}}", "title": "The Great Gatsby", "author": "F. Scott Fitzgerald", "isbn": "9780743273565" },
+    "status": "AVAILABLE",
+    "addedOn": "2025-07-01"
+  },
+  "checkoutDate": "2025-07-23"
+}
+
+### Update a checkout (USER role, expect 403)
+PUT {{host}}/api/checkout/{{checkoutId}}
+Content-Type: {{contentType}}
+Authorization: Bearer {{userToken}}
+
+{
+  "checkoutId": "{{checkoutId}}",
+  "appUserId": "{{userId}}",
+  "libraryBook": {
+    "libraryBookId": "{{libraryBookId}}",
+    "library": { "libraryId": "{{libraryId}}", "name": "Main Library", "address": "123 Main St", "latitude": 28.415938, "longitude": -81.342027 },
+    "book": { "bookId": "{{bookId}}", "title": "The Great Gatsby", "author": "F. Scott Fitzgerald", "isbn": "9780743273565" },
+    "status": "AVAILABLE",
+    "addedOn": "2025-07-01"
+  },
+  "checkoutDate": "2025-07-23"
+}
+
+### Delete a checkout (ADMIN role)
+DELETE {{host}}/api/checkout/{{newCheckoutId}}
+Content-Type: {{contentType}}
+Authorization: Bearer {{adminToken}}
+
+### Delete a checkout with invalid ID (ADMIN role, expect 404)
+DELETE {{host}}/api/checkout/notvalid
+Content-Type: {{contentType}}
+Authorization: Bearer {{adminToken}}
+
+### Delete a checkout (USER role, expect 403)
+DELETE {{host}}/api/checkout/{{checkoutId}}
+Content-Type: {{contentType}}
+Authorization: Bearer {{userToken}}

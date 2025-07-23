@@ -1,0 +1,183 @@
+# requests.http
+
+# Variables
+@host = http://localhost:8080
+@contentType = application/json
+@userToken = 
+@adminToken = eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJmaW5kLW15LWxpYnJhcnkiLCJzdWIiOiJhZG1pbkBtYWlsLmNvbSIsImF1dGhvcml0aWVzIjoiUk9MRV9BRE1JTixST0xFX1VTRVIiLCJleHAiOjE3NTMyNjE2OTV9.WEmyM5D08VxKROWZq6JOuXF5Lauuiu7fBUbx9cFHnBI
+@libraryId = 1e4b2efc-e321-44e9-9687-478aab1c6840
+@bookId = 18c56d79-f41b-4f39-ba69-98e7f07bf103
+@libraryBookId = 7d9bcd8c-033f-4d49-bb1d-ba287ab89484
+@newLibraryBookId = 
+
+### Authenticate as USER
+POST {{host}}/api/user/authenticate
+Content-Type: {{contentType}}
+
+{
+  "username": "user@mail.com",
+  "password": "password123"
+}
+
+### Authenticate as ADMIN
+POST {{host}}/api/user/authenticate
+Content-Type: {{contentType}}
+
+{
+  "username": "admin@mail.com",
+  "password": "adminpassword"
+}
+
+### Get library books by library ID (USER role)
+GET {{host}}/api/library-book/library/{{libraryId}}
+Content-Type: {{contentType}}
+Authorization: Bearer {{userToken}}
+
+### Get library book by ID (USER role)
+GET {{host}}/api/library-book/{{libraryBookId}}
+Content-Type: {{contentType}}
+Authorization: Bearer {{userToken}}
+
+### Get library book by invalid ID (USER role, expect 404)
+GET {{host}}/api/library-book/999e4567-e89b-12d3-a456-426614174999
+Content-Type: {{contentType}}
+Authorization: Bearer {{userToken}}
+
+### Add a library book (ADMIN role)
+POST {{host}}/api/library-book
+Content-Type: {{contentType}}
+Authorization: Bearer {{adminToken}}
+
+{
+  "library": { "libraryId": "{{libraryId}}", "name": "Main Library", "address": "123 Main St", "latitude": 28.415938, "longitude": -81.342027 },
+  "book": { "bookId": "{{bookId}}", "title": "The Great Gatsby", "author": "F. Scott Fitzgerald", "isbn": "9780743273565" },
+  "status": "AVAILABLE",
+  "addedOn": "2025-07-23"
+}
+
+### Add a library book with missing library (ADMIN role, expect 400, "Library is required")
+POST {{host}}/api/library-book
+Content-Type: {{contentType}}
+Authorization: Bearer {{adminToken}}
+
+{
+  "library": null,
+  "book": { "bookId": "{{bookId}}", "title": "The Great Gatsby", "author": "F. Scott Fitzgerald", "isbn": "9780743273565" },
+  "status": "AVAILABLE",
+  "addedOn": "2025-07-23"
+}
+
+### Add a library book with missing book (ADMIN role, expect 400, "Book is required")
+POST {{host}}/api/library-book
+Content-Type: {{contentType}}
+Authorization: Bearer {{adminToken}}
+
+{
+  "library": { "libraryId": "{{libraryId}}", "name": "Main Library", "address": "123 Main St", "latitude": 28.415938, "longitude": -81.342027 },
+  "book": null,
+  "status": "AVAILABLE",
+  "addedOn": "2025-07-23"
+}
+
+### Add a library book with missing status (ADMIN role, expect 400, "Status is required")
+POST {{host}}/api/library-book
+Content-Type: {{contentType}}
+Authorization: Bearer {{adminToken}}
+
+{
+  "library": { "libraryId": "{{libraryId}}", "name": "Main Library", "address": "123 Main St", "latitude": 28.415938, "longitude": -81.342027 },
+  "book": { "bookId": "{{bookId}}", "title": "The Great Gatsby", "author": "F. Scott Fitzgerald", "isbn": "9780743273565" },
+  "status": null,
+  "addedOn": "2025-07-23"
+}
+
+### Add a library book with missing addedOn (ADMIN role, expect 400, "Date added on is required")
+POST {{host}}/api/library-book
+Content-Type: {{contentType}}
+Authorization: Bearer {{adminToken}}
+
+{
+  "library": { "libraryId": "{{libraryId}}", "name": "Main Library", "address": "123 Main St", "latitude": 28.415938, "longitude": -81.342027 },
+  "book": { "bookId": "{{bookId}}", "title": "The Great Gatsby", "author": "F. Scott Fitzgerald", "isbn": "9780743273565" },
+  "status": "AVAILABLE",
+  "addedOn": null
+}
+
+### Add a library book (USER role, expect 403)
+POST {{host}}/api/library-book
+Content-Type: {{contentType}}
+Authorization: Bearer {{userToken}}
+
+{
+  "library": { "libraryId": "{{libraryId}}", "name": "Main Library", "address": "123 Main St", "latitude": 28.415938, "longitude": -81.342027 },
+  "book": { "bookId": "{{bookId}}", "title": "The Great Gatsby", "author": "F. Scott Fitzgerald", "isbn": "9780743273565" },
+  "status": "USED",
+  "addedOn": "2025-07-23"
+}
+
+### Update a library book (ADMIN role)
+PUT {{host}}/api/library-book/{{libraryBookId}}
+Content-Type: {{contentType}}
+Authorization: Bearer {{adminToken}}
+
+{
+  "libraryBookId": "{{libraryBookId}}",
+  "library": { "libraryId": "{{libraryId}}", "name": "Main Library", "address": "123 Main St", "latitude": 28.415938, "longitude": -81.342027 },
+  "book": { "bookId": "{{bookId}}", "title": "The Great Gatsby", "author": "F. Scott Fitzgerald", "isbn": "9780743273565" },
+  "status": "NOT_AVAILABLE",
+  "addedOn": "2025-07-23"
+}
+
+### Update a library book with mismatched ID (ADMIN role, expect 409)
+PUT {{host}}/api/library-book/{{libraryBookId}}
+Content-Type: {{contentType}}
+Authorization: Bearer {{adminToken}}
+
+{
+  "libraryBookId": "999e4567-e89b-12d3-a456-426614174999",
+  "library": { "libraryId": "{{libraryId}}", "name": "Main Library", "address": "123 Main St", "latitude": 28.415938, "longitude": -81.342027 },
+  "book": { "bookId": "{{bookId}}", "title": "The Great Gatsby", "author": "F. Scott Fitzgerald", "isbn": "9780743273565" },
+  "status": "AVAILABLE",
+  "addedOn": "2025-07-23"
+}
+
+### Update a library book with missing library (ADMIN role, expect 400, "Library is required")
+PUT {{host}}/api/library-book/{{libraryBookId}}
+Content-Type: {{contentType}}
+Authorization: Bearer {{adminToken}}
+
+{
+  "libraryBookId": "{{libraryBookId}}",
+  "library": null,
+  "book": { "bookId": "{{bookId}}", "title": "The Great Gatsby", "author": "F. Scott Fitzgerald", "isbn": "9780743273565" },
+  "status": "AVAILABLE",
+  "addedOn": "2025-07-23"
+}
+
+### Update a library book (USER role, expect 403)
+PUT {{host}}/api/library-book/{{libraryBookId}}
+Content-Type: {{contentType}}
+Authorization: Bearer {{userToken}}
+
+{
+  "libraryBookId": "{{libraryBookId}}",
+  "library": { "libraryId": "{{libraryId}}", "name": "Main Library", "address": "123 Main St", "latitude": 28.415938, "longitude": -81.342027 },
+  "book": { "bookId": "{{bookId}}", "title": "The Great Gatsby", "author": "F. Scott Fitzgerald", "isbn": "9780743273565" },
+  "status": "AVAILABLE",
+  "addedOn": "2025-07-23"
+}
+
+### Delete a library book (ADMIN role)
+DELETE {{host}}/api/library-book/7d9bcd8c-033f-4d49-bb1d-ba287ab89484
+Content-Type: {{contentType}}
+Authorization: Bearer {{adminToken}}
+
+### Delete a library book with invalid ID (ADMIN role, expect 404)
+DELETE {{host}}/api/library-book/Notvalid
+Content-Type: {{contentType}}
+Authorization: Bearer {{adminToken}}
+
+### Delete a library book (USER role, expect 403)
+DELETE {{host}}/api/library-book/{{libraryBookId}}
+Content-Type: {{contentType}}
+Authorization: Bearer {{userToken}}

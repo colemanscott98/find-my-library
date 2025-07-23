@@ -54,6 +54,23 @@ public class AppUserService implements UserDetailsService {
         return appUserRepository.add(user);
     }
 
+    public AppUser create(String username, String password) {
+        if (username == null || username.isBlank()) {
+            throw new ValidationException("username is required");
+        }
+        if (password == null || password.isBlank()) {
+            throw new ValidationException("password is required");
+        }
+
+        AppUser user = new AppUser();
+        user.setAppUserId(UUID.randomUUID().toString());
+        user.setEmail(username);
+        user.setPasswordHash(password); // Will be encoded in add
+        user.getRoles().add("USER"); // Default role
+
+        return add(user);
+    }
+
     private void validate(AppUser user) {
 
         if (user == null) {
@@ -80,6 +97,8 @@ public class AppUserService implements UserDetailsService {
             user = new AppUser();
             user.setEmail("admin@mail.com");
             user.setPasswordHash(randomPassword);
+            user.isEnabled();
+            user.getRoles().add("USER");
             user.getRoles().add("ADMIN");
 
             try {

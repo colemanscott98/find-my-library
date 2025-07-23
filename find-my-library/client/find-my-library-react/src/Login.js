@@ -10,6 +10,16 @@ function Login() {
     const [loginInfo, setLoginInfo] = useState(LOGIN_INFORMATION_DEFAULT);
     const [errors, setErrors] = useState([]);
 
+    // Method for handling changes to the search area form field
+    const handleChange = (event) => {
+        const newLoginInfo = {...loginInfo};
+
+        newLoginInfo[event.target.name] = event.target.value;
+        console.log(newLoginInfo);
+        // Update states with the modified copy
+        setLoginInfo(newLoginInfo);
+    }
+
     const authenticateLoginInformation = () => {
         // Not sure what to do here
     }
@@ -28,6 +38,7 @@ function Login() {
                             name="username"
                             className="form-control"
                             placeholder="Enter Username"
+                            onChange={handleChange}
                             required
                         >
                         </input>
@@ -37,6 +48,7 @@ function Login() {
                             name="password"
                             className="form-control"
                             placeholder="Enter Password"
+                            onChange={handleChange}
                             required
                         >
                         </input>

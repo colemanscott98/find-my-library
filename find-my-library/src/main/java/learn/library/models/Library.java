@@ -12,6 +12,16 @@ public class Library {
     private BigDecimal longitude;
     private List<LibraryBook> libraryBooks = new ArrayList<>();
 
+    public Library(String libraryId, String name, String address, BigDecimal latitude, BigDecimal longitude) {
+        this.libraryId = libraryId; // Assign parameters to fields
+        this.name = name;
+        this.address = address;
+        this.latitude = latitude;
+        this.longitude = longitude;
+    }
+
+    public Library() { }
+
     public String getLibraryId() {
         return libraryId;
     }

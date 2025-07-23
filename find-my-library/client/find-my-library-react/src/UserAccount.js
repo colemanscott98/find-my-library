@@ -1,8 +1,13 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 function UserAccount() {
+    const navigate = useNavigate();
+
     const signOut = () => {
-        console.log("Signed Out!");
+        // Remove token and roles from localStorage
+        localStorage.removeItem("jwt_token");
+        localStorage.removeItem("roles");
+        navigate("/");
     }
 
     return (

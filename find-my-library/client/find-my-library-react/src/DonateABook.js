@@ -1,5 +1,4 @@
 import { useState } from "react";
-import request from "superagent";
 
 const BOOK_DEFAULT = {
     isbn: "",

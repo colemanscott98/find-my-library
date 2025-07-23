@@ -24,7 +24,6 @@ function Login() {
     }
 
     const authenticateLoginInformation = async (event) => {
-        // Not sure what to do here
         event.preventDefault();
 
         try {

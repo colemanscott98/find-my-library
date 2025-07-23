@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 
-function NavBar() {
+function Navbar() {
 
     const roles = JSON.parse(localStorage.getItem("roles") || "[]");
     const getAccountPath = () => {
@@ -29,4 +29,4 @@ function NavBar() {
     )
 }
 
-export default NavBar;
+export default Navbar;

@@ -8,6 +8,15 @@ public class Checkout {
     private LibraryBook libraryBook;
     private LocalDate checkoutDate;
 
+    public Checkout() {}
+
+    public Checkout(String checkoutId, String appUserId, LibraryBook libraryBook, LocalDate checkoutDate) {
+        this.checkoutId = checkoutId;
+        this.appUserId = appUserId;
+        this.libraryBook = libraryBook;
+        this.checkoutDate = checkoutDate;
+    }
+
     public String getCheckoutId() {
         return checkoutId;
     }

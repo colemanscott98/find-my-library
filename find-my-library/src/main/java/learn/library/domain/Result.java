@@ -35,4 +35,8 @@ public class Result<T> {
     public ResultType getType() {
         return type;
     }
+
+    public void setType(ResultType resultType) {
+
+    }
 }

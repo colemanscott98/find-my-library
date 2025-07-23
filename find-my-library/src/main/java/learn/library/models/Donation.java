@@ -10,6 +10,17 @@ public class Donation {
     private LibraryBook libraryBook;
     private LocalDate donationDate;
 
+    public Donation() {}
+
+    public Donation(String donationId, String appUserId, String libraryId, String isbn, LibraryBook libraryBook, LocalDate donationDate) {
+        this.donationId = donationId;
+        this.appUserId = appUserId;
+        this.libraryId = libraryId;
+        this.isbn = isbn;
+        this.libraryBook = libraryBook;
+        this.donationDate = donationDate;
+    }
+
     public String getDonationId() {
         return donationId;
     }

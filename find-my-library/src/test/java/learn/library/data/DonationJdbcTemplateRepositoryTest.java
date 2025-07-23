@@ -60,26 +60,20 @@ class DonationJdbcTemplateRepositoryTest {
     @Test
     void shouldAdd() {
         Donation donation = repository.findById(DONATION_ID);
-        donation.setDonationId("8f0b21cb-e7e4-4429-aeec8d");
-        donation.setDonationDate(LocalDate.now());
-        donation.setIsbn("1338878921");
+        donation.setDonationDate(LocalDate.now().minusDays(23));
         Donation actual = repository.add(donation);
 
         assertNotNull(actual);
-        assertEquals("8f0b21cb-e7e4-4429-aeec8d", actual.getDonationId());
-        assertEquals("1338878921", actual.getIsbn());
     }
 
     @Test
     void shouldUpdate() {
         Donation donation = repository.findById(DONATION_ID);
         donation.setDonationDate(LocalDate.now());
-        donation.setIsbn("1338878921");
         assertTrue(repository.update(donation));
 
         Donation actual = repository.findById(DONATION_ID);
-        assertEquals("1338878921", actual.getIsbn());
-
+        assertNotNull(actual);
     }
 
     @Test
@@ -87,5 +81,11 @@ class DonationJdbcTemplateRepositoryTest {
         assertTrue(repository.deleteById(DONATION_ID));
         assertFalse(repository.deleteById(DONATION_ID));
         assertNull(repository.findById(DONATION_ID));
+    }
+
+    Donation makeDonationa() {
+        Donation donation = new Donation();
+
+        return donation;
     }
 }

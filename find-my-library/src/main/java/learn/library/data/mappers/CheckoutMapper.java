@@ -1,6 +1,7 @@
 package learn.library.data.mappers;
 
 import learn.library.models.Checkout;
+import learn.library.models.LibraryBook;
 import org.springframework.jdbc.core.RowMapper;
 
 import java.sql.ResultSet;
@@ -13,7 +14,9 @@ public class CheckoutMapper implements RowMapper<Checkout> {
         Checkout checkout = new Checkout();
         checkout.setCheckoutId(rs.getString("checkout_id"));
         checkout.setAppUserId(rs.getString("app_user_id"));
-        checkout.getLibraryBook().setLibraryBookId(rs.getString("library_book_id"));
+        LibraryBook lb = new LibraryBook();
+        lb.setLibraryBookId(rs.getString("library_book_id"));
+        checkout.setLibraryBook(lb);
         checkout.setCheckoutDate(rs.getDate("checkout_date").toLocalDate());
         return checkout;
     }

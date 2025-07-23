@@ -72,12 +72,12 @@ function BooksList() {
                             <td>{book.publication_year}</td>
                             <td>{book.genre}</td>
                             <td>
-                                <Link
+                                <button
                                     className="btn btn-danger mr-4 ml-2"
                                     onClick={() => handleDeleteBook(book.book_id)}
                                 >
                                     Delete
-                                </Link>
+                                </button>
                             </td>
                         </tr>
                     ))}

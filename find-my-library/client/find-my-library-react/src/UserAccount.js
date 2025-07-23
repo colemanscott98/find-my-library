@@ -1,14 +1,18 @@
 import { Link } from "react-router-dom";
 
 function UserAccount() {
+    const signOut = () => {
+        console.log("Signed Out!");
+    }
+
     return (
         <>
             <header id="user"/>
             <section>
-                <div class="line"></div>
+                <div className="line"></div>
                 <h2>Donation Total</h2>
                 <h2>View Books Checked Out</h2>
-                <div className="mt-4">
+                <div className="mt-4 ml-2">
                     <Link
                         type="button"
                         to={'/account/user/checked-out-books'}
@@ -18,7 +22,7 @@ function UserAccount() {
                     </Link>
                 </div>
                 <h2>Checkout Books</h2>
-                <div className="mt-4">
+                <div className="mt-4 ml-2">
                     <Link
                         type="button"
                         to={'/account/user/checkout'}
@@ -26,6 +30,15 @@ function UserAccount() {
                     >
                         Checkout
                     </Link>
+                </div>
+                <h2>Sign Out</h2>
+                <div className="mt-4 ml-2">
+                    <button
+                        className="btn btn-danger mt-4 mr-4"
+                        onClick={signOut}
+                    >
+                        Sign Out
+                    </button>
                 </div>
             </section>
         </>

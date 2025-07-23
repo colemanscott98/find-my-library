@@ -93,6 +93,14 @@ class DonationServiceTest {
         assertEquals(ResultType.BAD_REQUEST, result.getType());
         assertEquals("Donation must contain a Library Book", result.getMessages().get(0));
 
+        //Missing ISBN
+        donation = createValidDonation();
+        donation.setIsbn("");
+        result = donationService.add(donation);
+        assertFalse(result.isSuccess());
+        assertEquals(ResultType.BAD_REQUEST, result.getType());
+        assertEquals("ISBN is required", result.getMessages().get(0));
+
         //Missing donation date
         donation = createValidDonation();
         donation.setDonationDate(null);
@@ -178,6 +186,14 @@ class DonationServiceTest {
         assertFalse(result.isSuccess());
         assertEquals(ResultType.BAD_REQUEST, result.getType());
         assertEquals("Donation must contain a Library Book", result.getMessages().get(0));
+
+        //no ISBN
+        donation = createValidDonationWithId();
+        donation.setIsbn(null);
+        result = donationService.update(donation);
+        assertFalse(result.isSuccess());
+        assertEquals(ResultType.BAD_REQUEST, result.getType());
+        assertEquals("ISBN is required", result.getMessages().get(0));
 
         //Missing donation date
         donation = createValidDonationWithId();

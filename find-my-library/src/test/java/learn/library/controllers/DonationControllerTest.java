@@ -324,7 +324,7 @@ class DonationControllerTest {
     @WithMockUser(roles = "ADMIN")
     void shouldNotAddInvalidDonation() throws Exception {
         Result<Donation> result = new Result<>();
-        result.addMessage("Invalid donation data", ResultType.INVALID);
+        result.addMessage("Invalid donation data", ResultType.BAD_REQUEST);
         when(donationService.add(any(Donation.class))).thenReturn(result);
 
         mockMvc.perform(post("/api/donation")
@@ -370,7 +370,7 @@ class DonationControllerTest {
     @WithMockUser(roles = "ADMIN")
     void shouldNotUpdateInvalidDonation() throws Exception {
         Result<Donation> result = new Result<>();
-        result.addMessage("Invalid donation data", ResultType.INVALID);
+        result.addMessage("Invalid donation data", ResultType.BAD_REQUEST);
         when(donationService.update(any(Donation.class))).thenReturn(result);
 
         mockMvc.perform(put("/api/donation/423e4567-e89b-12d3-a456-426614174003")

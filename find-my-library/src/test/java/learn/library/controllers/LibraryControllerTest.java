@@ -126,7 +126,7 @@ class LibraryControllerTest {
     @WithMockUser(roles = "ADMIN")
     void shouldNotAddInvalidLibrary() throws Exception {
         Result<Library> result = new Result<>();
-        result.addMessage("Invalid library data", ResultType.INVALID);
+        result.addMessage("Invalid library data", ResultType.BAD_REQUEST);
         when(libraryService.add(any(Library.class))).thenReturn(result);
 
         mockMvc.perform(post("/api/library")
@@ -170,7 +170,7 @@ class LibraryControllerTest {
     @WithMockUser(roles = "ADMIN")
     void shouldNotUpdateInvalidLibrary() throws Exception {
         Result<Library> result = new Result<>();
-        result.addMessage("Invalid library data", ResultType.INVALID);
+        result.addMessage("Invalid library data", ResultType.BAD_REQUEST);
         when(libraryService.update(any(Library.class))).thenReturn(result);
 
         mockMvc.perform(put("/api/library/123e4567-e89b-12d3-a456-426614174000")

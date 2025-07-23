@@ -260,7 +260,7 @@ class CheckoutControllerTest {
     @WithMockUser(roles = "ADMIN")
     void shouldNotAddInvalidCheckout() throws Exception {
         Result<Checkout> result = new Result<>();
-        result.addMessage("Invalid checkout data", ResultType.INVALID);
+        result.addMessage("Invalid checkout data", ResultType.BAD_REQUEST);
         when(checkoutService.add(any(Checkout.class))).thenReturn(result);
 
         mockMvc.perform(post("/api/checkout")
@@ -304,7 +304,7 @@ class CheckoutControllerTest {
     @WithMockUser(roles = "ADMIN")
     void shouldNotUpdateInvalidCheckout() throws Exception {
         Result<Checkout> result = new Result<>();
-        result.addMessage("Invalid checkout data", ResultType.INVALID);
+        result.addMessage("Invalid checkout data", ResultType.BAD_REQUEST);
         when(checkoutService.update(any(Checkout.class))).thenReturn(result);
 
         mockMvc.perform(put("/api/checkout/423e4567-e89b-12d3-a456-426614174003")

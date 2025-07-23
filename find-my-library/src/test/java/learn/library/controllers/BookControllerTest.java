@@ -171,7 +171,7 @@ class BookControllerTest {
     @WithMockUser(roles = "ADMIN")
     void shouldNotAddInvalidBook() throws Exception {
         Result<Book> result = new Result<>();
-        result.addMessage("Invalid book data", ResultType.INVALID);
+        result.addMessage("Invalid book data", ResultType.BAD_REQUEST);
         when(bookService.add(any(Book.class))).thenReturn(result);
 
         mockMvc.perform(post("/api/book")
@@ -219,7 +219,7 @@ class BookControllerTest {
     @WithMockUser(roles = "ADMIN")
     void shouldNotUpdateInvalidBook() throws Exception {
         Result<Book> result = new Result<>();
-        result.addMessage("Invalid book data", ResultType.INVALID);
+        result.addMessage("Invalid book data", ResultType.BAD_REQUEST);
         when(bookService.update(any(Book.class))).thenReturn(result);
 
         mockMvc.perform(put("/api/book/123e4567-e89b-12d3-a456-426614174000")

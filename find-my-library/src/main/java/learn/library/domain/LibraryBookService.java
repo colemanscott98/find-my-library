@@ -57,7 +57,7 @@ public class LibraryBookService {
     }
 
     public boolean deleteById(String libraryBookId){
-        return false;
+        return libraryBookRepository.deleteById(libraryBookId);
     }
 
     private Result<LibraryBook> validate(LibraryBook libraryBook){

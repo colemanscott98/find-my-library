@@ -86,43 +86,44 @@ CREATE TABLE donations (
 -- Data
 
 INSERT INTO role (role_id, name) VALUES
-	(UUID(), 'USER'),
-	(UUID(), 'ADMIN');
+	('80ea3b4f-7a1b-44e6-8790-0232d76d9f41', 'USER'),
+	('648c3c55-3aea-4e23-a2a6-a144512530f1', 'ADMIN');
 
 INSERT INTO app_user (app_user_id, password_hash, email, first_name, last_name, disabled) VALUES
-	(UUID(), 'testhashedpa$$word', 'user@mail.com', 'John', 'User', FALSE),
-	(UUID(), 'testhashedpa$$wordd', 'admin@mail.com', 'Jane', 'Admin', FALSE);
+	('ceb4d7e4-54ff-4398-9bc0-fa17aa46c725', '$2a$10$.sEuEEmgglyG1Rr52DvYhe1n2FQoLkVgMNFBLnmkQ97nYYWPBybKK', 'user@mail.com', 'John', 'User', FALSE), -- password = password123
+	('6aaba677-485c-4dc5-9ec2-4194b3c2df2b', '$2a$10$4gpQ1BXy5po.eYUVCcaEGOBfNC4lXXtAIvfXnit4xsYjM7ImQDmKy', 'admin@mail.com', 'Jane', 'Admin', FALSE); -- password = adminpassword
 
 INSERT INTO app_user_role (app_user_id, role_id) VALUES
 	((SELECT app_user_id FROM app_user WHERE email = 'user@mail.com'), (SELECT role_id FROM `role` WHERE name = 'USER')),
+    ((SELECT app_user_id FROM app_user WHERE email = 'admin@mail.com'), (SELECT role_id FROM `role` WHERE name = 'USER')),
 	((SELECT app_user_id FROM app_user WHERE email = 'admin@mail.com'), (SELECT role_id FROM `role` WHERE name = 'ADMIN'));
 
 INSERT INTO libraries (library_id, `name`, address, latitude, longitude) VALUES
-	(UUID(), 'Main Library', '123 Main St', 28.415938, -81.342027),
-    (UUID(), 'Second Library', '765 First St', 39.875195, -82.953626),
-    (UUID(), 'Secret Library', '1800 Temple Lane', 38.986693, -104.807186);
+	('1e4b2efc-e321-44e9-9687-478aab1c6840', 'Main Library', '123 Main St', 28.415938, -81.342027),
+    ('5f563a30-2d54-4a60-ab81-74702119eecb', 'Second Library', '765 First St', 39.875195, -82.953626),
+    ('de4145a9-ca98-4571-ad11-8a046778c8d3', 'Secret Library', '1800 Temple Lane', 38.986693, -104.807186);
 
 INSERT INTO books (book_id, isbn, title, author, publisher, publication_year, genre) VALUES
-	(UUID(), '1234567890123', 'Sample Book', 'Author Name', 'Publisher', 2020, 'Fiction'),
-    (UUID(), '9801234151123', 'Life Manual', 'PJ Author', 'RandomHouse', 1987, 'Non-Fiction'),
-    (UUID(), '2134125970017', 'Cooking Made Easy', 'Martha', 'Gardens', 2005, 'Non-Fiction');
+	('18c56d79-f41b-4f39-ba69-98e7f07bf103', '1234567890123', 'Sample Book', 'Author Name', 'Publisher', 2020, 'Fiction'),
+    ('37804779-6332-431e-b937-532a98483301', '9801234151123', 'Life Manual', 'PJ Author', 'RandomHouse', 1987, 'Non-Fiction'),
+    ('f275fcf7-b670-4ce3-8309-b096c0452f8f', '2134125970017', 'Cooking Made Easy', 'Martha', 'Gardens', 2005, 'Non-Fiction');
 
 INSERT INTO library_books (library_book_id, library_id, book_id, status_id, added_on) VALUES
-	(UUID(), (SELECT library_id FROM libraries WHERE name = 'Main Library'),
+	('7d9bcd8c-033f-4d49-bb1d-ba287ab89484', (SELECT library_id FROM libraries WHERE name = 'Main Library'),
 	(SELECT book_id FROM books WHERE isbn = '1234567890123'), 1, CURDATE()),
-    (UUID(), (SELECT library_id FROM libraries WHERE name = 'Second Library'),
+    ('036fd65c-20c2-4279-9010-469cdd8967fb', (SELECT library_id FROM libraries WHERE name = 'Second Library'),
 	(SELECT book_id FROM books WHERE isbn = '9801234151123'), 2, CURDATE()),
-    (UUID(), (SELECT library_id FROM libraries WHERE name = 'Secret Library'),
+    ('cd40f700-78b1-4e52-84c4-1402aaada55a', (SELECT library_id FROM libraries WHERE name = 'Secret Library'),
 	(SELECT book_id FROM books WHERE isbn = '2134125970017'), 2, CURDATE());
 
 INSERT INTO checkouts (checkout_id, app_user_id, library_book_id, checkout_date) VALUES
-	(UUID(),
+	('de0cb5d6-cc75-4c07-a93c-e29ffeb95442',
 	 (SELECT app_user_id FROM app_user WHERE email = 'user@mail.com'),
 	 (SELECT library_book_id FROM library_books WHERE library_id = (SELECT library_id FROM libraries WHERE name = 'Main Library')),
 	 CURDATE());
 
 INSERT INTO donations (donation_id, app_user_id, library_id, isbn, donation_date) VALUES
-	(UUID(),
+	('6d1b41f3-fd4e-4ab2-8f02-907a6e92a7af',
 	 (SELECT app_user_id FROM app_user WHERE email = 'user@mail.com'),
 	 (SELECT library_id FROM libraries WHERE name = 'Main Library'),
 	 '1234567890123',

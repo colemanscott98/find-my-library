@@ -25,11 +25,36 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
     protected void configure(HttpSecurity http) throws Exception {
         // TODO add antMatchers here to configure access to specific API endpoints
         http.csrf().disable()
-                .cors() // Enable CORS (configured in WebConfig)
+                .cors()
                 .and()
                 .authorizeRequests()
                 .antMatchers("/api/user/authenticate").permitAll()
                 .antMatchers("/api/user/register").permitAll()
+                // LibraryController: GET for USER, others for ADMIN
+                .antMatchers(HttpMethod.GET, "/api/library/**").hasRole("USER")
+                .antMatchers(HttpMethod.POST, "/api/library").hasRole("ADMIN")
+                .antMatchers(HttpMethod.PUT, "/api/library/**").hasRole("ADMIN")
+                .antMatchers(HttpMethod.DELETE, "/api/library/**").hasRole("ADMIN")
+                // BookController: GET for USER, others for ADMIN
+                .antMatchers(HttpMethod.GET, "/api/book/**").hasRole("USER")
+                .antMatchers(HttpMethod.POST, "/api/book").hasRole("ADMIN")
+                .antMatchers(HttpMethod.PUT, "/api/book/**").hasRole("ADMIN")
+                .antMatchers(HttpMethod.DELETE, "/api/book/**").hasRole("ADMIN")
+                // LibraryBookController: GET for USER, others for ADMIN
+                .antMatchers(HttpMethod.GET, "/api/library-book/**").hasRole("USER")
+                .antMatchers(HttpMethod.POST, "/api/library-book").hasRole("ADMIN")
+                .antMatchers(HttpMethod.PUT, "/api/library-book/**").hasRole("ADMIN")
+                .antMatchers(HttpMethod.DELETE, "/api/library-book/**").hasRole("ADMIN")
+                // CheckoutController: GET for USER, others for ADMIN
+                .antMatchers(HttpMethod.GET, "/api/checkout/**").hasRole("USER")
+                .antMatchers(HttpMethod.POST, "/api/checkout").hasRole("ADMIN")
+                .antMatchers(HttpMethod.PUT, "/api/checkout/**").hasRole("ADMIN")
+                .antMatchers(HttpMethod.DELETE, "/api/checkout/**").hasRole("ADMIN")
+                // DonationController: GET for USER, others for ADMIN
+                .antMatchers(HttpMethod.GET, "/api/donation/**").hasRole("USER")
+                .antMatchers(HttpMethod.POST, "/api/donation").hasRole("ADMIN")
+                .antMatchers(HttpMethod.PUT, "/api/donation/**").hasRole("ADMIN")
+                .antMatchers(HttpMethod.DELETE, "/api/donation/**").hasRole("ADMIN")
                 .anyRequest().authenticated()
                 .and()
                 .addFilter(new JwtRequestFilter(authenticationManager(), converter))

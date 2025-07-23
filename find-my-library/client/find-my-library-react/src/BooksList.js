@@ -1,10 +1,27 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
 function BooksList() {
     const [books, setBooks] = useState([]);
     //const url = 'https://localhost:8080/api//account/admin/manage/books'
-    const url = "http://localhost:8080/api/book"
+    const url = "http://localhost:8080/api/book";
+
+    // useEffect to fetch data when components mount
+    useEffect(() => {
+        fetch(url)
+            .then((response) => {
+                if (response.status === 200) {
+                    return response.json();
+                } else {
+                    return Promise.reject(`Unexpected Status Code: ${response.status}`);
+                }
+            })
+            .then(data =>
+                // Set form state with the existing data
+                setBooks(data)
+            )
+            .catch(console.log)
+    }, [])
 
     // Handle Delete
     const handleDeleteBook = (bookId) => {

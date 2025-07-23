@@ -1,5 +1,6 @@
 package learn.library.models;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class Book {
@@ -12,6 +13,22 @@ public class Book {
     private String genre;
     private String description;
     private List<LibraryBook> libraryBooks;
+
+    public Book(String bookId, String title, String isbn, String author, String publisher, int publicationYear, String genre, String description) {
+        this.bookId = bookId;
+        this.title = title;
+        this.isbn = isbn;
+        this.author = author;
+        this.publisher = publisher;
+        this.publicationYear = publicationYear;
+        this.genre = genre;
+        this.description = description;
+        this.libraryBooks = new ArrayList<>();
+    }
+
+    public Book() {
+
+    }
 
     public String getBookId() {
         return bookId;
@@ -77,7 +94,14 @@ public class Book {
         this.description = description;
     }
 
-    public void setLibraries(List<Library> libraries) {
+    public List<LibraryBook> getLibraryBooks() {
+        return libraryBooks;
+    }
 
+    public void setLibraryBooks(List<LibraryBook> libraryBooks) {
+        this.libraryBooks = libraryBooks;
+    }
+
+    public void setLibraries(List<Library> libraries) {
     }
 }

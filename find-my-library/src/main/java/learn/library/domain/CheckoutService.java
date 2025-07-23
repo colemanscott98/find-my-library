@@ -76,7 +76,8 @@ public class CheckoutService {
         if(userRepository.findByAppUserId(checkout.getAppUserId()) == null){
             result.addMessage("Checkout must be attached to a valid user", ResultType.BAD_REQUEST);
         }
-        if(checkout.getLibraryBook() == null){
+        if(checkout.getLibraryBook() == null ||
+                Validations.isNullOrBlank(checkout.getLibraryBook().getLibraryBookId())){
             result.addMessage("Checkout must contain a valid library book", ResultType.BAD_REQUEST);
         }
         if(checkout.getCheckoutDate() == null){

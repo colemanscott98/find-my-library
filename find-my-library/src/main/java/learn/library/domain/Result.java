@@ -1,14 +1,15 @@
 package learn.library.domain;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class Result<T> {
-    private List<String> messages;
+    private List<String> messages = new ArrayList<>();
     private T payload;
     private ResultType type = ResultType.SUCCESS;
 
     public boolean isSuccess(){
-        return !messages.isEmpty();
+        return messages.isEmpty();
     }
     public List<String> getMessages() {
         return messages;

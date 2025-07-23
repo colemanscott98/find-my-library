@@ -14,6 +14,7 @@ import java.sql.Date;
 import java.sql.PreparedStatement;
 import java.sql.Statement;
 import java.util.List;
+import java.util.UUID;
 
 @Repository
 public class LibraryBookJdbcTemplateRepository implements LibraryBookRepository {
@@ -57,19 +58,21 @@ public class LibraryBookJdbcTemplateRepository implements LibraryBookRepository 
     @Transactional
     @Override
     public LibraryBook add(LibraryBook libraryBook) {
+        String libraryBookId = UUID.randomUUID().toString();
+        libraryBook.setLibraryBookId(libraryBookId);
+
         final String sql = "insert into library_books (library_book_id, library_id, book_id, status_id, added_on) " +
                 "values (?, ?, ?, ?, ?);";
 
-        KeyHolder keyHolder = new GeneratedKeyHolder();
         int rowsAffected = jdbcTemplate.update(connection -> {
-            PreparedStatement ps = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);
-            ps.setString(1, java.util.UUID.randomUUID().toString()); // UUID string
+            PreparedStatement ps = connection.prepareStatement(sql);
+            ps.setString(1, libraryBookId);
             ps.setString(2, libraryBook.getLibrary().getLibraryId());
             ps.setString(3, libraryBook.getBook().getBookId());
             ps.setInt(4, libraryBook.getStatus().getId());
             ps.setDate(5, Date.valueOf(libraryBook.getAddedOn()));
             return ps;
-        }, keyHolder);
+        });
 
         if (rowsAffected <= 0) {
             return null;
@@ -98,7 +101,4 @@ public class LibraryBookJdbcTemplateRepository implements LibraryBookRepository 
     public boolean deleteById(String libraryBookId) {
         return jdbcTemplate.update("delete from library_books where library_book_id = ?;", libraryBookId) > 0;
     }
-
-    // Mappers in separate class - Map Row to LibraryBook, Map row to Book, Map Row to Library
-
 }

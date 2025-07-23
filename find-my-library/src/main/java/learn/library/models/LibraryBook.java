@@ -9,6 +9,16 @@ public class LibraryBook {
     private Status status;
     private LocalDate addedOn;
 
+    public LibraryBook() {}
+
+    public LibraryBook(String libraryBookId, Library library, Book book, Status status, LocalDate addedOn) {
+        this.libraryBookId = libraryBookId;
+        this.library = library;
+        this.book = book;
+        this.status = status;
+        this.addedOn = addedOn;
+    }
+
     public String getLibraryBookId() {
         return libraryBookId;
     }

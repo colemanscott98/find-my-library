@@ -15,7 +15,7 @@ function AddBook() {
     const [book, setBook] = useState(BOOK_DEFAULT);
     const [errors, setErrors] = useState([]);
 
-    const url = "";
+    const url = "http://localhost:8080/api/book";
     const navigate = useNavigate();
 
     useEffect(() => {
@@ -160,7 +160,7 @@ function AddBook() {
                             >
                             </input>
                         </fieldset>
-                        <div className="mt-4">
+                        <div className="mt-4 ml-2">
                             <button
                                 type="submit"
                                 className="btn btn-success mt-4 mr-4"
@@ -169,7 +169,7 @@ function AddBook() {
                             </button>
                             <Link
                                 type="button"
-                                to={'/books'}
+                                to={'/account/admin/manage/books'}
                                 className="btn btn-danger mt-4"
                             >
                                 Cancel

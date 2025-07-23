@@ -13,7 +13,7 @@ function LibraryForm() {
     const [library, setLibrary] = useState(LIBRARY_DEFAULT);
     const [errors, setErrors] = useState([]);
 
-    const url = "";
+    const url = "http://localhost:8080/api/library";
     const navigate = useNavigate();
 
     // Hook to access URL parameters (will extract an id if present)
@@ -204,13 +204,13 @@ function LibraryForm() {
                         <div className="mt-4">
                             <button
                                 type="submit"
-                                className="btn btn-success mt-4 mr-4"
+                                className="btn btn-success mt-4 mr-4 ml-2"
                             >
                                 {id > 0 ? 'Update a Library' : 'Add a Library'}
                             </button>
                             <Link
                                 type="button"
-                                to={'/libraries'}
+                                to={'/account/admin/manage/libraries'}
                                 className="btn btn-danger mt-4"
                             >
                                 Cancel

@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 function Manage() {
     return (
         <>
@@ -5,6 +7,33 @@ function Manage() {
             <section>
                 <div class="line"></div>
                 <h2>Manage</h2>
+                <h2>Manage Books</h2>
+                <div className="mt-4 ml-2">
+                    <Link
+                        type="button"
+                        to={'/account/admin/manage/books'}
+                        className="btn btn-info"
+                    >
+                        View Books
+                    </Link>
+                </div>
+                <h2>Manage Libraries</h2>
+                <div className="mt-4 ml-2">
+                    <Link
+                        type="button"
+                        to={'/account/admin/manage/libraries'}
+                        className="btn btn-secondary"
+                    >
+                        View Libraries
+                    </Link>
+                </div>
+                <h2>Go Back</h2>
+                <Link
+                    className="btn btn-warning mb-4 ml-2"
+                    to={'/account/admin'}
+                >
+                    Return 
+                </Link>
             </section>
         </>
     )

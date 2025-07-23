@@ -18,6 +18,7 @@ import LibraryForm from "./LibraryForm";
 import CheckedOutBooks from "./CheckedOutBooks";
 import BooksList from "./BooksList";
 import DonateBook from "./DonateABook";
+import Checkout from "./Checkout";
 
 function App() {
   return (
@@ -28,9 +29,11 @@ function App() {
           <Route path="/" element={<Home/>}/>
           <Route path="/login" element={<Login/>}/>
           <Route path="/account" element={<Account/>}/>
-          <Route path="/account/checked-out-books" element={<CheckedOutBooks/>}/>
           <Route path="/account/user" element={<UserAccount/>}/>
           <Route path="/account/admin" element={<AdminAccount/>}/>
+          <Route path="/account/user/checkout" element={<Checkout/>}/>
+          <Route path="/account/user/checked-out-books" element={<CheckedOutBooks/>}/>
+          <Route path="/account/admin/checked-out-books" element={<CheckedOutBooks/>}/>
           <Route path="/account/admin/manage" element={<Manage/>}/>
           <Route path="/account/admin/manage/libraries" element={<LibrariesList/>}/>
           <Route path="/account/admin/manage/libraries/add" element={<LibraryForm/>}/>

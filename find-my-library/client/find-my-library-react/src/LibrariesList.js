@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 
 function LibrariesList() {
     const [libraries, setLibraries] = useState([]);
-    const url = "";
+    const url = "http://localhost:8080/api/library";
 
     // useEffect to fetch data when components mount
     useEffect(() => {
@@ -55,9 +55,15 @@ function LibrariesList() {
                 <h2 className="mb-4">Libraries</h2>
                 <Link
                     className="btn btn-success mb-4 ml-2"
-                    to={'/libraries/add'}
+                    to={'/account/admin/manage/libraries/add'}
                 >
                     Add Library 
+                </Link>
+                <Link
+                    className="btn btn-warning mb-4 ml-2"
+                    to={'/account/admin/manage'}
+                >
+                    Return 
                 </Link>
                 <table className="table table-striped table dark">
                     <thead className="thead-dark">
@@ -66,6 +72,7 @@ function LibrariesList() {
                             <th>Address</th>
                             <th>Latitude</th>
                             <th>Longitude</th>
+                            <th>&nbsp;</th>
                         </tr>
                     </thead>
                 </table>
@@ -84,7 +91,7 @@ function LibrariesList() {
                                     Update
                                 </Link>
                                 <button
-                                    className="btn btn-danger mr-4"
+                                    className="btn btn-danger mr-4 ml-2"
                                     onClick={() => handleDeleteLibrary(library.library_id)}
                                 >
                                     Delete

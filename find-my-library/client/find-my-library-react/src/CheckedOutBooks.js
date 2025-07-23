@@ -1,9 +1,158 @@
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+
 function CheckedOutBooks() {
+    const [checkedBooks, setCheckedBooks] = useState([]);
+    const [libraryBooks, setLibraryBooks] = useState([]);
+    const [libraries, setLibraries] = useState([]);
+    const [books, setBooks] = useState([]);
+    const userId = "userId"; // I have no idea how we get this but I use it later down the code
+
+    const urlCheck = "http://localhost:8080/api/checkout";
+    const urlLibraryBook = "http://localhost:8080/api/library-book";
+    const urlLibrary = "http://localhost:8080/api/library";
+    const urlBook = "http://localhost:8080/api/book";
+
+    // Setting four different datasets
+    useEffect(() => {
+        fetch(urlCheck)
+            .then((response) => {
+                if (response.status === 200) { // Request has succeeded 
+                    return response.json();
+                } else { // Request has failed
+                    return Promise.reject(`Unexpected Status Code: ${response.status}`);
+                }
+            })
+            .then(data => 
+                // Set form state with the existing state data
+                setCheckedBooks(data)
+            )
+            .catch(console.log);
+
+        fetch(urlLibraryBook)
+            .then((response) => {
+                if (response.status === 200) { // Request has succeeded 
+                    return response.json();
+                } else { // Request has failed
+                    return Promise.reject(`Unexpected Status Code: ${response.status}`);
+                }
+            })
+            .then(data => 
+                // Set form state with the existing state data
+                setLibraryBooks(data)
+            )
+            .catch(console.log);
+
+        fetch(urlLibrary)
+            .then((response) => {
+                if (response.status === 200) { // Request has succeeded 
+                    return response.json();
+                } else { // Request has failed
+                    return Promise.reject(`Unexpected Status Code: ${response.status}`);
+                }
+            })
+            .then(data => 
+                // Set form state with the existing state data
+                setLibraries(data)
+            )
+            .catch(console.log);
+
+        fetch(urlBook)
+            .then((response) => {
+                if (response.status === 200) { // Request has succeeded 
+                    return response.json();
+                } else { // Request has failed
+                    return Promise.reject(`Unexpected Status Code: ${response.status}`);
+                }
+            })
+            .then(data => 
+                // Set form state with the existing state data
+                setBooks(data)
+            )
+            .catch(console.log);
+    }, [])
+
+    // 'Delete' Method
+    const returnCheckedOutBook = (checkoutId) => {
+        const checkOut = checkedBooks.find(cb => cb.checkout_id === checkoutId);
+        const libraryBook = libraryBooks.find(lb => lb.library_book_id === checkOut.library_book_id);
+        const library = libraries.find(l => l.library_id === libraryBook.library_id);
+        const book = books.find(b => b.book_id === libraryBook.book_id);
+
+        if (window.confirm(
+            `Return book: ${book.title} by ${book.author}, checked out on ${checkOut.checkout_date}, to ${library.name}?`)) {
+            
+            const init = {
+                method: 'DELETE'
+            }
+
+            fetch(`${urlCheck}/${checkOut}`, init)
+                .then(response => {
+                    if (response.status === 204) {
+                        // Create a copy of the array
+                        // Remove the check out from our dataset
+                        const newCheckouts = checkedBooks.filter(cb => cb.checkout_id !== checkoutId);
+
+                        // Update the check out state
+                        setCheckedBooks(newCheckouts);
+                    } else {
+                        return Promise.reject(`Unexpected Status Code: ${response.status}`);
+                    }
+                })
+                .catch(console.log)
+        }
+    }
+
+    const createRow = (element) => {
+        const libraryBook = libraryBooks.find(lb => lb.library_book_id === element.library_book_id);
+        const library = libraries.find(l => l.library_id === libraryBook.library_id);
+        const book = books.find(b => b.book_id === libraryBook.book_id);
+
+        return `<tr key=${element.checkout_id}>
+                    <td>${book.title}</td>
+                    <td>${book.author}</td>
+                    <td>${book.isbn}</td>
+                    <td>${library.name}</td>
+                    <td>${element.checkout_date}</td>
+                    <td>
+                        <button 
+                            className="btn btn-danger mr-4" 
+                            onClick={() => returnCheckedOutBook(${element.checkout_id})}
+                        >
+                            Return
+                        </button>
+                    </td>
+                </tr>`
+    }
+
     return (
         <>
             <section>
                 <div class="line"></div>
-                <h2>Checked Out</h2>
+                <h2>Checked Out Books</h2>
+                <Link 
+                    className="btn btn-success mb-4 ml-2" 
+                    to={'/account/user'}
+                >
+                    Return
+                </Link>
+                <table className="table table-striped table-dark">
+                    <thead className="thead-dark">
+                        <tr>
+                            <th>Title</th>
+                            <th>Author</th>
+                            <th>ISBN</th>
+                            <th>Library</th>
+                            <th>Checked Out Date</th>
+                            <th>&nbsp;</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {checkedBooks.filter(cb => cb.app_user_id === userId).map((book) => (
+                            createRow(book)
+                        ))}
+                    </tbody>
+                </table>
             </section>
         </>
     )

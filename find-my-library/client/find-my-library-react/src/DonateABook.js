@@ -14,7 +14,7 @@ function DonateBook() {
     // State Variables
     const [book, setBook] = useState(BOOK_DEFAULT);
     const [errors, setErrors] = useState([]);
-    const url = "https://www.googleapis.com/books/v1/volumes"
+    const url = "http://localhost:8080/api/donation"
     const apiKey = process.env.API_KEY;
     
     // Method for handling changes to the search area form field
@@ -31,20 +31,16 @@ function DonateBook() {
     const searchBook = (event) => {
         event.preventDefault();
 
-        // request
-        //     .get(url)
-        //     .query({q: book.searchBar})
-        //     .then((data) => {
-        //         console.log(data)
-        //     })
-
         fetch(`${url}?q=intitle:${book.searchTerm}&key=${apiKey}`)
-            .then(response => response.json())
+            .then(response => 
+                // Get the response
+                response.json()
+            )
             .then(data => {
                 // Process our data
-                console.log(data);
+                console.log(data)
             })
-            .catch(console.log)
+            .catch(console.error)
         
     }
 

@@ -1,0 +1,279 @@
+# requests.http
+
+# Variables
+@host = http://localhost:8080
+@contentType = application/json
+@userToken = eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJmaW5kLW15LWxpYnJhcnkiLCJzdWIiOiJ1c2VyQG1haWwuY29tIiwiYXV0aG9yaXRpZXMiOiJST0xFX1VTRVIiLCJleHAiOjE3NTMyNjI5MTB9.LrEDNlzwSFMqJNtj5Mdwv9071UGGjvezLvi1Ecl4hgQ
+@adminToken = eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJmaW5kLW15LWxpYnJhcnkiLCJzdWIiOiJhZG1pbkBtYWlsLmNvbSIsImF1dGhvcml0aWVzIjoiUk9MRV9BRE1JTixST0xFX1VTRVIiLCJleHAiOjE3NTMyNjM0OTF9.XLK7_9KiFfxhepN_rV-g9KCv0RCw9VrD0srUH5JvYZE
+@userId = ceb4d7e4-54ff-4398-9bc0-fa17aa46c725
+@libraryId = 1e4b2efc-e321-44e9-9687-478aab1c6840
+@bookId = 18c56d79-f41b-4f39-ba69-98e7f07bf103
+@libraryBookId = 7d9bcd8c-033f-4d49-bb1d-ba287ab89484
+@isbn = 2134125970017
+@donationId = 6d1b41f3-fd4e-4ab2-8f02-907a6e92a7af
+@newDonationId = 
+
+### Authenticate as USER
+POST {{host}}/api/user/authenticate
+Content-Type: {{contentType}}
+
+{
+  "username": "user@mail.com",
+  "password": "password123"
+}
+
+### Authenticate as ADMIN
+POST {{host}}/api/user/authenticate
+Content-Type: {{contentType}}
+
+{
+  "username": "admin@mail.com",
+  "password": "adminpassword"
+}
+
+### Get donation by ID (USER role)
+GET {{host}}/api/donation/{{donationId}}
+Content-Type: {{contentType}}
+Authorization: Bearer {{userToken}}
+
+### Get donation by invalid ID (USER role, expect 404)
+GET {{host}}/api/donation/999e4567-e89b-12d3-a456-426614174999
+Content-Type: {{contentType}}
+Authorization: Bearer {{userToken}}
+
+### Get donations by user ID (USER role)
+GET {{host}}/api/donation/user/{{userId}}
+Content-Type: {{contentType}}
+Authorization: Bearer {{userToken}}
+
+### Get donations by library ID (USER role)
+GET {{host}}/api/donation/library/{{libraryId}}
+Content-Type: {{contentType}}
+Authorization: Bearer {{userToken}}
+
+### Get donations by ISBN (USER role)
+GET {{host}}/api/donation/book/{{isbn}}
+Content-Type: {{contentType}}
+Authorization: Bearer {{userToken}}
+
+### Add a donation (ADMIN role)
+POST {{host}}/api/donation
+Content-Type: {{contentType}}
+Authorization: Bearer {{adminToken}}
+
+{
+  "appUserId": "{{userId}}",
+  "libraryId": "{{libraryId}}",
+  "isbn": "{{isbn}}",
+  "libraryBook": {
+    "libraryBookId": "{{libraryBookId}}",
+    "library": { "libraryId": "{{libraryId}}", "name": "Main Library", "address": "123 Main St", "latitude": 28.415938, "longitude": -81.342027 },
+    "book": { "bookId": "{{bookId}}", "title": "The Great Gatsby", "author": "F. Scott Fitzgerald", "isbn": "{{isbn}}" },
+    "status": "AVAILABLE",
+    "addedOn": "2025-07-01"
+  },
+  "donationDate": "2025-07-23"
+}
+
+### Add a donation with missing appUserId (ADMIN role, expect 400, "Donation must be associated with a valid user")
+POST {{host}}/api/donation
+Content-Type: {{contentType}}
+Authorization: Bearer {{adminToken}}
+
+{
+  "appUserId": null,
+  "libraryId": "{{libraryId}}",
+  "isbn": "{{isbn}}",
+  "libraryBook": {
+    "libraryBookId": "{{libraryBookId}}",
+    "library": { "libraryId": "{{libraryId}}", "name": "Main Library", "address": "123 Main St", "latitude": 28.415938, "longitude": -81.342027 },
+    "book": { "bookId": "{{bookId}}", "title": "The Great Gatsby", "author": "F. Scott Fitzgerald", "isbn": "{{isbn}}" },
+    "status": "AVAILABLE",
+    "addedOn": "2025-07-01"
+  },
+  "donationDate": "2025-07-23"
+}
+
+### Add a donation with missing libraryId (ADMIN role, expect 400, "Donation must be associated with a valid library")
+POST {{host}}/api/donation
+Content-Type: {{contentType}}
+Authorization: Bearer {{adminToken}}
+
+{
+  "appUserId": "{{userId}}",
+  "libraryId": null,
+  "isbn": "{{isbn}}",
+  "libraryBook": {
+    "libraryBookId": "{{libraryBookId}}",
+    "library": { "libraryId": "{{libraryId}}", "name": "Main Library", "address": "123 Main St", "latitude": 28.415938, "longitude": -81.342027 },
+    "book": { "bookId": "{{bookId}}", "title": "The Great Gatsby", "author": "F. Scott Fitzgerald", "isbn": "{{isbn}}" },
+    "status": "AVAILABLE",
+    "addedOn": "2025-07-01"
+  },
+  "donationDate": "2025-07-23"
+}
+
+### Add a donation with missing isbn (ADMIN role, expect 400, "ISBN is required")
+POST {{host}}/api/donation
+Content-Type: {{contentType}}
+Authorization: Bearer {{adminToken}}
+
+{
+  "appUserId": "{{userId}}",
+  "libraryId": "{{libraryId}}",
+  "isbn": null,
+  "libraryBook": {
+    "libraryBookId": "{{libraryBookId}}",
+    "library": { "libraryId": "{{libraryId}}", "name": "Main Library", "address": "123 Main St", "latitude": 28.415938, "longitude": -81.342027 },
+    "book": { "bookId": "{{bookId}}", "title": "The Great Gatsby", "author": "F. Scott Fitzgerald", "isbn": "{{isbn}}" },
+    "status": "AVAILABLE",
+    "addedOn": "2025-07-01"
+  },
+  "donationDate": "2025-07-23"
+}
+
+### Add a donation with missing donationDate (ADMIN role, expect 400, "Donation date is required")
+POST {{host}}/api/donation
+Content-Type: {{contentType}}
+Authorization: Bearer {{adminToken}}
+
+{
+  "appUserId": "{{userId}}",
+  "libraryId": "{{libraryId}}",
+  "isbn": "{{isbn}}",
+  "libraryBook": {
+    "libraryBookId": "{{libraryBookId}}",
+    "library": { "libraryId": "{{libraryId}}", "name": "Main Library", "address": "123 Main St", "latitude": 28.415938, "longitude": -81.342027 },
+    "book": { "bookId": "{{bookId}}", "title": "The Great Gatsby", "author": "F. Scott Fitzgerald", "isbn": "{{isbn}}" },
+    "status": "AVAILABLE",
+    "addedOn": "2025-07-01"
+  },
+  "donationDate": null
+}
+
+### Add a donation with null libraryBook (ADMIN role, expect 201 if allowed)
+POST {{host}}/api/donation
+Content-Type: {{contentType}}
+Authorization: Bearer {{adminToken}}
+
+{
+  "appUserId": "{{userId}}",
+  "libraryId": "{{libraryId}}",
+  "isbn": "{{isbn}}",
+  "libraryBook": null,
+  "donationDate": "2025-07-23"
+}
+
+### Add a donation (USER role, expect 403)
+POST {{host}}/api/donation
+Content-Type: {{contentType}}
+Authorization: Bearer {{userToken}}
+
+{
+  "appUserId": "{{userId}}",
+  "libraryId": "{{libraryId}}",
+  "isbn": "{{isbn}}",
+  "libraryBook": {
+    "libraryBookId": "{{libraryBookId}}",
+    "library": { "libraryId": "{{libraryId}}", "name": "Main Library", "address": "123 Main St", "latitude": 28.415938, "longitude": -81.342027 },
+    "book": { "bookId": "{{bookId}}", "title": "The Great Gatsby", "author": "F. Scott Fitzgerald", "isbn": "{{isbn}}" },
+    "status": "AVAILABLE",
+    "addedOn": "2025-07-01"
+  },
+  "donationDate": "2025-07-23"
+}
+
+### Update a donation (ADMIN role)
+PUT {{host}}/api/donation/{{donationId}}
+Content-Type: {{contentType}}
+Authorization: Bearer {{adminToken}}
+
+{
+  "donationId": "{{donationId}}",
+  "appUserId": "{{userId}}",
+  "libraryId": "{{libraryId}}",
+  "isbn": "{{isbn}}",
+  "libraryBook": {
+    "libraryBookId": "{{libraryBookId}}",
+    "library": { "libraryId": "{{libraryId}}", "name": "Main Library", "address": "123 Main St", "latitude": 28.415938, "longitude": -81.342027 },
+    "book": { "bookId": "{{bookId}}", "title": "The Great Gatsby", "author": "F. Scott Fitzgerald", "isbn": "{{isbn}}" },
+    "status": "AVAILABLE",
+    "addedOn": "2025-07-01"
+  },
+  "donationDate": "2025-07-23"
+}
+
+### Update a donation with mismatched ID (ADMIN role, expect 409)
+PUT {{host}}/api/donation/{{donationId}}
+Content-Type: {{contentType}}
+Authorization: Bearer {{adminToken}}
+
+{
+  "donationId": "999e4567-e89b-12d3-a456-426614174999",
+  "appUserId": "{{userId}}",
+  "libraryId": "{{libraryId}}",
+  "isbn": "{{isbn}}",
+  "libraryBook": {
+    "libraryBookId": "{{libraryBookId}}",
+    "library": { "libraryId": "{{libraryId}}", "name": "Main Library", "address": "123 Main St", "latitude": 28.415938, "longitude": -81.342027 },
+    "book": { "bookId": "{{bookId}}", "title": "The Great Gatsby", "author": "F. Scott Fitzgerald", "isbn": "{{isbn}}" },
+    "status": "AVAILABLE",
+    "addedOn": "2025-07-01"
+  },
+  "donationDate": "2025-07-23"
+}
+
+### Update a donation with missing appUserId (ADMIN role, expect 400, "App user is required")
+PUT {{host}}/api/donation/{{donationId}}
+Content-Type: {{contentType}}
+Authorization: Bearer {{adminToken}}
+
+{
+  "donationId": "{{donationId}}",
+  "appUserId": null,
+  "libraryId": "{{libraryId}}",
+  "isbn": "{{isbn}}",
+  "libraryBook": {
+    "libraryBookId": "{{libraryBookId}}",
+    "library": { "libraryId": "{{libraryId}}", "name": "Main Library", "address": "123 Main St", "latitude": 28.415938, "longitude": -81.342027 },
+    "book": { "bookId": "{{bookId}}", "title": "The Great Gatsby", "author": "F. Scott Fitzgerald", "isbn": "{{isbn}}" },
+    "status": "AVAILABLE",
+    "addedOn": "2025-07-01"
+  },
+  "donationDate": "2025-07-23"
+}
+
+### Update a donation (USER role, expect 403)
+PUT {{host}}/api/donation/{{donationId}}
+Content-Type: {{contentType}}
+Authorization: Bearer {{userToken}}
+
+{
+  "donationId": "{{donationId}}",
+  "appUserId": "{{userId}}",
+  "libraryId": "{{libraryId}}",
+  "isbn": "{{isbn}}",
+  "libraryBook": {
+    "libraryBookId": "{{libraryBookId}}",
+    "library": { "libraryId": "{{libraryId}}", "name": "Main Library", "address": "123 Main St", "latitude": 28.415938, "longitude": -81.342027 },
+    "book": { "bookId": "{{bookId}}", "title": "The Great Gatsby", "author": "F. Scott Fitzgerald", "isbn": "{{isbn}}" },
+    "status": "AVAILABLE",
+    "addedOn": "2025-07-01"
+  },
+  "donationDate": "2025-07-23"
+}
+
+### Delete a donation (ADMIN role)
+DELETE {{host}}/api/donation/6d1b41f3-fd4e-4ab2-8f02-907a6e92a7af
+Content-Type: {{contentType}}
+Authorization: Bearer {{adminToken}}
+
+### Delete a donation with invalid ID (ADMIN role, expect 404)
+DELETE {{host}}/api/donation/inavalidid
+Content-Type: {{contentType}}
+Authorization: Bearer {{adminToken}}
+
+### Delete a donation (USER role, expect 403)
+DELETE {{host}}/api/donation/{{donationId}}
+Content-Type: {{contentType}}
+Authorization: Bearer {{userToken}}

@@ -113,11 +113,12 @@ INSERT INTO `role` (role_id, name) VALUES
 	(UUID(), 'ADMIN');
 
 INSERT INTO app_user (app_user_id, password_hash, email, first_name, last_name, disabled) VALUES
-	('e72d9143-9264-4deb-88cc-cbe11d71bde5', 'testhashedpa$$word', 'user@mail.com', 'John', 'User', FALSE),
-	(UUID(), 'testhashedpa$$wordd', 'admin@mail.com', 'Jane', 'Admin', FALSE);
+    ('e72d9143-9264-4deb-88cc-cbe11d71bde5', '$2a$10$.sEuEEmgglyG1Rr52DvYhe1n2FQoLkVgMNFBLnmkQ97nYYWPBybKK', 'user@mail.com', 'John', 'User', FALSE), -- password = password123
+	(UUID(), '$2a$10$4gpQ1BXy5po.eYUVCcaEGOBfNC4lXXtAIvfXnit4xsYjM7ImQDmKy', 'admin@mail.com', 'Jane', 'Admin', FALSE); -- password = adminpassword
 
 INSERT INTO app_user_role (app_user_id, role_id) VALUES
 	((SELECT app_user_id FROM app_user WHERE email = 'user@mail.com'), (SELECT role_id FROM `role` WHERE name = 'USER')),
+    ((SELECT app_user_id FROM app_user WHERE email = 'admin@mail.com'), (SELECT role_id FROM `role` WHERE name = 'USER')),
 	((SELECT app_user_id FROM app_user WHERE email = 'admin@mail.com'), (SELECT role_id FROM `role` WHERE name = 'ADMIN'));
 
 INSERT INTO libraries (library_id, `name`, address, latitude, longitude) VALUES

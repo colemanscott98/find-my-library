@@ -30,7 +30,13 @@ function DonateBook() {
     const searchBook = (event) => {
         event.preventDefault();
 
-        fetch(`${url}?q=intitle:${book.searchTerm}&key=${apiKey}`)
+        const init = {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${localStorage.getItem("jwt_token")}`
+        }
+        console.log(init);
+
+        fetch(`http://localhost:8080/api/book/search?q=intitle:${book.searchTerm}`, init)
             .then(response => 
                 // Get the response
                 response.json()
@@ -60,7 +66,7 @@ function DonateBook() {
                         </input>
                         <button 
                             type="submit"
-                            className="bnt btn-dark"
+                            className="btn btn-dark"
                         >
                             Search
                         </button>

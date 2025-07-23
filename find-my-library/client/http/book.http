@@ -3,7 +3,7 @@
 # Variables
 @host = http://localhost:8080
 @contentType = application/json
-@userToken = 
+@userToken = eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJmaW5kLW15LWxpYnJhcnkiLCJzdWIiOiJ1c2VyQG1haWwuY29tIiwiYXV0aG9yaXRpZXMiOiJST0xFX1VTRVIiLCJleHAiOjE3NTMzOTg3NDR9.JdjzCskvh0xmlaW-9d4tVCFsCq7TlpPYo1eTtvVSL_k"
 @adminToken = 
 @bookId = 123e4567-e89b-12d3-a456-426614174002
 @isbn = 9780743273565
@@ -64,7 +64,7 @@ Content-Type: {{contentType}}
 Authorization: Bearer {{userToken}}
 
 ###Search Google Books API for books (USER role)
-GET {{host}}/api/book/search?q=Hamlet
+GET {{host}}/api/book/search?q=intitle:Hamlet
 Content-Type: {{contentType}}
 Authorization: Bearer {{userToken}}
 

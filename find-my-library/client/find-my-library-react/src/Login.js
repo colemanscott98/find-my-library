@@ -1,4 +1,6 @@
 import { useState } from "react";
+import axios from "axios";
+import { useNavigate } from "react-router-dom";
 
 const LOGIN_INFORMATION_DEFAULT = {
     username: "",
@@ -9,6 +11,7 @@ function Login() {
     // State Variables
     const [loginInfo, setLoginInfo] = useState(LOGIN_INFORMATION_DEFAULT);
     const [errors, setErrors] = useState([]);
+    const navigate = useNavigate();
 
     // Method for handling changes to the search area form field
     const handleChange = (event) => {
@@ -20,8 +23,33 @@ function Login() {
         setLoginInfo(newLoginInfo);
     }
 
-    const authenticateLoginInformation = () => {
+    const authenticateLoginInformation = async (event) => {
         // Not sure what to do here
+        event.preventDefault();
+
+        try {
+            const response = await axios.post("http://localhost:8080/api/user/authenticate", 
+                {
+                    username: loginInfo.username,
+                    password: loginInfo.password,
+                }
+            );
+
+            var { jwt_token, roles } = response.data;
+
+            localStorage.setItem("jwt_token", jwt_token);
+            localStorage.setItem("roles", JSON.stringify(roles));
+
+            if (roles.includes("ROLE_ADMIN")) {
+                navigate("/account/admin");
+            } else if (roles.includes("ROLE_USER")) {
+                navigate("/account/user");
+            }          
+
+        } catch (error) {
+            setErrors(["Failed"]);
+            console.log("Login Error");
+        }
     }
 
     return (

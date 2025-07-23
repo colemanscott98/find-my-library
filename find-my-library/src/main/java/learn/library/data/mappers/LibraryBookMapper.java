@@ -1,6 +1,7 @@
 package learn.library.data.mappers;
 
 import learn.library.models.Book;
+import learn.library.models.Library;
 import learn.library.models.LibraryBook;
 import learn.library.models.Status;
 import org.springframework.jdbc.core.RowMapper;
@@ -11,6 +12,7 @@ import java.sql.SQLException;
 public class LibraryBookMapper implements RowMapper<LibraryBook> {
 
     private final BookMapper bookMapper = new BookMapper();
+    private final LibraryMapper libraryMapper = new LibraryMapper();
 
     @Override
     public LibraryBook mapRow(ResultSet rs, int i) throws SQLException {
@@ -19,6 +21,9 @@ public class LibraryBookMapper implements RowMapper<LibraryBook> {
 
         Book book = bookMapper.mapRow(rs, i);
         libraryBook.setBook(book);
+
+        Library library = libraryMapper.mapRow(rs,i);
+        libraryBook.setLibrary(library);
 
         int statusId = rs.getInt("status_id");
         libraryBook.setStatus(mapStatus(statusId));

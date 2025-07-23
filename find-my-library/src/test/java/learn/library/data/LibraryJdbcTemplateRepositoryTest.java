@@ -10,6 +10,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -21,6 +22,9 @@ class LibraryJdbcTemplateRepositoryTest {
 
     @Autowired
     KnownGoodState knownGoodState;
+
+    final static String LIBRARY_ID = "d77a60c5-9438-4616-bcf3-dcdee81ef151";
+
 
     @BeforeEach
     void setup() { knownGoodState.set();}
@@ -41,23 +45,21 @@ class LibraryJdbcTemplateRepositoryTest {
         assertEquals(libraries.get(0).getName(), actual.getName());
     }
 
-// TODO: add functionality in repository
-//    @Test
-//    void add() {
-//        Library lib = makeLibrary();
-//        Library actual = repository.add(lib);
-//        assertNotNull(actual);
-//
-//    }
+    @Test
+    void add() {
+        Library lib = makeLibrary();
+        Library actual = repository.add(lib);
+        assertNotNull(actual);
+
+    }
 
     @Test
     void update() {
-        Library lib = makeLibrary();
+        Library lib = repository.findById(LIBRARY_ID);
         lib.setAddress("12345 I Am Dr.");
-        lib.setLibraryId("testtesttesterteestertesr-2653-235642");
         assertTrue(repository.update(lib));
 
-        Library actual = repository.findById("testtesttesterteestertesr-2653-235642");
+        Library actual = repository.findById(LIBRARY_ID);
         assertNotNull(actual);
         assertEquals("12345 I Am Dr.", actual.getAddress());
     }
@@ -77,9 +79,9 @@ class LibraryJdbcTemplateRepositoryTest {
         Library library = new Library();
         library.setName("Test");
         library.setAddress("123 Test Pk. Dr.");
+        library.setLatitude(BigDecimal.valueOf(56.4564));
+        library.setLongitude(BigDecimal.valueOf(-87.23254));
         library.setLibraryBooks(list);
-        library.setLatitude(BigDecimal.valueOf(1000));
-        library.setLongitude(BigDecimal.valueOf(2000));
 
         return library;
     }

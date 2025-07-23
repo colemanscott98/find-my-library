@@ -37,7 +37,6 @@ Content-Type: {{contentType}}
   "password": "testpassword123"
 }
 
-
 ### Get all books (USER role)
 GET {{host}}/api/book
 Content-Type: {{contentType}}
@@ -61,6 +60,11 @@ Authorization: Bearer {{adminToken}}
 
 ### Get book by invalid ISBN (USER role, expect 404 Not Found)
 GET {{host}}/api/book/9999999999
+Content-Type: {{contentType}}
+Authorization: Bearer {{userToken}}
+
+###Search Google Books API for books (USER role)
+GET {{host}}/api/book/search?q=Hamlet
 Content-Type: {{contentType}}
 Authorization: Bearer {{userToken}}
 

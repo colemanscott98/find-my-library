@@ -10,6 +10,9 @@ function CheckedOutBooks() {
     const [error, setError] = useState(null);
     const navigate = useNavigate();
 
+    const roles = JSON.parse(localStorage.getItem("roles") || "[]");
+
+
     // Get userId from JWT token
     const token = localStorage.getItem("jwt_token");
     let userId = null;
@@ -154,12 +157,20 @@ function CheckedOutBooks() {
             <section>
                 <div class="line"></div>
                 <h2>Checked Out Books</h2>
-                <Link
+                <button
                     className="btn btn-success mb-4 ml-2"
-                    to={'/account/user'}
+                    onClick={() => {
+                        if (roles.includes("ROLE_ADMIN")) {
+                            navigate("/account/admin");
+                        } else if (roles.includes("ROLE_USER")) {
+                            navigate("/account/user");
+                        } else {
+                            navigate("/login");
+                        }
+                    }}
                 >
                     Return
-                </Link>
+                </button>
                 <table className="table table-striped table-dark">
                     <thead className="thead-dark">
                         <tr>

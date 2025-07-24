@@ -4,10 +4,13 @@ function AdminAccount() {
     const navigate = useNavigate();
 
     const signOut = () => {
-        // Remove token and roles from localStorage
-        localStorage.removeItem("jwt_token");
-        localStorage.removeItem("roles");
-        navigate("/");
+        if (window.confirm(
+            'Are you sure you want to sign out?')){
+                // Remove token and roles from localStorage
+                localStorage.removeItem("jwt_token");
+                localStorage.removeItem("roles");
+                navigate("/");
+            }
     }
 
     return (

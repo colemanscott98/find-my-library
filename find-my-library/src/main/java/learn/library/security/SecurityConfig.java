@@ -57,7 +57,7 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
                 .antMatchers(HttpMethod.DELETE, "/api/checkout/**").hasRole("ADMIN")
                 // DonationController: GET for USER, others for ADMIN
                 .antMatchers(HttpMethod.GET, "/api/donation/**").hasRole("USER")
-                .antMatchers(HttpMethod.POST, "/api/donation").hasRole("ADMIN")
+                .antMatchers(HttpMethod.POST, "/api/donation").hasRole("USER")
                 .antMatchers(HttpMethod.PUT, "/api/donation/**").hasRole("ADMIN")
                 .antMatchers(HttpMethod.DELETE, "/api/donation/**").hasRole("ADMIN")
                 .anyRequest().authenticated()

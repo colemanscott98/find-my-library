@@ -56,7 +56,7 @@ function Login() {
         <>
             <header id="login"/>
             <section>
-                <div class="line"></div>
+                <div className="line"></div>
                 <h2>Sign In</h2>
                 <form onSubmit={authenticateLoginInformation}>
                     <div className="container">

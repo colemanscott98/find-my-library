@@ -71,11 +71,28 @@ function DonateBook() {
                 console.log(data)
                 setBooks(data.filter((book)=>book.isbn));
             })
-            .catch(console.error)
+            .catch(console.log)
         
     }
+
+    const handleDonatedBook = (book) => {
+        console.log(book);
+        fetch(`http://localhost:8080/api/book/${book.isbn}`, getInit)
+        .then((response) => {
+            //if book already exists, just donate another copy
+            if(response.status === 200){
+                handleDonation(book.isbn);
+            }
+            else if(response.status === 404){
+                addBook(book);
+            }
+            else{
+                return Promise.reject(`Unexpected Status Code of ${response.status}`);
+            }
+        })
+    }
     
-    const handleDonatedBook = (book) =>{
+    const addBook = (book) =>{
          const init = {
             method: "POST",
             headers:{
@@ -86,8 +103,19 @@ function DonateBook() {
         };
         fetch("http://localhost:8080/api/book/", init)
         .then(response=>{
-            console.log(response.json());
-            handleDonation(book.isbn);
+            if(response.status === 201){
+                handleDonation(book.isbn);
+                return [];
+            }
+            else if(response.status === 400){
+                return response.json();
+            }
+            else{
+                return Promise.reject(`Unexpected Status Code of ${response.status}`);
+            }
+        })
+        .then((data) => {
+            setErrors(data);
         });
     }
     //adds a donation 
@@ -115,8 +143,18 @@ function DonateBook() {
             body: JSON.stringify(donation)
         };
         fetch(url, init)
-        .then(response=>{
-            console.log(response.json());
+        .then(response=>{if(response.status === 201){
+                return [];
+            }
+            else if(response.status === 400){
+                return response.json();
+            }
+            else{
+                return Promise.reject(`Unexpected Status Code of ${response.status}`);
+            }
+        })
+        .then((data) => {
+            setErrors(data);
         });
     };
 
@@ -126,6 +164,14 @@ function DonateBook() {
             <section>
                 <div className="line"></div>
                 <h2>Donate a Book</h2>
+                {errors.length > 0 &&
+                <div id = "errors" className="alert alert-danger">
+                    <h3>Errors: </h3>
+                    <ul>
+                        {errors.map((error)=>(<li key = {error}>{error}</li>))}
+                    </ul>
+                </div>
+                }
                 <form>
                         <fieldset className="form-group">
                         <label htmlFor="library">Libraries</label>

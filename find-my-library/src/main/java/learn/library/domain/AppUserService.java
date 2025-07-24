@@ -32,6 +32,10 @@ public class AppUserService implements UserDetailsService {
         return appUserRepository.findByEmail(email);
     }
 
+    public AppUser findByAppUser(String appUserId){
+        return appUserRepository.findByAppUserId(appUserId);
+    }
+
     @Override
     public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
         // 1. Use the repository.

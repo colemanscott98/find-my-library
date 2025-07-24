@@ -1,4 +1,4 @@
-import { use, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { APIProvider } from "@vis.gl/react-google-maps";
 import GoogleMap from "./GoogleMap";
@@ -36,12 +36,8 @@ function LibrariesList() {
         if (window.confirm( 
             `Delete library?`)) {
             const init = {
-                method: 'DELETE',
-                headers: {
-                Authorization: `Bearer ${token}`
-                }
+                method: 'DELETE'
             }
-            
 
             fetch(`${url}/${libraryId}`, init)
                 .then(response => {
@@ -96,7 +92,7 @@ function LibrariesList() {
                     </thead>
                     <tbody>
                     {libraries.map((library) => (
-                        <tr key={library.library_id}>
+                        <tr key={library.libraryId}>
                             <td onClick={() => handleOnClick(library.libraryId)}>{library.name}</td>
                             <td>{library.address}</td>
                             <td>{library.latitude}</td>
@@ -104,7 +100,7 @@ function LibrariesList() {
                             <td>
                                 <Link
                                     className="btn btn-warning mr-4"
-                                    to={`/libraries/edit/${library.library_id}`}
+                                    to={`/account/admin/manage/libraries/edit/${library.libraryId}`}
                                 >
                                     Update
                                 </Link>

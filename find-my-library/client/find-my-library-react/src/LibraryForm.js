@@ -164,7 +164,7 @@ function LibraryForm() {
             <section className="container">
                 <div class="line"></div>
                 <h2 className="mb-4">
-                    {id > 0 ? 'Update a Library' : 'Add a Library'}
+                    {id ? 'Update a Library' : 'Add a Library'}
                 </h2>
                     {errors.length > 0 && (
                         <div className="alert alert-danger">
@@ -230,7 +230,7 @@ function LibraryForm() {
                                 type="submit"
                                 className="btn btn-success mt-4 mr-4 ml-2"
                             >
-                                {id > 0 ? 'Update a Library' : 'Add a Library'}
+                                {id ? 'Update a Library' : 'Add a Library'}
                             </button>
                             <Link
                                 type="button"

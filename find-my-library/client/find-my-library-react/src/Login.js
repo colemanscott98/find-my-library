@@ -39,7 +39,7 @@ function Login() {
             localStorage.setItem("jwt_token", jwt_token);
             localStorage.setItem("roles", JSON.stringify(roles));
             localStorage.setItem("appUserId", userId)
-
+            
             if (roles.includes("ROLE_ADMIN")) {
                 navigate("/account/admin");
             } else if (roles.includes("ROLE_USER")) {

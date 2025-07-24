@@ -1,6 +1,6 @@
 import { useState } from "react";
 import axios from "axios";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 const LOGIN_INFORMATION_DEFAULT = {
     username: "",
@@ -94,7 +94,10 @@ function Login() {
                         >
                             Submit
                         </button>
-
+                        <hr/>
+                        <Link to="/register" className="btn btn-success">
+                            Register a new User
+                        </Link>
                     </div>
                 </form>
             </section>

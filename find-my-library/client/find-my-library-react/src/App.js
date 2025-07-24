@@ -19,6 +19,7 @@ import BooksList from "./BooksList";
 import DonateBook from "./DonateABook";
 import Checkout from "./Checkout";
 import LibraryBooksList from "./LibraryBooksList";
+import Register from "./Register";
 
 function App() {
   return (
@@ -46,6 +47,7 @@ function App() {
           <Route path="/find-a-library/:libraryId" element={<LibraryBooksList/>}/>
           <Route path="/donate-a-book" element={<DonateBook/>}/>
           <Route path="/about-us" element={<AboutUs/>}/>
+          <Route path="/register" element={<Register/>}/>
           <Route path="*" element={<NotFound/>}/>
         </Routes>
       </Router>

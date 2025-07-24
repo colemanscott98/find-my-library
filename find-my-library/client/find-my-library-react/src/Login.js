@@ -58,6 +58,14 @@ function Login() {
             <section>
                 <div className="line"></div>
                 <h2>Sign In</h2>
+                {errors.length > 0 &&
+                <div id = "errors" className="alert alert-danger">
+                    <h3>Errors: </h3>
+                    <ul>
+                        {errors.map((error)=>(<li key = {error}>{error}</li>))}
+                    </ul>
+                </div>
+                }
                 <form onSubmit={authenticateLoginInformation}>
                     <div className="container">
                         <label htmlFor="username">Username</label>

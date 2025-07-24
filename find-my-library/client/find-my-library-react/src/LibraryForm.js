@@ -15,6 +15,8 @@ function LibraryForm() {
 
     const url = "http://localhost:8080/api/library";
     const navigate = useNavigate();
+    const token = localStorage.getItem("jwt_token");
+
 
     // Hook to access URL parameters (will extract an id if present)
     const {id} = useParams();
@@ -24,7 +26,11 @@ function LibraryForm() {
     useEffect(() => {
         // An ID in the URL means we need to update and fetch the existing library
         if (id) {
-            fetch(`${url}/${id}`)
+            fetch(`${url}/${id}`, {
+                headers: {
+                    Authorization: `Bearer ${token}`
+                }
+            })
                 .then(response => {
                     if (response.status === 200) { // Request has succeeded 
                         return response.json();
@@ -65,35 +71,7 @@ function LibraryForm() {
     }
 
     // CRUD Functions
-    const addLibrary = () => {
-        const init = {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify(library)
-        }
 
-        fetch(url, init)
-            .then(response => {
-                if (response.status === 201 || response.status === 400) {
-                    // 201 = successfully created new library
-                    // 400 = validation error
-                    return response.json();
-                } else {
-                    // Unexpected error
-                    return Promise.reject(`Unexpected Status Code: ${response.status}`);
-                }
-            })
-            .then(data => {
-                if (data.library_id) { // Happy Path
-                    navigate('/libraries');
-                } else { // Unhappy Path
-                    setErrors(data);
-                }
-            })
-            .catch(console.log)
-    }
 
     const updateLibrary = () => {
         // Assign the ID from the URL parameter
@@ -102,6 +80,7 @@ function LibraryForm() {
         const init = {
             method: 'PUT',
             headers: {
+                Authorization: `Bearer ${token}`,
                 'Content-Type': 'application/json'
             },
             body: JSON.stringify(library)
@@ -123,15 +102,60 @@ function LibraryForm() {
                 }
             })
             .then(data => {
-                if (!data) { // Successfully updated a library
+                if (data) { // Successfully updated a library
                     // Navigate back to our libraries list
-                    navigate('/libraries');
                 } else { // Did not update a library
                     // Validation Errors
                     setErrors(data);
                 }
+                navigate('/find-a-library');
+
             })
             .catch(console.log);
+
+    }
+
+    const addLibrary = () => {
+        // Assign the ID from the URL parameter
+        library.library_id = id;
+
+        const init = {
+            method: 'POST',
+            headers: {
+                Authorization: `Bearer ${token}`,
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(library)
+        }
+
+        fetch(`${url}`, init)
+            .then(response => {
+                if (response.status === 201) {
+                    // 204 - No Content (Success)
+                    // The API doesn't automatically return the updated object
+                    // So we need to return ourselves
+                    return null;
+                } else if (response.status === 400) {
+                    // 400 - Validation Error
+                    return response.json();
+                } else {
+                    // Unexpected Error
+                    return Promise.reject(`Unexpected status code: ${response.status}`);
+                }
+            })
+            .then(data => {
+                if (data.libraryId) { // Successfully updated a library
+                    // Navigate back to our libraries list
+                } else { // Did not update a library
+                    // Validation Errors
+                    setErrors(data);
+                }
+                navigate('/find-a-library');
+
+            })
+            .catch(console.log);
+
+
     }
 
     return (

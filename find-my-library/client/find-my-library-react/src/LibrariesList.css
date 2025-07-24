@@ -1,0 +1,12 @@
+.container-side-by-side {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  align-items: flex-start;
+  gap: 2rem;
+}
+
+.map-container, .table-container{
+  flex: 1;
+  padding: 10px;
+}

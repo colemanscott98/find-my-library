@@ -1,0 +1,97 @@
+import { useState } from "react";
+import axios from "axios";
+import { useNavigate } from "react-router-dom";
+
+const LOGIN_INFORMATION_DEFAULT = {
+    username: "",
+    password: ""
+}
+
+function Login() {
+    // State Variables
+    const [loginInfo, setLoginInfo] = useState(LOGIN_INFORMATION_DEFAULT);
+    const [errors, setErrors] = useState([]);
+    const navigate = useNavigate();
+
+    // Method for handling changes to the search area form field
+    const handleChange = (event) => {
+        const newLoginInfo = {...loginInfo};
+
+        newLoginInfo[event.target.name] = event.target.value;
+        console.log(newLoginInfo);
+        // Update states with the modified copy
+        setLoginInfo(newLoginInfo);
+    }
+
+    const authenticateLoginInformation = async (event) => {
+        event.preventDefault();
+
+        try {
+            const response = await axios.post("http://localhost:8080/api/user/authenticate", 
+                {
+                    username: loginInfo.username,
+                    password: loginInfo.password,
+                }
+            );
+            console.log(response.data);
+            var { jwt_token, roles, userId } = response.data;
+
+            localStorage.setItem("jwt_token", jwt_token);
+            localStorage.setItem("roles", JSON.stringify(roles));
+            localStorage.setItem("appUserId", userId)
+
+            if (roles.includes("ROLE_ADMIN")) {
+                navigate("/account/admin");
+            } else if (roles.includes("ROLE_USER")) {
+                navigate("/account/user");
+            }          
+
+        } catch (error) {
+            setErrors(["Failed"]);
+            console.log("Login Error");
+        }
+    }
+
+    return (
+        <>
+            <header id="login"/>
+            <section>
+                <div className="line"></div>
+                <h2>Sign In</h2>
+                <form onSubmit={authenticateLoginInformation}>
+                    <div className="container">
+                        <label htmlFor="username">Username</label>
+                        <input 
+                            id="username"
+                            name="username"
+                            className="form-control"
+                            placeholder="Enter Username"
+                            onChange={handleChange}
+                            required
+                        >
+                        </input>
+                        <label htmlFor="password">Password</label>
+                        <input
+                            id="password"
+                            name="password"
+                            className="form-control"
+                            placeholder="Enter Password"
+                            onChange={handleChange}
+                            required
+                        >
+                        </input>
+                        <button
+                            type="submit"
+                            className="btn btn-success mt-4"
+                        >
+                            Submit
+                        </button>
+
+                    </div>
+                </form>
+            </section>
+        </>
+    )
+}
+
+export default Login;

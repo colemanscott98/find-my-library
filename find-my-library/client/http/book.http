@@ -1,0 +1,166 @@
+# requests.http
+
+# Variables
+@host = http://localhost:8080
+@contentType = application/json
+@userToken = eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJmaW5kLW15LWxpYnJhcnkiLCJzdWIiOiJ1c2VyQG1haWwuY29tIiwiYXV0aG9yaXRpZXMiOiJST0xFX1VTRVIiLCJleHAiOjE3NTMzOTk0MjF9.km9s0ji6jcAx6tbE5tPFu2Q4FSDaMvy_YQr6L5tI9RY
+@adminToken = 
+@bookId = 123e4567-e89b-12d3-a456-426614174002
+@isbn = 9780743273565
+@newBookId = 
+
+### Authenticate as USER and log token
+POST {{host}}/api/user/authenticate
+Content-Type: {{contentType}}
+
+{
+  "username": "user@mail.com",
+  "password": "password123"
+}
+
+### Authenticate as ADMIN and log token
+POST {{host}}/api/user/authenticate
+Content-Type: {{contentType}}
+
+{
+  "username": "admin@mail.com",
+  "password": "admin123"
+}
+
+
+### Register a new USER 
+POST {{host}}/api/user/register
+Content-Type: {{contentType}}
+
+{
+  "username": "testuser@example.com",
+  "password": "testpassword123"
+}
+
+### Get all books (USER role)
+GET {{host}}/api/book
+Content-Type: {{contentType}}
+Authorization: Bearer {{userToken}}
+
+
+### Get all books (ADMIN role)
+GET {{host}}/api/book
+Content-Type: {{contentType}}
+Authorization: Bearer {{adminToken}}
+
+### Get book by ISBN (USER role)
+GET {{host}}/api/book/{{isbn}}
+Content-Type: {{contentType}}
+Authorization: Bearer {{userToken}}
+
+### Get book by ISBN (ADMIN role)
+GET {{host}}/api/book/{{isbn}}
+Content-Type: {{contentType}}
+Authorization: Bearer {{adminToken}}
+
+### Get book by invalid ISBN (USER role, expect 404 Not Found)
+GET {{host}}/api/book/9999999999
+Content-Type: {{contentType}}
+Authorization: Bearer {{userToken}}
+
+###Search Google Books API for books (USER role)
+GET {{host}}/api/book/search?q=intitle:Hamlet
+Content-Type: {{contentType}}
+Authorization: Bearer {{userToken}}
+
+### Add a book (ADMIN role)
+POST {{host}}/api/book
+Content-Type: {{contentType}}
+Authorization: Bearer {{adminToken}}
+
+{
+  "title": "To Kill a Mockingbird",
+  "author": "Harper Lee",
+  "isbn": "9780446310789"
+}
+
+
+### Add a book with invalid data (ADMIN role, expect 400 Bad Request)
+POST {{host}}/api/book
+Content-Type: {{contentType}}
+Authorization: Bearer {{adminToken}}
+
+{
+  "title": "",
+  "author": "Unknown Author",
+  "isbn": "1234567890"
+}
+
+### Add a book (USER role, expect 403 Forbidden)
+POST {{host}}/api/book
+Content-Type: {{contentType}}
+Authorization: Bearer {{userToken}}
+
+{
+  "title": "Unauthorized Book",
+  "author": "Unknown Author",
+  "isbn": "9876543210"
+}
+
+### Update a book (ADMIN role)
+PUT {{host}}/api/book/{{bookId}}
+Content-Type: {{contentType}}
+Authorization: Bearer {{adminToken}}
+
+{
+  "bookId": "{{bookId}}",
+  "title": "Updated Great Gatsby",
+  "author": "F. Scott Fitzgerald",
+  "isbn": "9780743273565"
+}
+
+### Update a book with mismatched ID (ADMIN role, expect 409 Conflict)
+PUT {{host}}/api/book/{{bookId}}
+Content-Type: {{contentType}}
+Authorization: Bearer {{adminToken}}
+
+{
+  "bookId": "999e4567-e89b-12d3-a456-426614174999",
+  "title": "Mismatched Book",
+  "author": "Unknown Author",
+  "isbn": "1234567890"
+}
+
+### Update a book with invalid data (ADMIN role, expect 400 Bad Request)
+PUT {{host}}/api/book/{{bookId}}
+Content-Type: {{contentType}}
+Authorization: Bearer {{adminToken}}
+
+{
+  "bookId": "{{bookId}}",
+  "title": "",
+  "author": "Unknown Author",
+  "isbn": "1234567890"
+}
+
+### Update a book (USER role, expect 403 Forbidden)
+PUT {{host}}/api/book/{{bookId}}
+Content-Type: {{contentType}}
+Authorization: Bearer {{userToken}}
+
+{
+  "bookId": "{{bookId}}",
+  "title": "Unauthorized Update",
+  "author": "Unknown Author",
+  "isbn": "9876543210"
+}
+
+### Delete a book (ADMIN role)
+DELETE {{host}}/api/book/{{newBookId}}
+Content-Type: {{contentType}}
+Authorization: Bearer {{adminToken}}
+
+### Delete a book with invalid ID (ADMIN role, expect 404 Not Found)
+DELETE {{host}}/api/book/notvalid
+Content-Type: {{contentType}}
+Authorization: Bearer {{adminToken}}
+
+### Delete a book (USER role, expect 403 Forbidden)
+DELETE {{host}}/api/book/{{bookId}}
+Content-Type: {{contentType}}
+Authorization: Bearer {{userToken}}

@@ -1,0 +1,107 @@
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+
+function BooksList() {
+    const [books, setBooks] = useState([]);
+    //const url = 'https://localhost:8080/api//account/admin/manage/books'
+    const url = "http://localhost:8080/api/book";
+
+    // useEffect to fetch data when components mount
+    useEffect(() => {
+        fetch(url)
+            .then((response) => {
+                if (response.status === 200) {
+                    return response.json();
+                } else {
+                    return Promise.reject(`Unexpected Status Code: ${response.status}`);
+                }
+            })
+            .then(data =>
+                // Set form state with the existing data
+                setBooks(data)
+            )
+            .catch(console.log)
+    }, [])
+
+    // Handle Delete
+    const handleDeleteBook = (bookId) => {
+        
+        if (window.confirm (
+            `Delete book: ${books.title} ${books.publication_year} by ${books.author}`)) {
+                const init = {
+                    method: 'DELETE'
+                }
+
+            fetch(`${url}/${bookId}`, init) 
+                .then(response => {
+                    if (response.status === 204) {
+                        // Create a copy of the array
+                        // Remove the book from our library
+                        const newBooks = books.filter(b => b.book_id !== bookId);
+
+                        // Update the book state
+                        setBooks(newBooks);
+                    } else {
+                        return Promise.reject(`Unexpected Status Code: ${response.status}`);
+                    } 
+                })
+                .catch(console.log)
+        }
+    }
+
+    return (
+        <>
+            <section>
+                <div class="line"></div>
+                <h2 className="mb-4">Books</h2>
+                <Link 
+                    className="btn btn-success mb-4 ml-2"
+                    to={'/account/admin/manage/books/add'}
+                >
+                    Add a Book
+                </Link>
+                <Link
+                    className="btn btn-warning mb-4 ml-2"
+                    to={'/account/admin/manage'}
+                >
+                    Return 
+                </Link>
+                <table className="table table-striped table-dark">
+                    <thead className="thead-dark">
+                        <tr>
+                            <th>ISBN</th>
+                            <th>Title</th>
+                            <th>Author</th>
+                            <th>Publisher</th>
+                            <th>Publication Year</th>
+                            <th>Genre</th>
+                            <th>&nbsp;</th>
+                        </tr>
+                    </thead>
+                </table>
+                <tbody>
+                    {books.map((book) => (
+                        <tr key={book.book_id}>
+                            <td>{book.isbn}</td>
+                            <td>{book.title}</td>
+                            <td>{book.author}</td>
+                            <td>{book.publisher}</td>
+                            <td>{book.publication_year}</td>
+                            <td>{book.genre}</td>
+                            <td>
+                                <button
+                                    className="btn btn-danger mr-4 ml-2"
+                                    onClick={() => handleDeleteBook(book.book_id)}
+                                >
+                                    Delete
+                                </button>
+                            </td>
+                        </tr>
+                    ))}
+                </tbody>
+            </section>
+        </>
+    )
+}
+
+export default BooksList;

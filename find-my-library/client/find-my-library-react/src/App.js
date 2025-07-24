@@ -33,6 +33,7 @@ function App() {
           <Route path="/login" element={<Login/>}/>
           <Route path="/about-us" element={<AboutUs/>}/>
           <Route path="*" element={<NotFound/>}/>
+          <Route path="/register" element={<Register/>}/>
 
           {/* Public Routes */}
           <Route path="/account" element={<ProtectedRoute><Account/></ProtectedRoute>}/>
@@ -52,7 +53,6 @@ function App() {
           <Route path="/find-a-library" element={<ProtectedRoute><FindALibrary/></ProtectedRoute>}/>
           <Route path="/find-a-library/:libraryId" element={<ProtectedRoute><LibraryBooksList/></ProtectedRoute>}/>
           <Route path="/donate-a-book" element={<ProtectedRoute><DonateBook/></ProtectedRoute>}/>
-          <Route path="/register" element={<ProtectedRoute><Register/></ProtectedRoute>}/>
         </Routes>
       </Router>
     </>

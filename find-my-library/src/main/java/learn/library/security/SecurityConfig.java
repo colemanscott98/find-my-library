@@ -35,6 +35,7 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
                 .authorizeRequests()
                 .antMatchers("/api/user/authenticate").permitAll()
                 .antMatchers("/api/user/register").permitAll()
+                .antMatchers("/api/user/**").hasRole("USER")
                 // LibraryController: GET for USER, others for ADMIN
                 .antMatchers(HttpMethod.GET, "/api/library/**").hasRole("USER")
                 .antMatchers(HttpMethod.POST, "/api/library").hasRole("ADMIN")
@@ -42,7 +43,7 @@ public class SecurityConfig extends WebSecurityConfigurerAdapter {
                 .antMatchers(HttpMethod.DELETE, "/api/library/**").hasRole("ADMIN")
                 // BookController: GET for USER, others for ADMIN
                 .antMatchers(HttpMethod.GET, "/api/book/**").hasRole("USER")
-                .antMatchers(HttpMethod.POST, "/api/book").hasRole("ADMIN")
+                .antMatchers(HttpMethod.POST, "/api/book").hasRole("USER")
                 .antMatchers(HttpMethod.PUT, "/api/book/**").hasRole("ADMIN")
                 .antMatchers(HttpMethod.DELETE, "/api/book/**").hasRole("ADMIN")
                 // LibraryBookController: GET for USER, others for ADMIN

@@ -7,21 +7,14 @@ function DonateBook() {
     const [searchTerm, setSearchTerm] = useState("");
     const [books, setBooks] = useState([]);
     const [libraries, setLibraries] = useState([]);
-    const [libraryId, setLibraryID] = useState("");
+    const [libraryId, setLibraryId] = useState("");
+    const [appUserId, setAppUserId] = useState("");
     const [errors, setErrors] = useState("");
     const url = "http://localhost:8080/api/donation"
     const apiKey = process.env.API_KEY;
     const navigate = useNavigate();
 
-    const userId = localStorage.getItem("userId");
     const token = localStorage.getItem("jwt_token");
-    let userEmail = null;
-    if (token) {
-        const decoded = jwtDecode(token);
-        userEmail = decoded.sub || decoded.userId || decoded.id;
-    } else {
-        navigate("/login");
-    }
     
     // Method for handling changes to the search area form field
     const handleChange = (event) => {
@@ -49,7 +42,17 @@ function DonateBook() {
                 // Set form state with the existing data
                 setLibraries(data)
             )
-            .catch(console.log)
+            .catch(console.log);
+        let userEmail = null;
+        if (token) {
+            const decoded = jwtDecode(token);
+            userEmail = decoded.sub || decoded.userId || decoded.id;
+            fetch(`http://localhost:8080/api/user/${userEmail}`, getInit)
+            .then(response => response.text())
+            .then(data => {setAppUserId(data);});
+        } else {
+            navigate("/login");
+        }
     }, [])
     
     // Searching for a book
@@ -65,22 +68,42 @@ function DonateBook() {
             )
             .then(data => {
                 // Process our data
-                setBooks(data)
+                console.log(data)
+                setBooks(data.filter((book)=>book.isbn));
             })
             .catch(console.error)
         
     }
     
+    const handleDonatedBook = (book) =>{
+         const init = {
+            method: "POST",
+            headers:{
+                "Content-Type":"application/json",
+                Authorization:`Bearer ${token}}`
+            },
+            body: JSON.stringify(book)
+        };
+        fetch("http://localhost:8080/api/book/", init)
+        .then(response=>{
+            console.log(response.json());
+            handleDonation(book.isbn);
+        });
+    }
     //adds a donation 
     const handleDonation = (isbn) =>{
-        let yourDate = new Date();
-        const dateString = yourDate.toISOString().split('T')[0]
+        //date adjustment from default date time zone
+        const today = new Date();
+        const year = today.getFullYear();
+        const month = String(today.getMonth() + 1).padStart(2, '0');
+        const day = String(today.getDate()).padStart(2, '0');
+        const donationDate = `${year}-${month}-${day}`; // e.g., 2025-07-23
         const donation = {
             isbn,
             libraryId,
             libraryBook:{book:{isbn}},
-            donationDate: dateString,
-            userId 
+            donationDate,
+            appUserId 
         }
         console.log(donation);
         const init = {
@@ -95,7 +118,7 @@ function DonateBook() {
         .then(response=>{
             console.log(response.json());
         });
-    }
+    };
 
     return (
         <>
@@ -109,10 +132,9 @@ function DonateBook() {
                         <select
                         id="library"
                         name="library"
-                        value={""}
-                        onChange={(event)=>{setLibraryID(event.target.value); console.log(libraryId)}}
+                        onChange={(event)=>{setLibraryId(event.target.value); console.log(libraryId)}}
                         >
-                        <option selected value = "">Select a Library</option>
+                        <option defaultValue = "">Select a Library</option>
                         {
                             libraries.map((library)=>(
                             <option key={library.libraryId} value={library.libraryId}>{library.name}</option>
@@ -157,7 +179,7 @@ function DonateBook() {
                                 <td>{book.publicationYear}</td>
                                 <td>{book.publisher}</td>
                                 <td>{<button className="btn btn-outline-primary mr-2"
-                                onClick={()=>handleDonation(book.isbn)}>Donate</button>}
+                                onClick={()=>handleDonatedBook(book)}>Donate</button>}
                                 </td>
                             </tr>
                         ))}

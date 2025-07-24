@@ -9,7 +9,7 @@ function LibraryBooksList() {
     const {libraryId} = useParams();
     //const url = 'https://localhost:8080/api//account/admin/manage/books'
     const url = `http://localhost:8080/api/library-book/library/${libraryId}`
-    const basicUrl = "http://localhost:8080/library/"
+    const basicUrl = "http://localhost:8080/api/library-book/"
     //const token = "eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJmaW5kLW15LWxpYnJhcnkiLCJzdWIiOiJ1c2VyQG1haWwuY29tIiwiYXV0aG9yaXRpZXMiOiJST0xFX1VTRVIiLCJleHAiOjE3NTMzOTk3MTh9.IBDTpvXMp1YS25bpY0z3nIdH6INm0YMfrrnjD3klRQ4";
     const token = localStorage.getItem("jwt_token");
     const userId = "6aaba677-485c-4dc5-9ec2-4194b3c2df2b";
@@ -75,7 +75,10 @@ function LibraryBooksList() {
         const libraryBook = libraryBooks.find(lb => lb.book.isbn === bookId);
         if (window.confirm (`Checkout book?`)) {
                 const init = {
-                    method: 'DELETE'
+                    method: 'DELETE',
+                    headers: {
+                     Authorization: `Bearer ${token}`
+                    }
                 }
 
             fetch(`http://localhost:8080/api/checkout`, {
@@ -91,21 +94,15 @@ function LibraryBooksList() {
                 })
             })
             .then(response => {
-                if(response.status === 201) {
+                if(response.status === 200) {
                     return response.json();
                 } else {
                     return Promise.reject(`Unexpected Status Code: ${response.status}`);
                 }
             })
-            .then(data => {
-                if(data.libraryBook) {
-                    //window.location.reload();
-                } else {
-                    return Promise.reject(`Unexpected Response: ${JSON.stringify(data)}`);
-                }
-            })
+            .catch(console.log);
 
-            fetch(`${basicUrl}/${libraryBook.libraryBookId}`, init) 
+            fetch(`${basicUrl}${libraryBook.libraryBookId}`, init) 
                 .then(response => {
                     if (response.status === 204) {
                         // Create a copy of the array
@@ -114,6 +111,7 @@ function LibraryBooksList() {
 
                         // Update the book state
                         setBooks(newBooks);
+                        window.location.reload();
                     } else {
                         return Promise.reject(`Unexpected Status Code: ${response.status}`);
                     } 

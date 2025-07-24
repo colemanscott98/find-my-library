@@ -196,7 +196,7 @@ class LibraryBookControllerTest {
     }
 
     @Test
-    @WithMockUser(roles = "ADMIN")
+    @WithMockUser(roles = "USER")
     void shouldAddLibraryBook() throws Exception {
         Result<LibraryBook> result = new Result<>();
         result.setPayload(libraryBook);
@@ -231,7 +231,7 @@ class LibraryBookControllerTest {
     }
 
     @Test
-    @WithMockUser(roles = "ADMIN")
+    @WithMockUser(roles = "USER")
     void shouldNotAddInvalidLibraryBook() throws Exception {
         Result<LibraryBook> result = new Result<>();
         result.addMessage("Invalid library book data", ResultType.BAD_REQUEST);

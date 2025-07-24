@@ -104,6 +104,46 @@ function DonateBook() {
         fetch("http://localhost:8080/api/book/", init)
         .then(response=>{
             if(response.status === 201){
+                addLibraryBook(book);
+                return [];
+            }
+            else if(response.status === 400){
+                return response.json();
+            }
+            else{
+                return Promise.reject(`Unexpected Status Code of ${response.status}`);
+            }
+        })
+        .then((data) => {
+            setErrors(data);
+        });
+    }
+
+    const addLibraryBook = (book) =>{
+        const today = new Date();
+        const year = today.getFullYear();
+        const month = String(today.getMonth() + 1).padStart(2, '0');
+        const day = String(today.getDate()).padStart(2, '0');
+        const addedOn = `${year}-${month}-${day}`;
+        const libraryBook = {
+            book,
+            library: {
+                libraryId
+            },
+            status: "AVAILABLE",
+            addedOn
+        }
+        const init = {
+            method: "POST",
+            headers:{
+                "Content-Type":"application/json",
+                Authorization:`Bearer ${token}}`
+            },
+            body: JSON.stringify(libraryBook)
+        };
+        fetch("http://localhost:8080/api/library-book/", init)
+        .then(response=>{
+            if(response.status === 201){
                 handleDonation(book.isbn);
                 return [];
             }

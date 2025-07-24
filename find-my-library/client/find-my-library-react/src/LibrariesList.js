@@ -1,15 +1,22 @@
-import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { use, useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import { APIProvider } from "@vis.gl/react-google-maps";
 import GoogleMap from "./GoogleMap";
 
 function LibrariesList() {
     const [libraries, setLibraries] = useState([]);
     const url = "http://localhost:8080/api/library";
+    //const token = "eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJmaW5kLW15LWxpYnJhcnkiLCJzdWIiOiJ1c2VyQG1haWwuY29tIiwiYXV0aG9yaXRpZXMiOiJST0xFX1VTRVIiLCJleHAiOjE3NTMzOTk3MTh9.IBDTpvXMp1YS25bpY0z3nIdH6INm0YMfrrnjD3klRQ4"
+    const token = localStorage.getItem("jwt_token");
+    const navigate = useNavigate();
 
     // useEffect to fetch data when components mount
     useEffect(() => {
-        fetch(url)
+        fetch(url, {
+            headers: {
+                Authorization: `Bearer ${token}`
+            }
+        })
             .then((response) => {
                 if (response.status === 200) { // Request has succeeded 
                     return response.json();
@@ -25,10 +32,9 @@ function LibrariesList() {
     }, [])
 
     const handleDeleteLibrary = (libraryId) => {
-        const library = libraries.find(lib => lib.library_id === libraryId);
 
         if (window.confirm( 
-            `Delete library: ${library.name} at ${library.address}`)) {
+            `Delete library?`)) {
             const init = {
                 method: 'DELETE'
             }
@@ -38,7 +44,7 @@ function LibrariesList() {
                     if (response.status === 204) {
                         // Create a copy of the array
                         // Remove the library
-                        const newLibraries = libraries.filter(lib => lib.library_id !== libraryId);
+                        const newLibraries = libraries.filter(lib => lib.libraryId !== libraryId);
 
                         // Update the library state
                         setLibraries(newLibraries);
@@ -49,6 +55,10 @@ function LibrariesList() {
                 .catch(console.log)
         }
     }
+
+    const handleOnClick = (libraryId) => {
+    navigate(`/find-a-library/${libraryId}`); 
+  };
 
     return (
         <>
@@ -80,11 +90,10 @@ function LibrariesList() {
                             <th>&nbsp;</th>
                         </tr>
                     </thead>
-                </table>
-                <tbody>
+                    <tbody>
                     {libraries.map((library) => (
                         <tr key={library.library_id}>
-                            <td>{library.name}</td>
+                            <td onClick={() => handleOnClick(library.libraryId)}>{library.name}</td>
                             <td>{library.address}</td>
                             <td>{library.latitude}</td>
                             <td>{library.longitude}</td>
@@ -97,7 +106,7 @@ function LibrariesList() {
                                 </Link>
                                 <button
                                     className="btn btn-danger mr-4 ml-2"
-                                    onClick={() => handleDeleteLibrary(library.library_id)}
+                                    onClick={() => handleDeleteLibrary(library.libraryId)}
                                 >
                                     Delete
                                 </button>
@@ -105,6 +114,8 @@ function LibrariesList() {
                         </tr>
                     ))}
                 </tbody>
+                </table>
+                
             </section>
         </>
     )

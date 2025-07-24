@@ -19,6 +19,7 @@ import BooksList from "./BooksList";
 import DonateBook from "./DonateABook";
 import Checkout from "./Checkout";
 import LibraryBooksList from "./LibraryBooksList";
+import ProtectedRoute from "./ProtectedRoute"; 
 
 function App() {
   return (
@@ -26,27 +27,30 @@ function App() {
       <Router>
         <Navbar/>
         <Routes>
+          {/* Public Routes */}
           <Route path="/" element={<Home/>}/>
           <Route path="/login" element={<Login/>}/>
-          <Route path="/account" element={<Account/>}/>
-          <Route path="/account/user" element={<UserAccount/>}/>
-          <Route path="/account/admin" element={<AdminAccount/>}/>
-          <Route path="/account/user/checkout" element={<Checkout/>}/>
-          <Route path="/account/user/checked-out-books" element={<CheckedOutBooks/>}/>
-          <Route path="/account/admin/checked-out-books" element={<CheckedOutBooks/>}/>
-          <Route path="/account/admin/manage" element={<Manage/>}/>
-          <Route path="/account/admin/manage/libraries" element={<LibrariesList/>}/>
-          <Route path="/account/admin/manage/libraries/add" element={<LibraryForm/>}/>
-          <Route path="/account/admin/manage/libraries/edit/:id" element={<LibraryForm/>}/>
-          <Route path="/account/admin/manage/books" element={<BooksList/>}/>
-          <Route path="/account/admin/manage/books/add" element={<AddBook/>}/>
-          <Route path="/book-search" element={<BookSearch/>}/>
-          <Route path="/book-search/results" element={<BookSearchResults/>}/>
-          <Route path="/find-a-library" element={<FindALibrary/>}/>
-          <Route path="/find-a-library/:libraryId" element={<LibraryBooksList/>}/>
-          <Route path="/donate-a-book" element={<DonateBook/>}/>
           <Route path="/about-us" element={<AboutUs/>}/>
           <Route path="*" element={<NotFound/>}/>
+          
+          {/* Protected Routes */}
+          <Route path="/account" element={<ProtectedRoute><Account/></ProtectedRoute>}/>
+          <Route path="/account/user" element={<ProtectedRoute><UserAccount/></ProtectedRoute>}/>
+          <Route path="/account/admin" element={<ProtectedRoute><AdminAccount/></ProtectedRoute>}/>
+          <Route path="/account/user/checkout" element={<ProtectedRoute><Checkout/></ProtectedRoute>}/>
+          <Route path="/account/user/checked-out-books" element={<ProtectedRoute><CheckedOutBooks/></ProtectedRoute>}/>
+          <Route path="/account/admin/checked-out-books" element={<ProtectedRoute><CheckedOutBooks/></ProtectedRoute>}/>
+          <Route path="/account/admin/manage" element={<ProtectedRoute><Manage/></ProtectedRoute>}/>
+          <Route path="/account/admin/manage/libraries" element={<ProtectedRoute><LibrariesList/></ProtectedRoute>}/>
+          <Route path="/account/admin/manage/libraries/add" element={<ProtectedRoute><LibraryForm/></ProtectedRoute>}/>
+          <Route path="/account/admin/manage/libraries/edit/:id" element={<ProtectedRoute><LibraryForm/></ProtectedRoute>}/>
+          <Route path="/account/admin/manage/books" element={<ProtectedRoute><BooksList/></ProtectedRoute>}/>
+          <Route path="/account/admin/manage/books/add" element={<ProtectedRoute><AddBook/></ProtectedRoute>}/>
+          <Route path="/book-search" element={<ProtectedRoute><BookSearch/></ProtectedRoute>}/>
+          <Route path="/book-search/results" element={<ProtectedRoute><BookSearchResults/></ProtectedRoute>}/>
+          <Route path="/find-a-library" element={<ProtectedRoute><FindALibrary/></ProtectedRoute>}/>
+          <Route path="/find-a-library/:libraryId" element={<ProtectedRoute><LibraryBooksList/></ProtectedRoute>}/>
+          <Route path="/donate-a-book" element={<ProtectedRoute><DonateBook/></ProtectedRoute>}/>
         </Routes>
       </Router>
     </>

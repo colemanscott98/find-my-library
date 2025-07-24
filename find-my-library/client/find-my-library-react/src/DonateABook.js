@@ -11,7 +11,6 @@ function DonateBook() {
     const [appUserId, setAppUserId] = useState("");
     const [errors, setErrors] = useState("");
     const url = "http://localhost:8080/api/donation"
-    const apiKey = process.env.API_KEY;
     const navigate = useNavigate();
 
     const token = localStorage.getItem("jwt_token");
@@ -30,6 +29,7 @@ function DonateBook() {
         }
 
     useEffect(() =>{
+        //gets the libraries for the select input
         fetch("http://localhost:8080/api/library", getInit)
             .then((response) => {
                 if (response.status === 200) {
@@ -43,6 +43,7 @@ function DonateBook() {
                 setLibraries(data)
             )
             .catch(console.log);
+        //gets the user's ID or email
         let userEmail = null;
         if (token) {
             const decoded = jwtDecode(token);
@@ -75,23 +76,31 @@ function DonateBook() {
         
     }
 
+    //triggered when user presses delete button, begins the donation process
     const handleDonatedBook = (book) => {
-        console.log(book);
-        fetch(`http://localhost:8080/api/book/${book.isbn}`, getInit)
-        .then((response) => {
-            //if book already exists, just donate another copy
-            if(response.status === 200){
-                handleDonation(book.isbn);
-            }
-            else if(response.status === 404){
-                addBook(book);
-            }
-            else{
-                return Promise.reject(`Unexpected Status Code of ${response.status}`);
-            }
-        })
+        if(libraryId === ""){
+            setErrors(["Must select a valid library"]);
+            return;
+        }
+        else{
+            console.log(libraryId);
+            fetch(`http://localhost:8080/api/book/${book.isbn}`, getInit)
+            .then((response) => {
+                //if book already exists, just donate another copy
+                if(response.status === 200){
+                    handleDonation(book);
+                }
+                else if(response.status === 404){
+                    addBook(book);
+                }
+                else{
+                    return Promise.reject(`Unexpected Status Code of ${response.status}`);
+                }
+            })
+        }
     }
     
+    //adds a book to the database
     const addBook = (book) =>{
          const init = {
             method: "POST",
@@ -103,11 +112,7 @@ function DonateBook() {
         };
         fetch("http://localhost:8080/api/book/", init)
         .then(response=>{
-            if(response.status === 201){
-                addLibraryBook(book);
-                return [];
-            }
-            else if(response.status === 400){
+            if(response.status === 201 || response.status === 400){
                 return response.json();
             }
             else{
@@ -115,10 +120,16 @@ function DonateBook() {
             }
         })
         .then((data) => {
-            setErrors(data);
+            if(data.isbn){
+                addLibraryBook(data);
+            }
+            else{
+                setErrors(data);
+            }
         });
     }
 
+    //adds library book to the database
     const addLibraryBook = (book) =>{
         const today = new Date();
         const year = today.getFullYear();
@@ -144,7 +155,7 @@ function DonateBook() {
         fetch("http://localhost:8080/api/library-book/", init)
         .then(response=>{
             if(response.status === 201){
-                handleDonation(book.isbn);
+                handleDonation(book);
                 return [];
             }
             else if(response.status === 400){
@@ -159,7 +170,9 @@ function DonateBook() {
         });
     }
     //adds a donation 
-    const handleDonation = (isbn) =>{
+    const handleDonation = (book) =>{
+        const isbn = book.isbn;
+        console.log(isbn);
         //date adjustment from default date time zone
         const today = new Date();
         const year = today.getFullYear();
@@ -184,6 +197,7 @@ function DonateBook() {
         };
         fetch(url, init)
         .then(response=>{if(response.status === 201){
+                window.alert(book.title + " successfully donated.");
                 return [];
             }
             else if(response.status === 400){
@@ -220,7 +234,7 @@ function DonateBook() {
                         name="library"
                         onChange={(event)=>{setLibraryId(event.target.value); console.log(libraryId)}}
                         >
-                        <option defaultValue = "">Select a Library</option>
+                        <option value = "">Select a Library</option>
                         {
                             libraries.map((library)=>(
                             <option key={library.libraryId} value={library.libraryId}>{library.name}</option>
@@ -246,7 +260,7 @@ function DonateBook() {
                         </button>
                     </form>
                 </div>
-                {books.length != 0 && 
+                {books.length !== 0 && 
                 <table className="table table-striped table-bordered">
                     <thead>
                         <tr>

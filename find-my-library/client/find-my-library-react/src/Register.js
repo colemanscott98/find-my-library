@@ -1,5 +1,4 @@
 import { useState } from "react";
-import axios from "axios";
 import { useNavigate } from "react-router-dom";
 
 const LOGIN_INFORMATION_DEFAULT = {
@@ -40,10 +39,16 @@ function Register() {
         fetch("http://localhost:8080/api/user/register", init)
         .then((response) => {
             console.log(response);
-            window.alert("User successfully registered.");
-            //redirects to user page to log in
-            navigate("/login");
+            if(response.status === 201){
+                window.alert("User successfully registered.");
+                //redirects to user page to log in
+                navigate("/login");
+            }
+            else{
+                return response.json()//Promise.reject(`Unexpected Status Code of ${response.status}`);
+            }
         })
+        .then(data=>setErrors(data))
         .catch(() =>{
             setErrors(["Failed"]);
             console.log("Register Error");

@@ -69,7 +69,7 @@ function DonateBook() {
             )
             .then(data => {
                 // Process our data
-                console.log(data)
+                //console.log(data)
                 setBooks(data.filter((book)=>book.isbn));
             })
             .catch(console.log)
@@ -83,7 +83,7 @@ function DonateBook() {
             return;
         }
         else{
-            console.log(libraryId);
+            //console.log(libraryId);
             fetch(`http://localhost:8080/api/book/${book.isbn}`, getInit)
             .then((response) => {
                 //if book already exists, just donate another copy
@@ -172,7 +172,7 @@ function DonateBook() {
     //adds a donation 
     const handleDonation = (book) =>{
         const isbn = book.isbn;
-        console.log(isbn);
+        //console.log(isbn);
         //date adjustment from default date time zone
         const today = new Date();
         const year = today.getFullYear();
@@ -186,7 +186,7 @@ function DonateBook() {
             donationDate,
             appUserId 
         }
-        console.log(donation);
+        //console.log(donation);
         const init = {
             method: "POST",
             headers:{
@@ -232,7 +232,7 @@ function DonateBook() {
                         <select
                         id="library"
                         name="library"
-                        onChange={(event)=>{setLibraryId(event.target.value); console.log(libraryId)}}
+                        onChange={(event)=>{setLibraryId(event.target.value);}}
                         >
                         <option value = "">Select a Library</option>
                         {

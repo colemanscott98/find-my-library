@@ -41,7 +41,7 @@ import { useNavigate } from 'react-router-dom';
     })
 
     const handleMarkerClick = (libraryId) => {
-    navigate(`/library/${libraryId}`); 
+    navigate(`/find-a-library/${libraryId}`); 
   };
 
     return (

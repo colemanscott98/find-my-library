@@ -3,6 +3,7 @@ package learn.library.domain;
 import learn.library.data.AppUserRepository;
 import learn.library.data.CheckoutRepository;
 import learn.library.models.Checkout;
+import learn.library.models.LibraryBook;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;

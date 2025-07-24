@@ -77,22 +77,6 @@ class DonationServiceTest {
         assertEquals(ResultType.BAD_REQUEST, result.getType());
         assertEquals("Donation must be associated with a valid library", result.getMessages().get(0));
 
-        //no associated library book
-        donation = createValidDonation();
-        donation.setLibraryBook(null);
-        result = donationService.add(donation);
-        assertFalse(result.isSuccess());
-        assertEquals(ResultType.BAD_REQUEST, result.getType());
-        assertEquals("Donation must contain a Library Book", result.getMessages().get(0));
-
-        //Associated library book lacks ID
-        donation = createValidDonation();
-        donation.getLibraryBook().setLibraryBookId("");
-        result = donationService.add(donation);
-        assertFalse(result.isSuccess());
-        assertEquals(ResultType.BAD_REQUEST, result.getType());
-        assertEquals("Donation must contain a Library Book", result.getMessages().get(0));
-
         //Missing ISBN
         donation = createValidDonation();
         donation.setIsbn("");
@@ -171,22 +155,6 @@ class DonationServiceTest {
         assertEquals(ResultType.BAD_REQUEST, result.getType());
         assertEquals("Donation must be associated with a valid library", result.getMessages().get(0));
 
-        //no associated library book
-        donation = createValidDonationWithId();
-        donation.setLibraryBook(null);
-        result = donationService.update(donation);
-        assertFalse(result.isSuccess());
-        assertEquals(ResultType.BAD_REQUEST, result.getType());
-        assertEquals("Donation must contain a Library Book", result.getMessages().get(0));
-
-        //Associated library book lacks ID
-        donation = createValidDonationWithId();
-        donation.getLibraryBook().setLibraryBookId("");
-        result = donationService.update(donation);
-        assertFalse(result.isSuccess());
-        assertEquals(ResultType.BAD_REQUEST, result.getType());
-        assertEquals("Donation must contain a Library Book", result.getMessages().get(0));
-
         //no ISBN
         donation = createValidDonationWithId();
         donation.setIsbn(null);
@@ -232,9 +200,6 @@ class DonationServiceTest {
         donation.setAppUserId("USERID");
         donation.setLibraryId("LIBRARYID");
         donation.setIsbn("ABCDE");
-        LibraryBook libraryBook = new LibraryBook();
-        libraryBook.setLibraryBookId("12345");
-        donation.setLibraryBook(libraryBook);
         donation.setDonationDate(LocalDate.now().minusDays(10));
         return donation;
     }

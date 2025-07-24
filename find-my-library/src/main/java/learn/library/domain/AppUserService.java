@@ -1,9 +1,7 @@
 package learn.library.domain;
 
-import learn.library.App;
 import learn.library.data.AppUserRepository;
 import learn.library.models.AppUser;
-import learn.library.models.Book;
 import org.springframework.boot.autoconfigure.security.SecurityProperties;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.User;
@@ -28,6 +26,10 @@ public class AppUserService implements UserDetailsService {
         this.appUserRepository = appUserRepository;
         this.encoder = encoder;
         ensureAdmin();
+    }
+
+    public AppUser findByEmail(String email){
+        return appUserRepository.findByEmail(email);
     }
 
     public AppUser findByAppUser(String appUserId){

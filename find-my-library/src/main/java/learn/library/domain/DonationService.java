@@ -89,10 +89,6 @@ public class DonationService {
             result.addMessage("Donation must be associated with a valid library",
                     ResultType.BAD_REQUEST);
         }
-        if(donation.getLibraryBook() == null ||
-                Validations.isNullOrBlank(donation.getLibraryBook().getLibraryBookId())){
-            result.addMessage("Donation must contain a Library Book", ResultType.BAD_REQUEST);
-        }
         if(donation.getDonationDate() == null){
             result.addMessage("Donation date is required", ResultType.BAD_REQUEST);
         }

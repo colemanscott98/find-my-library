@@ -297,7 +297,7 @@ class DonationControllerTest {
     }
 
     @Test
-    @WithMockUser(roles = "ADMIN")
+    @WithMockUser(roles = "USER")
     void shouldAddDonation() throws Exception {
         Result<Donation> result = new Result<>();
         result.setPayload(donation);
@@ -321,7 +321,7 @@ class DonationControllerTest {
     }
 
     @Test
-    @WithMockUser(roles = "ADMIN")
+    @WithMockUser(roles = "USER")
     void shouldNotAddInvalidDonation() throws Exception {
         Result<Donation> result = new Result<>();
         result.addMessage("Invalid donation data", ResultType.BAD_REQUEST);

@@ -76,6 +76,7 @@ function DonateBook() {
         
     }
 
+    //triggered when user presses delete button, begins the donation process
     const handleDonatedBook = (book) => {
         if(libraryId === ""){
             setErrors(["Must select a valid library"]);

@@ -1,18 +1,13 @@
 package learn.library.data;
 
-import learn.library.data.mappers.BookMapper;
 import learn.library.data.mappers.LibraryBookMapper;
-import learn.library.data.mappers.LibraryMapper;
 import learn.library.models.LibraryBook;
 import org.springframework.jdbc.core.JdbcTemplate;
-import org.springframework.jdbc.support.GeneratedKeyHolder;
-import org.springframework.jdbc.support.KeyHolder;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.sql.Date;
 import java.sql.PreparedStatement;
-import java.sql.Statement;
 import java.util.List;
 import java.util.UUID;
 

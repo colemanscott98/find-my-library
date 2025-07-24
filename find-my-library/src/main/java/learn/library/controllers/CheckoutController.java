@@ -3,10 +3,12 @@ package learn.library.controllers;
 import learn.library.domain.CheckoutService;
 import learn.library.domain.Result;
 import learn.library.models.Checkout;
+import learn.library.models.LibraryBook;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Objects;
 
@@ -42,6 +44,19 @@ public class CheckoutController {
 
     @PostMapping
     public ResponseEntity<Object> add(@RequestBody Checkout checkout){
+        Result<Checkout> result = checkoutService.add(checkout);
+        if(result.isSuccess()){
+            return new ResponseEntity<>(result.getPayload(), HttpStatus.CREATED);
+        }
+        return ErrorResponse.build(result);
+    }
+
+    @PostMapping("library-book/{libraryBook}/{appUserId}")
+    public ResponseEntity<Object> addByLibraryBook(@PathVariable LibraryBook libraryBook, @PathVariable String appUserId){
+        Checkout checkout = new Checkout();
+        checkout.setCheckoutDate(LocalDate.now());
+        checkout.setLibraryBook(libraryBook);
+        checkout.setAppUserId(appUserId);
         Result<Checkout> result = checkoutService.add(checkout);
         if(result.isSuccess()){
             return new ResponseEntity<>(result.getPayload(), HttpStatus.CREATED);

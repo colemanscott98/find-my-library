@@ -31,6 +31,15 @@ public class AuthController {
         this.appUserService = appUserService;
     }
 
+    @GetMapping("/{email}")
+    public ResponseEntity<String> findByEmail(@PathVariable String email){
+        AppUser user = appUserService.findByEmail(email);
+        if(user == null){
+            return new ResponseEntity<>(HttpStatus.NOT_FOUND);
+        }
+        return ResponseEntity.ok(user.getAppUserId());
+    }
+
     @PostMapping("/authenticate")
     public ResponseEntity<Map<String, Object>> authenticate(@RequestBody Map<String, String> credentials) {
         UsernamePasswordAuthenticationToken authToken =

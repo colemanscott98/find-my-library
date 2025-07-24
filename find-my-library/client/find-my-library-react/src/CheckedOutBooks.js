@@ -1,35 +1,62 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { jwtDecode } from "jwt-decode";
 
 function CheckedOutBooks() {
     const [checkedBooks, setCheckedBooks] = useState([]);
     const [libraryBooks, setLibraryBooks] = useState([]);
     const [libraries, setLibraries] = useState([]);
     const [books, setBooks] = useState([]);
-    const userId = "userId"; // I have no idea how we get this but I use it later down the code
+    const [error, setError] = useState(null);
+    const navigate = useNavigate();
 
-    const urlCheck = "http://localhost:8080/api/checkout";
+    const roles = JSON.parse(localStorage.getItem("roles") || "[]");
+
+
+    // Get userId from JWT token
+    const token = localStorage.getItem("jwt_token");
+    let userId = null;
+    if (token) {
+        const decoded = jwtDecode(token);
+        userId = decoded.sub || decoded.userId || decoded.id;
+    } else {
+        setError("Please log in to view checked-out books.");
+        navigate("/login");
+    }
+
+    const urlCheck = `http://localhost:8080/api/checkout/user/${userId}`;
     const urlLibraryBook = "http://localhost:8080/api/library-book";
     const urlLibrary = "http://localhost:8080/api/library";
     const urlBook = "http://localhost:8080/api/book";
 
     // Setting four different datasets
     useEffect(() => {
-        fetch(urlCheck)
+        if (!userId) return;
+
+        const headers = {
+            Authorization: `Bearer ${token}`,
+            "Content-Type": "application/json",
+        };
+
+        fetch(urlCheck, { headers })
             .then((response) => {
                 if (response.status === 200) { // Request has succeeded 
                     return response.json();
+                } else if (response.status === 401) {
+                    setError("Unauthorized. Please log in again.");
+                    navigate("/login");
+                    return Promise.reject("Unauthorized")
                 } else { // Request has failed
                     return Promise.reject(`Unexpected Status Code: ${response.status}`);
                 }
             })
-            .then(data => 
+            .then(data =>
                 // Set form state with the existing state data
                 setCheckedBooks(data)
             )
             .catch(console.log);
 
-        fetch(urlLibraryBook)
+        fetch(urlLibraryBook, { headers })
             .then((response) => {
                 if (response.status === 200) { // Request has succeeded 
                     return response.json();
@@ -37,13 +64,13 @@ function CheckedOutBooks() {
                     return Promise.reject(`Unexpected Status Code: ${response.status}`);
                 }
             })
-            .then(data => 
+            .then(data =>
                 // Set form state with the existing state data
                 setLibraryBooks(data)
             )
             .catch(console.log);
 
-        fetch(urlLibrary)
+        fetch(urlLibrary, { headers })
             .then((response) => {
                 if (response.status === 200) { // Request has succeeded 
                     return response.json();
@@ -51,13 +78,13 @@ function CheckedOutBooks() {
                     return Promise.reject(`Unexpected Status Code: ${response.status}`);
                 }
             })
-            .then(data => 
+            .then(data =>
                 // Set form state with the existing state data
                 setLibraries(data)
             )
             .catch(console.log);
 
-        fetch(urlBook)
+        fetch(urlBook, { headers })
             .then((response) => {
                 if (response.status === 200) { // Request has succeeded 
                     return response.json();
@@ -65,12 +92,12 @@ function CheckedOutBooks() {
                     return Promise.reject(`Unexpected Status Code: ${response.status}`);
                 }
             })
-            .then(data => 
+            .then(data =>
                 // Set form state with the existing state data
                 setBooks(data)
             )
             .catch(console.log);
-    }, [])
+    }, [userId, token])
 
     // 'Delete' Method
     const returnCheckedOutBook = (checkoutId) => {
@@ -81,7 +108,7 @@ function CheckedOutBooks() {
 
         if (window.confirm(
             `Return book: ${book.title} by ${book.author}, checked out on ${checkOut.checkout_date}, to ${library.name}?`)) {
-            
+
             const init = {
                 method: 'DELETE'
             }
@@ -130,12 +157,20 @@ function CheckedOutBooks() {
             <section>
                 <div class="line"></div>
                 <h2>Checked Out Books</h2>
-                <Link 
-                    className="btn btn-success mb-4 ml-2" 
-                    to={'/account/user'}
+                <button
+                    className="btn btn-success mb-4 ml-2"
+                    onClick={() => {
+                        if (roles.includes("ROLE_ADMIN")) {
+                            navigate("/account/admin");
+                        } else if (roles.includes("ROLE_USER")) {
+                            navigate("/account/user");
+                        } else {
+                            navigate("/login");
+                        }
+                    }}
                 >
                     Return
-                </Link>
+                </button>
                 <table className="table table-striped table-dark">
                     <thead className="thead-dark">
                         <tr>

@@ -143,7 +143,7 @@ class BookControllerTest {
     }
 
     @Test
-    @WithMockUser(roles = "ADMIN")
+    @WithMockUser(roles = "USER")
     void shouldAddBook() throws Exception {
         Result<Book> result = new Result<>();
         result.setPayload(book);
@@ -168,7 +168,7 @@ class BookControllerTest {
     }
 
     @Test
-    @WithMockUser(roles = "ADMIN")
+    @WithMockUser(roles = "USER")
     void shouldNotAddInvalidBook() throws Exception {
         Result<Book> result = new Result<>();
         result.addMessage("Invalid book data", ResultType.BAD_REQUEST);

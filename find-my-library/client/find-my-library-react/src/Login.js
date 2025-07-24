@@ -24,7 +24,6 @@ function Login() {
     }
 
     const authenticateLoginInformation = async (event) => {
-        // Not sure what to do here
         event.preventDefault();
 
         try {
@@ -34,11 +33,12 @@ function Login() {
                     password: loginInfo.password,
                 }
             );
-
-            var { jwt_token, roles } = response.data;
+            console.log(response.data);
+            var { jwt_token, roles, userId } = response.data;
 
             localStorage.setItem("jwt_token", jwt_token);
             localStorage.setItem("roles", JSON.stringify(roles));
+            localStorage.setItem("appUserId", userId)
 
             if (roles.includes("ROLE_ADMIN")) {
                 navigate("/account/admin");

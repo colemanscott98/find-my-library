@@ -57,7 +57,8 @@ public class GoogleBooksService {
                     book.setAuthor(String.join(", ", info.getAuthors() != null ? info.getAuthors() : List.of()));
                     book.setIsbn(info.getIndustryIdentifiers() != null ?
                             info.getIndustryIdentifiers().stream()
-                                    .filter(id -> "ISBN_13".equals(id.getType()))
+                                    .filter(id -> "ISBN_13".equals(id.getType()) ||
+                                            "ISBN_10".equals(id.getType()))
                                     .findFirst()
                                     .map(id -> id.getIdentifier())
                                     .orElse("") : "");

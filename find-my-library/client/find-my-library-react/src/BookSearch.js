@@ -7,7 +7,7 @@ const BookSearch = () => {
     const [error, setError] = useState(null);
     const [loading, setLoading] = useState(false);
 
-    const API_KEY = process.env.REACT_APP_GOOGLE_BOOKS_API_KEY; 
+    const API_KEY = process.env.REACT_APP_GOOGLE_BOOKS_API_KEY;
 
     // Check if user is an admin
     const roles = JSON.parse(localStorage.getItem('roles') || '[]');
@@ -36,12 +36,13 @@ const BookSearch = () => {
             setLoading(false);
         }
     };
-const addToLibrary = async (book) => {
+    
+    const addToLibrary = async (book, selectedLibraryId) => {
         const confirmAdd = window.confirm(
             `Are you sure you want to add "${book.volumeInfo.title || 'this book'}" to the library?`
         );
         if (!confirmAdd) {
-            return; 
+            return;
         }
 
         try {
@@ -56,36 +57,89 @@ const addToLibrary = async (book) => {
                 return;
             }
 
-            await axios.post(
-                'http://localhost:8080/api/library-book',
-                {
-                    library: {
-                        libraryId: '1e4b2efc-e321-44e9-9687-478aab1c6840' // Ideally would like to choose a library to add to.
-                    },
-                    book: {
-                        bookId: crypto.randomUUID(),
-                        title: book.volumeInfo.title || 'Unknown Title',
-                        isbn: book.volumeInfo.industryIdentifiers?.find(id => id.type === 'ISBN_13')?.identifier || 
-                              book.volumeInfo.industryIdentifiers?.find(id => id.type === 'ISBN_10')?.identifier || '',
-                        author: book.volumeInfo.authors?.join(', ') || 'Unknown Author',
-                        publisher: book.volumeInfo.publisher || '',
-                        publicationYear: book.volumeInfo.publishedDate?.substring(0, 4) || '',
-                        genre: book.volumeInfo.categories?.[0] || '',
-                        description: book.volumeInfo.description || ''
-                    },
-                    status: 'AVAILABLE',
-                    addedOn: new Date().toISOString().split('T')[0]
+            // Get today's date in YYYY-MM-DD format
+            const today = new Date();
+            const year = today.getFullYear();
+            const month = String(today.getMonth() + 1).padStart(2, '0');
+            const day = String(today.getDate()).padStart(2, '0');
+            const addedOn = `${year}-${month}-${day}`; // e.g., 2025-07-23
+
+            // Create the book payload
+            const bookPayload = {
+                title: book.volumeInfo.title || 'Unknown Title',
+                isbn: book.volumeInfo.industryIdentifiers?.find(id => id.type === 'ISBN_13')?.identifier ||
+                      book.volumeInfo.industryIdentifiers?.find(id => id.type === 'ISBN_10')?.identifier || '',
+                author: book.volumeInfo.authors?.join(', ') || 'Unknown Author',
+                publisher: book.volumeInfo.publisher || null,
+                publicationYear: parseInt(book.volumeInfo.publishedDate?.substring(0, 4)) || 0,
+                genre: book.volumeInfo.categories?.[0] || null,
+                description: book.volumeInfo.description || null,
+                libraryBooks: null
+            };
+
+            console.log('Adding book payload:', JSON.stringify(bookPayload, null, 2)); // Debug book payload
+
+            // Check if book exists by ISBN or add new book
+            let bookId = bookPayload.bookId;
+            try {
+                const checkResponse = await axios.get(
+                    `http://localhost:8080/api/book/isbn/${bookPayload.isbn}`,
+                    {
+                        headers: {
+                            Authorization: `Bearer ${jwtToken}`
+                        }
+                    }
+                );
+                if (checkResponse.data) {
+                    bookId = checkResponse.data.bookId; // Reuse existing book
+                    console.log('Book found with ID:', bookId);
+                }
+            } catch (err) {
+                if (err.response?.status !== 404) {
+                    throw err; // Rethrow non-404 errors
+                }
+                // Book not found, create new book
+                const bookResponse = await axios.post(
+                    'http://localhost:8080/api/book',
+                    bookPayload,
+                    {
+                        headers: {
+                            Authorization: `Bearer ${jwtToken}`
+                        }
+                    }
+                );
+                bookId = bookResponse.data.bookId;
+                console.log('Book created with ID:', bookId);
+            }
+
+            // Add to library_books
+            const libraryBookPayload = {
+                library: {
+                    libraryId: "1e4b2efc-e321-44e9-9687-478aab1c6840"
                 },
+                book: {
+                    bookId: bookId
+                },
+                status: 'AVAILABLE',
+                addedOn: addedOn
+            };
+
+            console.log('Adding library book payload:', JSON.stringify(libraryBookPayload, null, 2)); // Debug library book payload
+
+            const response = await axios.post(
+                'http://localhost:8080/api/library-book',
+                libraryBookPayload,
                 {
                     headers: {
                         Authorization: `Bearer ${jwtToken}`
                     }
                 }
             );
+            console.log('Response:', response.data); // Debug response
             alert('Book added to library!');
         } catch (err) {
-            console.error(err);
-            setError('Failed to add book to library.');
+            console.error('Add to library error:', err.response?.data || err);
+            setError(err.response?.data?.message || err.response?.data?.[0] || 'Failed to add book to library. Please check server logs.');
         }
     };
 

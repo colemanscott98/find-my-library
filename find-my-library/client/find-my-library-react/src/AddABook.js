@@ -6,7 +6,7 @@ const BOOK_DEFAULT = {
     title: "",
     author: "",
     publisher: "",
-    publication_year: 0,
+    publicationYear: 0,
     genre: ""
 }
 

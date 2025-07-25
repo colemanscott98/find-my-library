@@ -198,7 +198,7 @@ const BookSearch = () => {
             {error && <p>{error}</p>}
             {books.length > 0 && (
                 <table>
-                    <thead>
+                    <thead className="thead-dark">
                         <tr>
                             <th>Title</th>
                             <th>Authors</th>

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 
 const BOOK_DEFAULT = {
     isbn: "",
@@ -22,6 +22,8 @@ function AddBook() {
         setBook(BOOK_DEFAULT);
     }, [])
 
+    const libraryId = useParams().libraryId;
+
     const handleSubmit = (event) => {
         event.preventDefault();
         addNewBook();
@@ -36,6 +38,46 @@ function AddBook() {
 
         // Update states with the modified copy
         setBook(newBook);
+    }
+
+    const addNewLibraryBook = (book) =>{
+        const today = new Date();
+        const year = today.getFullYear();
+        const month = String(today.getMonth() + 1).padStart(2, '0');
+        const day = String(today.getDate()).padStart(2, '0');
+        const addedOn = `${year}-${month}-${day}`;
+        const libraryBook = {
+            book,
+            library: {
+                libraryId
+            },
+            status: "AVAILABLE",
+            addedOn
+        }
+        const init = {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${localStorage.getItem("jwt_token")}`
+            },
+            body: JSON.stringify(libraryBook)
+        }
+        fetch("http://localhost:8080/api/library-book/", init)
+        .then(response=>{
+            if(response.status === 201){
+                navigate(`/find-a-library/${libraryId}`);
+                return [];
+            }
+            else if(response.status === 400){
+                return response.json();
+            }
+            else{
+                return Promise.reject(`Unexpected Status Code of ${response.status}`);
+            }
+        })
+        .then((data) => {
+            setErrors(data);
+        });
     }
 
     // CRUD function
@@ -62,7 +104,12 @@ function AddBook() {
             })
             .then(data => {
                 if (data.bookId) { // Happy Path
-                    navigate('/account/admin/manage/books')
+                    if(libraryId){
+                        addNewLibraryBook(data);
+                    }
+                    else{
+                        navigate('/account/admin/manage/books');
+                    }
                 } else { // Unhappy Path
                     setErrors(data);
                 }

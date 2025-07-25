@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 const LOGIN_INFORMATION_DEFAULT = {
     username: "",
@@ -84,6 +84,7 @@ function Register() {
                             name="password"
                             className="form-control"
                             placeholder="Enter Password"
+                            type="password"
                             onChange={handleChange}
                             required
                         >
@@ -98,6 +99,20 @@ function Register() {
                     </div>
                 </form>
             </section>
+            
+            <div>&nbsp;</div>
+            <div>&nbsp;</div>
+            <div>&nbsp;</div>
+            <div>&nbsp;</div>
+
+            <div class="footer">
+                <div className="text-center p-3">
+                    © 2025 Copyright - Books Incorporated
+                    <nav>
+                        <Link className="aboutFooter" to={'/about-us'}>About Us</Link>
+                    </nav>
+                </div>
+            </div>
         </>
     )
 }

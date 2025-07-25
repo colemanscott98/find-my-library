@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { APIProvider } from "@vis.gl/react-google-maps";
 import GoogleMap from "./GoogleMap";
+import "./css/LibrariesList.css";
 
 function LibrariesList() {
     const [libraries, setLibraries] = useState([]);
@@ -73,12 +74,12 @@ function LibrariesList() {
                 </APIProvider>
                 <div className="line"></div>
                 <h2 className="mb-4">Libraries</h2>
-                <Link
+                {isAdmin && (<Link
                     className="btn btn-success mb-4 ml-2"
                     to={'/account/admin/manage/libraries/add'}
                 >
                     Add Library 
-                </Link>
+                </Link>)}
                 <Link
                     className="btn btn-warning mb-4 ml-2"
                     to={'/account/admin/manage'}
@@ -123,6 +124,20 @@ function LibrariesList() {
                 </table>
                 
             </section>
+            
+            <div>&nbsp;</div>
+            <div>&nbsp;</div>
+            <div>&nbsp;</div>
+            <div>&nbsp;</div>
+
+            <div class="footer">
+                <div className="text-center p-3">
+                    © 2025 Copyright - Books Incorporated
+                    <nav>
+                        <Link className="aboutFooter" to={'/about-us'}>About Us</Link>
+                    </nav>
+                </div>
+            </div>
         </>
     )
 }

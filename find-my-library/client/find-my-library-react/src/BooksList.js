@@ -71,7 +71,7 @@ function BooksList() {
                 >
                     Return 
                 </Link>
-                <table className="table table-striped table-dark">
+                <table className="table table-striped">
                     <thead className="thead-dark">
                         <tr>
                             <th>ISBN</th>
@@ -83,8 +83,7 @@ function BooksList() {
                             <th>&nbsp;</th>
                         </tr>
                     </thead>
-                </table>
-                <tbody>
+                    <tbody>
                     {books.map((book) => (
                         <tr key={book.bookId}>
                             <td>{book.isbn}</td>
@@ -104,7 +103,22 @@ function BooksList() {
                         </tr>
                     ))}
                 </tbody>
+                </table>
             </section>
+            
+            <div>&nbsp;</div>
+            <div>&nbsp;</div>
+            <div>&nbsp;</div>
+            <div>&nbsp;</div>
+
+            <div class="footer">
+                <div className="text-center p-3">
+                    © 2025 Copyright - Books Incorporated
+                    <nav>
+                        <Link className="aboutFooter" to={'/about-us'}>About Us</Link>
+                    </nav>
+                </div>
+            </div>
         </>
     )
 }

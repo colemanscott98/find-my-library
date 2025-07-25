@@ -189,9 +189,9 @@ function AddBook() {
                             <input
                                 id="publication_year"
                                 name="publication_year"
-                                type="text"
+                                type="number"
                                 className="form-control"
-                                value={book.publication_year}
+                                value={book.publicationYear}
                                 onChange={handleChange}
                             >
                             </input>
@@ -225,6 +225,20 @@ function AddBook() {
                         </div>
                     </form>
             </section>
+            
+            <div>&nbsp;</div>
+            <div>&nbsp;</div>
+            <div>&nbsp;</div>
+            <div>&nbsp;</div>
+
+            <div class="footer">
+                <div className="text-center p-3">
+                    © 2025 Copyright - Books Incorporated
+                    <nav>
+                        <Link className="aboutFooter" to={'/about-us'}>About Us</Link>
+                    </nav>
+                </div>
+            </div>
         </>
     )
 }

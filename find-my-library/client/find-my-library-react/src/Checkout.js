@@ -138,7 +138,13 @@ function Checkout() {
                     </tbody>
                 </table>
             )}
-            <div class="footer2">
+            
+            <div>&nbsp;</div>
+            <div>&nbsp;</div>
+            <div>&nbsp;</div>
+            <div>&nbsp;</div>
+
+            <div class="footer">
                 <div className="text-center p-3">
                     © 2025 Copyright - Books Incorporated
                     <nav>

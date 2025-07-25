@@ -1,5 +1,6 @@
 import { useState, useEffect} from 'react';
 import axios from 'axios';
+import "./css/BookSearch.css";
 import { Link } from 'react-router-dom';
 
 const BookSearch = () => {
@@ -166,8 +167,8 @@ const BookSearch = () => {
 
     return (
         <div>
-            <h2>Book Search</h2>
-            <form onSubmit={handleSearch}>
+            <h2 className='book-search-header'>Book Search</h2>
+            <form className='book-search-form' onSubmit={handleSearch}>
                 {//Users don't need to see the library selection dropdown since they can't add books here
                 localStorage.getItem("roles") && localStorage.getItem("roles").includes("ROLE_ADMIN") &&
                     <fieldset className="form-group">
@@ -198,7 +199,7 @@ const BookSearch = () => {
             </form>
             {error && <p>{error}</p>}
             {books.length > 0 && (
-                <table>
+                <table className="table table-striped mt-4">
                     <thead className="thead-dark">
                         <tr>
                             <th>Title</th>
@@ -236,7 +237,13 @@ const BookSearch = () => {
                     </tbody>
                 </table>
             )}
-            <div class="footer2">
+            
+            <div>&nbsp;</div>
+            <div>&nbsp;</div>
+            <div>&nbsp;</div>
+            <div>&nbsp;</div>
+
+            <div class="footer">
                 <div className="text-center p-3">
                     © 2025 Copyright - Books Incorporated
                     <nav>

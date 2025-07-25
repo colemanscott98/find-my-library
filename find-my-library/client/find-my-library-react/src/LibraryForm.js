@@ -156,8 +156,8 @@ function LibraryForm() {
     return (
         <>
             <header id="editLibrary"/>
-            <section className="container">
-                <div className="line"></div>
+            <section>
+                <div class="line"></div>
                 <h2 className="mb-4">
                     {id ? 'Update a Library' : 'Add a Library'}
                 </h2>
@@ -171,6 +171,7 @@ function LibraryForm() {
                             </ul>
                         </div>
                     )}
+                    <div className="container">
                     <form onSubmit={handleSubmit}>
                         <fieldset className="form-group">
                             <label htmlFor="name">Name</label>
@@ -236,7 +237,22 @@ function LibraryForm() {
                             </Link>
                         </div>
                     </form>
+                    </div>
             </section>
+            
+            <div>&nbsp;</div>
+            <div>&nbsp;</div>
+            <div>&nbsp;</div>
+            <div>&nbsp;</div>
+
+            <div class="footer">
+                <div className="text-center p-3">
+                    © 2025 Copyright - Books Incorporated
+                    <nav>
+                        <Link className="aboutFooter" to={'/about-us'}>About Us</Link>
+                    </nav>
+                </div>
+            </div>
         </>
     )
 }

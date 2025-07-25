@@ -25,6 +25,7 @@ function AdminAccount() {
             <header id="admin" />
             <section className="admin-container">
                 <div className="line"></div>
+                
             </section>
                 <div class="button-section">
                     <div className="userActions">

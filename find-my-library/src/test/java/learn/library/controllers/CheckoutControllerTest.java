@@ -235,7 +235,7 @@ class CheckoutControllerTest {
     }
 
     @Test
-    @WithMockUser(roles = "ADMIN")
+    @WithMockUser(roles = "USER")
     void shouldAddCheckout() throws Exception {
         Result<Checkout> result = new Result<>();
         result.setPayload(checkout);
@@ -257,7 +257,7 @@ class CheckoutControllerTest {
     }
 
     @Test
-    @WithMockUser(roles = "ADMIN")
+    @WithMockUser(roles = "USER")
     void shouldNotAddInvalidCheckout() throws Exception {
         Result<Checkout> result = new Result<>();
         result.addMessage("Invalid checkout data", ResultType.BAD_REQUEST);

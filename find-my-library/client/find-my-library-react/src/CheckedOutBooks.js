@@ -189,7 +189,7 @@ function CheckedOutBooks() {
                     </tbody>
                 </table>
             </section>
-            <div class="footer2">
+            <div class="footer">
                 <div className="text-center p-3">
                     © 2025 Copyright - Books Incorporated
                     <nav>

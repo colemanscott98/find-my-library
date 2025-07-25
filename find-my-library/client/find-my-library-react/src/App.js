@@ -48,6 +48,7 @@ function App() {
           <Route path="/account/admin/manage/libraries/edit/:id" element={<ProtectedRoute><LibraryForm/></ProtectedRoute>}/>
           <Route path="/account/admin/manage/books" element={<ProtectedRoute><BooksList/></ProtectedRoute>}/>
           <Route path="/account/admin/manage/books/add" element={<ProtectedRoute><AddBook/></ProtectedRoute>}/>
+          <Route path="/account/admin/manage/books/add/:libraryId" element={<ProtectedRoute><AddBook/></ProtectedRoute>}/>
           <Route path="/book-search" element={<ProtectedRoute><BookSearch/></ProtectedRoute>}/>
           <Route path="/book-search/results" element={<ProtectedRoute><BookSearchResults/></ProtectedRoute>}/>
           <Route path="/find-a-library" element={<ProtectedRoute><FindALibrary/></ProtectedRoute>}/>

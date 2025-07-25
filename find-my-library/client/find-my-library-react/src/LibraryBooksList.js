@@ -128,7 +128,7 @@ function LibraryBooksList() {
                 {localStorage.getItem("roles") && localStorage.getItem("roles").includes("ROLE_ADMIN") &&
                 <Link 
                     className="btn btn-success mb-4 ml-2"
-                    to={'/account/admin/manage/books/add'}
+                    to={`/account/admin/manage/books/add/${libraryId}`}
                 >
                     Add a Book
                 </Link>

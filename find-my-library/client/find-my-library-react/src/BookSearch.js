@@ -1,17 +1,37 @@
-import React, { useState } from 'react';
+import { useState, useEffect} from 'react';
 import axios from 'axios';
 
 const BookSearch = () => {
     const [query, setQuery] = useState('');
     const [books, setBooks] = useState([]);
+    const [libraries, setLibraries] = useState([]);
     const [error, setError] = useState(null);
     const [loading, setLoading] = useState(false);
+    const [selectedLibraryId, setSelectedLibraryId] = useState("");
 
     const API_KEY = process.env.REACT_APP_GOOGLE_BOOKS_API_KEY;
 
     // Check if user is an admin
     const roles = JSON.parse(localStorage.getItem('roles') || '[]');
     const isAdmin = roles.includes('ROLE_ADMIN');
+
+    useEffect(() =>{
+            //gets the libraries for the select input
+            fetch("http://localhost:8080/api/library", {headers:{
+                Authorization: `Bearer ${localStorage.getItem("jwt_token")}`}})
+                .then((response) => {
+                    if (response.status === 200) {
+                        return response.json();
+                    } else {
+                        return Promise.reject(`Unexpected Status Code: ${response.status}`);
+                    }
+                })
+                .then(data =>
+                    // Set form state with the existing data
+                    setLibraries(data)
+                )
+                .catch(console.log);
+        }, [])
 
     const handleSearch = async (event) => {
         event.preventDefault();
@@ -37,7 +57,7 @@ const BookSearch = () => {
         }
     };
     
-    const addToLibrary = async (book, selectedLibraryId) => {
+    const addToLibrary = async (book) => {
         const confirmAdd = window.confirm(
             `Are you sure you want to add "${book.volumeInfo.title || 'this book'}" to the library?`
         );
@@ -115,7 +135,7 @@ const BookSearch = () => {
             // Add to library_books
             const libraryBookPayload = {
                 library: {
-                    libraryId: "1e4b2efc-e321-44e9-9687-478aab1c6840"
+                    libraryId: selectedLibraryId
                 },
                 book: {
                     bookId: bookId
@@ -147,6 +167,24 @@ const BookSearch = () => {
         <div>
             <h2>Book Search</h2>
             <form onSubmit={handleSearch}>
+                {//Users don't need to see the library selection dropdown since they can't add books here
+                localStorage.getItem("roles") && localStorage.getItem("roles").includes("ROLE_ADMIN") &&
+                    <fieldset className="form-group">
+                        <label htmlFor="library">Libraries</label>
+                        <select
+                            id="library"
+                            name="library"
+                            onChange={(event)=>{setSelectedLibraryId(event.target.value);}}
+                            >
+                            <option value = "">Select a Library</option>
+                            {
+                                libraries.map((library)=>(
+                                <option key={library.libraryId} value={library.libraryId}>{library.name}</option>
+                                ))
+                            }
+                        </select>
+                    </fieldset>
+                }
                 <input
                     type="text"
                     value={query}

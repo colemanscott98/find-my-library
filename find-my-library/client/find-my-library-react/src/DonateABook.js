@@ -1,6 +1,7 @@
 import { useState, useEffect} from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { jwtDecode } from "jwt-decode";
+import "./css/DonateABook.css";
 
 function DonateBook() {
     // State Variables
@@ -88,13 +89,19 @@ function DonateBook() {
             .then((response) => {
                 //if book already exists, just donate another copy
                 if(response.status === 200){
-                    handleDonation(book);
+                    return response.json();
                 }
                 else if(response.status === 404){
                     addBook(book);
+                    return null;
                 }
                 else{
                     return Promise.reject(`Unexpected Status Code of ${response.status}`);
+                }
+            })
+            .then((data)=>{
+                if(data){
+                    addLibraryBook(data)
                 }
             })
         }
@@ -215,7 +222,7 @@ function DonateBook() {
     return (
         <>
             <header id="donate"/>
-            <section>
+            <section className="donate-container">
                 <div className="line"></div>
                 <h2>Donate a Book</h2>
                 {errors.length > 0 &&

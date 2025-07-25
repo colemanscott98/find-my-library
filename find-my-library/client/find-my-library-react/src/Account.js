@@ -10,7 +10,7 @@ function Account() {
 
     return(
         <>
-        <section>
+        <section className="user-container">
             <div className="mt-4 ml-2">
                 <Link
                     type="button"

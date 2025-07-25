@@ -1,4 +1,5 @@
 import { Link, useNavigate } from "react-router-dom";
+import "./css/AdminAccount.css";
 
 function AdminAccount() {
     const navigate = useNavigate();
@@ -18,7 +19,7 @@ function AdminAccount() {
     return (
         <>
             <header id="admin" />
-            <section>
+            <section className="admin-container">
                 <div className="line"></div>
                 <h2>Donation Total</h2>
                 <h2>View Books Checked Out</h2>
@@ -26,19 +27,9 @@ function AdminAccount() {
                     <Link
                         type="button"
                         to={'/account/user/checked-out-books'}
-                        className="btn btn-info"
+                        className="btn btn-info btn-lg"
                     >
                         View books
-                    </Link>
-                </div>
-                <h2>Checkout Books</h2>
-                <div className="mt-4 ml-2">
-                    <Link
-                        type="button"
-                        to={'/account/user/checkout'}
-                        className="btn btn-secondary"
-                    >
-                        Checkout
                     </Link>
                 </div>
                 <h2>Manage Library</h2>
@@ -46,7 +37,7 @@ function AdminAccount() {
                     <Link
                         type="button"
                         to={'/account/admin/manage'}
-                        className="btn btn-success"
+                        className="btn btn-success btn-lg"
                     >
                         Manage
                     </Link>
@@ -54,7 +45,7 @@ function AdminAccount() {
                 <h2>Sign Out</h2>
                 <div className="mt-4 ml-2">
                     <button
-                        className="btn btn-danger mt-4 mr-4"
+                        className="btn btn-danger btn-lg mt-4 mr-4"
                         onClick={signOut}
                     >
                         Sign Out

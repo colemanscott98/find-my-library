@@ -156,8 +156,8 @@ function LibraryForm() {
     return (
         <>
             <header id="editLibrary"/>
-            <section className="container">
-                <div className="line"></div>
+            <section className="library-container">
+                <div class="line"></div>
                 <h2 className="mb-4">
                     {id ? 'Update a Library' : 'Add a Library'}
                 </h2>

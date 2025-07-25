@@ -191,7 +191,7 @@ function AddBook() {
                                 name="publication_year"
                                 type="text"
                                 className="form-control"
-                                value={book.publication_year}
+                                value={book.publicationYear}
                                 onChange={handleChange}
                             >
                             </input>

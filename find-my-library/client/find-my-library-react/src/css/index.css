@@ -34,8 +34,6 @@ h4 {
 
 section {
   padding: 4% o;
-  display: grid;
-  grid-template-rows: auto 1fr auto;
 }
 
 p {

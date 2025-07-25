@@ -8,6 +8,12 @@ function NotFound() {
                 <p>404</p>
                 <p>The page you are looking for doesn't exist.</p>
             </h2>
+            
+            <div>&nbsp;</div>
+            <div>&nbsp;</div>
+            <div>&nbsp;</div>
+            <div>&nbsp;</div>
+
             <div class="footer">
                 <div className="text-center p-3">
                     © 2025 Copyright - Books Incorporated

@@ -52,6 +52,12 @@ function AdminAccount() {
                 </div>
             </section>
             <div>&nbsp;</div>
+            
+            <div>&nbsp;</div>
+            <div>&nbsp;</div>
+            <div>&nbsp;</div>
+            <div>&nbsp;</div>
+
             <div class="footer">
                 <div className="text-center p-3">
                     © 2025 Copyright - Books Incorporated

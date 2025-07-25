@@ -74,12 +74,12 @@ function LibrariesList() {
                 </APIProvider>
                 <div className="line"></div>
                 <h2 className="mb-4">Libraries</h2>
-                <Link
+                {isAdmin && (<Link
                     className="btn btn-success mb-4 ml-2"
                     to={'/account/admin/manage/libraries/add'}
                 >
                     Add Library 
-                </Link>
+                </Link>)}
                 <Link
                     className="btn btn-warning mb-4 ml-2"
                     to={'/account/admin/manage'}

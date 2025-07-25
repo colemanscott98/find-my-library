@@ -21,7 +21,7 @@ function AdminAccount() {
             <header id="admin" />
             <section className="admin-container">
                 <div className="line"></div>
-                <h2>View Books Checked Out</h2>
+                <h2>View Books</h2>
                 <div className="mt-4 ml-2">
                     <Link
                         type="button"
@@ -31,7 +31,7 @@ function AdminAccount() {
                         View books
                     </Link>
                 </div>
-                <h2>Manage Library</h2>
+                <h2>Manage Library/Books</h2>
                 <div className="mt-4 ml-2">
                     <Link
                         type="button"

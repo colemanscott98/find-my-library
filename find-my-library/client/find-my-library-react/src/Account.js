@@ -1,5 +1,4 @@
 import { Link, useNavigate } from "react-router-dom";
-import "./css/Account.css";
 
 
 function Account() {

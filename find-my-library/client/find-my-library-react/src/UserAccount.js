@@ -21,16 +21,18 @@ function UserAccount() {
             <header id="user" />
             <section className="user-container">
                 <div className="line"></div>
-                <h2>Sign Out</h2>
-                <div className="mt-4 ml-2">
-                    <button
-                        className="btn btn-danger btn-lg mt-4 mr-4"
-                        onClick={signOut}
-                    >
-                        Sign Out
-                    </button>
-                </div>
             </section>
+
+            <div class="button-section">
+                    <div className="userActions">
+                        <button
+                            className="btn btn-danger btn-lg mt-4 mr-4"
+                            onClick={signOut}
+                        >
+                            Sign Out
+                        </button>
+                    </div>
+                </div>
             
             <div>&nbsp;</div>
             <div>&nbsp;</div>

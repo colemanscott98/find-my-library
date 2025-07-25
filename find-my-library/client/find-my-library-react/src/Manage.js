@@ -1,40 +1,57 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 function Manage() {
+    const navigate = useNavigate();
+
+    const goBooks = () => {
+        navigate('/account/admin/manage/books');
+    }
+
+    const goLibraries = () => {
+        navigate('/account/admin/manage/libraries');
+    }
+
+    const goAdmin = () => {
+        navigate('/account/admin');
+    }
     return (
         <>
             <header id="manage"/>
             <section>
                 <div className="line"></div>
                 <h1>Manage</h1>
-                <h2>Books</h2>
-                <div className="mt-4 ml-2">
-                    <Link
-                        type="button"
-                        to={'/account/admin/manage/books'}
-                        className="btn btn-info"
-                    >
-                        View Books
-                    </Link>
-                </div>
-                <h2>Libraries</h2>
-                <div className="mt-4 ml-2">
-                    <Link
-                        type="button"
-                        to={'/account/admin/manage/libraries'}
-                        className="btn btn-secondary"
-                    >
-                        View Libraries
-                    </Link>
-                </div>
-                <h2>Go Back</h2>
-                <Link
-                    className="btn btn-warning mb-4 ml-2"
-                    to={'/account/admin'}
-                >
-                    Return 
-                </Link>
             </section>
+            <div class="button-section">
+                    <div className="userActions">
+                        <h2>Books</h2>
+                        <button
+                            className="btn btn-success btn-lg mt-4 mr-4"
+                            onClick={goBooks}
+                        >
+                            View Books
+                        </button>
+                    </div>
+
+                    <div className="userActions">
+                        <h2>Libraries</h2>
+                        <button
+                            className="btn btn-info btn-lg mt-4 mr-4"
+                            onClick={goLibraries}
+                        >
+                            View Libraries
+                        </button>
+                    </div>
+
+                    <div className="userActions">
+                        <h2>Go Back</h2>
+                        <button
+                            className="btn btn-warning btn-lg mt-4 mr-4"
+                            onClick={goAdmin}
+                        >
+                            Return
+                        </button>
+                    </div>
+                </div>
             
             <div>&nbsp;</div>
             <div>&nbsp;</div>

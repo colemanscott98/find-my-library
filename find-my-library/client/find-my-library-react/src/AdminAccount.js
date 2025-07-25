@@ -21,16 +21,6 @@ function AdminAccount() {
             <header id="admin" />
             <section className="admin-container">
                 <div className="line"></div>
-                <h2>View Books</h2>
-                <div className="mt-4 ml-2">
-                    <Link
-                        type="button"
-                        to={'/account/user/checked-out-books'}
-                        className="btn btn-info btn-lg"
-                    >
-                        View books
-                    </Link>
-                </div>
                 <h2>Manage Library/Books</h2>
                 <div className="mt-4 ml-2">
                     <Link

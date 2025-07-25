@@ -189,7 +189,7 @@ function AddBook() {
                             <input
                                 id="publication_year"
                                 name="publication_year"
-                                type="text"
+                                type="number"
                                 className="form-control"
                                 value={book.publicationYear}
                                 onChange={handleChange}

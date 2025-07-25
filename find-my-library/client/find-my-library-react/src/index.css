@@ -60,6 +60,12 @@ nav {
   color: black;
 }
 
+.aboutFooter {
+  color: white;
+  float: left;
+  font-size: 2rem;
+}
+
 .line {
     border-bottom: 5px solid black;
     margin-top: 5px;

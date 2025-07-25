@@ -82,7 +82,7 @@ function LibraryBooksList() {
                      Authorization: `Bearer ${token}`
                     }
                 }
-
+            /*Checkout portion removed due to scope and implementation issues
             fetch(`http://localhost:8080/api/checkout`, {
                 method: 'POST',
                 headers: {
@@ -102,7 +102,7 @@ function LibraryBooksList() {
                     return Promise.reject(`Unexpected Status Code: ${response.status}`);
                 }
             })
-            .catch(console.log);
+            .catch(console.log);*/
 
             fetch(`${basicUrl}${libraryBook.libraryBookId}`, init) 
                 .then(response => {

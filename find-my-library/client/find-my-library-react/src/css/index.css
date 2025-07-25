@@ -61,6 +61,29 @@ nav {
   text-align: center;
 } */
 
+
+
+.button-section {
+  display: flex;
+  justify-content: space-around;
+}
+
+.userActions h3 {
+  font-size: 1.2em;
+}
+
+.userActions button {
+  padding: 10rem 20rem;
+  font-size: 1em;
+  border-radius: 1rem;
+  color: white;
+  transition: background-color 0.3s ease;
+}
+
+.userActions button:hover {
+  opacity: 0.8;
+}
+
 .footer {
   position: fixed;
   left: 0;

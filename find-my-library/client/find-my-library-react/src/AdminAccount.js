@@ -16,32 +16,37 @@ function AdminAccount() {
         }
     }
 
+    const goManage = () => {
+        navigate('/account/admin/manage');
+    }
+
     return (
         <>
             <header id="admin" />
             <section className="admin-container">
                 <div className="line"></div>
-                <h2>Manage Library/Books</h2>
-                <div className="mt-4 ml-2">
-                    <Link
-                        type="button"
-                        to={'/account/admin/manage'}
-                        className="btn btn-success btn-lg"
-                    >
-                        Manage
-                    </Link>
-                </div>
-                <h2>Sign Out</h2>
-                <div className="mt-4 ml-2">
-                    <button
-                        className="btn btn-danger btn-lg mt-4 mr-4"
-                        onClick={signOut}
-                    >
-                        Sign Out
-                    </button>
-                </div>
             </section>
-            <div>&nbsp;</div>
+                <div class="button-section">
+                    <div className="userActions">
+                        <h2>Manage Library & Books</h2>
+                        <button
+                            className="btn btn-success btn-lg mt-4 mr-4"
+                            onClick={goManage}
+                        >
+                            Manage
+                        </button>
+                    </div>
+
+                    <div className="userActions">
+                        <h2>Sign Out</h2>
+                        <button
+                            className="btn btn-danger btn-lg mt-4 mr-4"
+                            onClick={signOut}
+                        >
+                            Sign Out
+                        </button>
+                    </div>
+                </div>
             
             <div>&nbsp;</div>
             <div>&nbsp;</div>

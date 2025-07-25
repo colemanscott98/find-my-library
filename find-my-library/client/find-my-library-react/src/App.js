@@ -10,7 +10,6 @@ import BookSearch from "./BookSearch";
 import Manage from "./Manage";
 import FindALibrary from "./FindLibrary";
 import LibrariesList from "./LibrariesList";
-import BookSearchResults from "./BookSearchResults";
 import AboutUs from "./AboutUs";
 import AddBook from "./AddABook";
 import LibraryForm from "./LibraryForm";
@@ -50,7 +49,6 @@ function App() {
           <Route path="/account/admin/manage/books/add" element={<ProtectedRoute><AddBook/></ProtectedRoute>}/>
           <Route path="/account/admin/manage/books/add/:libraryId" element={<ProtectedRoute><AddBook/></ProtectedRoute>}/>
           <Route path="/book-search" element={<ProtectedRoute><BookSearch/></ProtectedRoute>}/>
-          <Route path="/book-search/results" element={<ProtectedRoute><BookSearchResults/></ProtectedRoute>}/>
           <Route path="/find-a-library" element={<ProtectedRoute><FindALibrary/></ProtectedRoute>}/>
           <Route path="/find-a-library/:libraryId" element={<ProtectedRoute><LibraryBooksList/></ProtectedRoute>}/>
           <Route path="/donate-a-book" element={<ProtectedRoute><DonateBook/></ProtectedRoute>}/>

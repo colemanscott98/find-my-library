@@ -1,4 +1,5 @@
 import { Link, useNavigate } from "react-router-dom";
+import "./css/Account.css";
 
 
 function Account() {
@@ -10,7 +11,7 @@ function Account() {
 
     return(
         <>
-        <section>
+        <section className="user-container">
             <div className="mt-4 ml-2">
                 <Link
                     type="button"

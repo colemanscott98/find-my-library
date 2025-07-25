@@ -289,7 +289,7 @@ class LibraryBookControllerTest {
     }
 
     @Test
-    @WithMockUser(roles = "ADMIN")
+    @WithMockUser(roles = "USER")
     void shouldDeleteLibraryBook() throws Exception {
         when(libraryBookService.deleteById("323e4567-e89b-12d3-a456-426614174002")).thenReturn(true);
 
@@ -298,7 +298,7 @@ class LibraryBookControllerTest {
     }
 
     @Test
-    @WithMockUser(roles = "ADMIN")
+    @WithMockUser(roles = "USER")
     void shouldReturnNotFoundForDeleteInvalidLibraryBook() throws Exception {
         when(libraryBookService.deleteById("999e4567-e89b-12d3-a456-426614174999")).thenReturn(false);
 

@@ -91,7 +91,7 @@ function BooksList() {
                             <td>{book.title}</td>
                             <td>{book.author}</td>
                             <td>{book.publisher}</td>
-                            <td>{book.publication_year}</td>
+                            <td>{book.publicationYear}</td>
                             <td>{book.genre}</td>
                             <td>
                                 <button

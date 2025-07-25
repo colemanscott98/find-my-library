@@ -156,7 +156,7 @@ function LibraryForm() {
     return (
         <>
             <header id="editLibrary"/>
-            <section className="library-container">
+            <section>
                 <div class="line"></div>
                 <h2 className="mb-4">
                     {id ? 'Update a Library' : 'Add a Library'}
@@ -171,6 +171,7 @@ function LibraryForm() {
                             </ul>
                         </div>
                     )}
+                    <div className="container">
                     <form onSubmit={handleSubmit}>
                         <fieldset className="form-group">
                             <label htmlFor="name">Name</label>
@@ -236,6 +237,7 @@ function LibraryForm() {
                             </Link>
                         </div>
                     </form>
+                    </div>
             </section>
             <div class="footer">
                 <div className="text-center p-3">

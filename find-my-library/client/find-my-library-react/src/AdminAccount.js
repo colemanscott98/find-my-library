@@ -21,7 +21,6 @@ function AdminAccount() {
             <header id="admin" />
             <section className="admin-container">
                 <div className="line"></div>
-                <h2>Donation Total</h2>
                 <h2>View Books Checked Out</h2>
                 <div className="mt-4 ml-2">
                     <Link

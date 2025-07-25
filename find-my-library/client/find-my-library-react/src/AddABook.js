@@ -43,7 +43,8 @@ function AddBook() {
         const init = {
             method: 'POST',
             headers: {
-                'Content-Type': 'application/json'
+                'Content-Type': 'application/json',
+                Authorization: `Bearer ${localStorage.getItem("jwt_token")}`
             },
             body: JSON.stringify(book)
         }
@@ -60,8 +61,8 @@ function AddBook() {
                 }
             })
             .then(data => {
-                if (data.book_id) { // Happy Path
-                    navigate('/books')
+                if (data.bookId) { // Happy Path
+                    navigate('/account/admin/manage/books')
                 } else { // Unhappy Path
                     setErrors(data);
                 }

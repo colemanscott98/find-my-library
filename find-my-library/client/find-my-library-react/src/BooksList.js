@@ -5,10 +5,14 @@ function BooksList() {
     const [books, setBooks] = useState([]);
     //const url = 'https://localhost:8080/api//account/admin/manage/books'
     const url = "http://localhost:8080/api/book";
+    const authorizationHeaders = 
+    {
+        Authorization: `Bearer ${localStorage.getItem("jwt_token")}`
+    };
 
     // useEffect to fetch data when components mount
     useEffect(() => {
-        fetch(url)
+        fetch(url, {headers: authorizationHeaders})
             .then((response) => {
                 if (response.status === 200) {
                     return response.json();
@@ -29,7 +33,8 @@ function BooksList() {
         if (window.confirm (
             `Delete book: ${books.title} ${books.publication_year} by ${books.author}`)) {
                 const init = {
-                    method: 'DELETE'
+                    method: 'DELETE',
+                    headers: authorizationHeaders
                 }
 
             fetch(`${url}/${bookId}`, init) 
@@ -81,7 +86,7 @@ function BooksList() {
                 </table>
                 <tbody>
                     {books.map((book) => (
-                        <tr key={book.book_id}>
+                        <tr key={book.bookId}>
                             <td>{book.isbn}</td>
                             <td>{book.title}</td>
                             <td>{book.author}</td>

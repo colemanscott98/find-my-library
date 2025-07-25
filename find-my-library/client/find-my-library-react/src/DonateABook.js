@@ -1,6 +1,7 @@
 import { useState, useEffect} from "react";
 import { useNavigate } from "react-router-dom";
 import { jwtDecode } from "jwt-decode";
+import "./css/DonateABook.css";
 
 function DonateBook() {
     // State Variables
@@ -221,7 +222,7 @@ function DonateBook() {
     return (
         <>
             <header id="donate"/>
-            <section>
+            <section className="donate-container">
                 <div className="line"></div>
                 <h2>Donate a Book</h2>
                 {errors.length > 0 &&

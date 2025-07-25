@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { APIProvider } from "@vis.gl/react-google-maps";
 import GoogleMap from "./GoogleMap";
+import "./css/LibrariesList.css";
 
 function LibrariesList() {
     const [libraries, setLibraries] = useState([]);

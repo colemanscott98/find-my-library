@@ -5,7 +5,7 @@ function Manage() {
         <>
             <header id="manage"/>
             <section>
-                <div class="line"></div>
+                <div className="line"></div>
                 <h2>Manage</h2>
                 <h2>Manage Books</h2>
                 <div className="mt-4 ml-2">

@@ -6,8 +6,8 @@ function Manage() {
             <header id="manage"/>
             <section>
                 <div className="line"></div>
-                <h2>Manage</h2>
-                <h2>Manage Books</h2>
+                <h1>Manage</h1>
+                <h2>Books</h2>
                 <div className="mt-4 ml-2">
                     <Link
                         type="button"
@@ -17,7 +17,7 @@ function Manage() {
                         View Books
                     </Link>
                 </div>
-                <h2>Manage Libraries</h2>
+                <h2>Libraries</h2>
                 <div className="mt-4 ml-2">
                     <Link
                         type="button"

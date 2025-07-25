@@ -84,6 +84,7 @@ function Register() {
                             name="password"
                             className="form-control"
                             placeholder="Enter Password"
+                            type="password"
                             onChange={handleChange}
                             required
                         >

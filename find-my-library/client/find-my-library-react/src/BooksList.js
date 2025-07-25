@@ -5,10 +5,14 @@ function BooksList() {
     const [books, setBooks] = useState([]);
     //const url = 'https://localhost:8080/api//account/admin/manage/books'
     const url = "http://localhost:8080/api/book";
+    const authorizationHeaders = 
+    {
+        Authorization: `Bearer ${localStorage.getItem("jwt_token")}`
+    };
 
     // useEffect to fetch data when components mount
     useEffect(() => {
-        fetch(url)
+        fetch(url, {headers: authorizationHeaders})
             .then((response) => {
                 if (response.status === 200) {
                     return response.json();
@@ -24,20 +28,21 @@ function BooksList() {
     }, [])
 
     // Handle Delete
-    const handleDeleteBook = (bookId) => {
+    const handleDeleteBook = (book) => {
         
         if (window.confirm (
-            `Delete book: ${books.title} ${books.publication_year} by ${books.author}`)) {
+            `Delete book: ${book.title} ${book.publicationYear} by ${book.author}`)) {
                 const init = {
-                    method: 'DELETE'
+                    method: 'DELETE',
+                    headers: authorizationHeaders
                 }
 
-            fetch(`${url}/${bookId}`, init) 
+            fetch(`${url}/${book.bookId}`, init) 
                 .then(response => {
                     if (response.status === 204) {
                         // Create a copy of the array
                         // Remove the book from our library
-                        const newBooks = books.filter(b => b.book_id !== bookId);
+                        const newBooks = books.filter(b => b.bookId !== book.bookId);
 
                         // Update the book state
                         setBooks(newBooks);
@@ -81,7 +86,7 @@ function BooksList() {
                 </table>
                 <tbody>
                     {books.map((book) => (
-                        <tr key={book.book_id}>
+                        <tr key={book.bookId}>
                             <td>{book.isbn}</td>
                             <td>{book.title}</td>
                             <td>{book.author}</td>
@@ -91,7 +96,7 @@ function BooksList() {
                             <td>
                                 <button
                                     className="btn btn-danger mr-4 ml-2"
-                                    onClick={() => handleDeleteBook(book.book_id)}
+                                    onClick={() => handleDeleteBook(book)}
                                 >
                                     Delete
                                 </button>

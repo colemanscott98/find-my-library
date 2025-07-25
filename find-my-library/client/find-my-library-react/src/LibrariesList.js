@@ -1,4 +1,4 @@
-import { use, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { APIProvider } from "@vis.gl/react-google-maps";
 import GoogleMap from "./GoogleMap";
@@ -9,6 +9,8 @@ function LibrariesList() {
     //const token = "eyJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJmaW5kLW15LWxpYnJhcnkiLCJzdWIiOiJ1c2VyQG1haWwuY29tIiwiYXV0aG9yaXRpZXMiOiJST0xFX1VTRVIiLCJleHAiOjE3NTMzOTk3MTh9.IBDTpvXMp1YS25bpY0z3nIdH6INm0YMfrrnjD3klRQ4"
     const token = localStorage.getItem("jwt_token");
     const navigate = useNavigate();
+    const roles = JSON.parse(localStorage.getItem('roles') || '[]');
+    const isAdmin = roles.includes('ROLE_ADMIN');
 
     // useEffect to fetch data when components mount
     useEffect(() => {
@@ -36,7 +38,10 @@ function LibrariesList() {
         if (window.confirm( 
             `Delete library?`)) {
             const init = {
-                method: 'DELETE'
+                method: 'DELETE',
+                headers: {
+                Authorization: `Bearer ${token}`
+                }
             }
 
             fetch(`${url}/${libraryId}`, init)
@@ -92,24 +97,25 @@ function LibrariesList() {
                     </thead>
                     <tbody>
                     {libraries.map((library) => (
-                        <tr key={library.library_id}>
+                        <tr key={library.libraryId}>
                             <td onClick={() => handleOnClick(library.libraryId)}>{library.name}</td>
                             <td>{library.address}</td>
                             <td>{library.latitude}</td>
                             <td>{library.longitude}</td>
                             <td>
-                                <Link
-                                    className="btn btn-warning mr-4"
-                                    to={`/libraries/edit/${library.library_id}`}
-                                >
-                                    Update
-                                </Link>
-                                <button
+                                {isAdmin && (
+                                    <Link
+                                        className="btn btn-warning mr-4"
+                                        to={`/account/admin/manage/libraries/edit/${library.libraryId}`}
+                                    >
+                                        Update
+                                    </Link>)}
+                                {isAdmin && (<button
                                     className="btn btn-danger mr-4 ml-2"
                                     onClick={() => handleDeleteLibrary(library.libraryId)}
                                 >
                                     Delete
-                                </button>
+                                </button>)}
                             </td>
                         </tr>
                     ))}

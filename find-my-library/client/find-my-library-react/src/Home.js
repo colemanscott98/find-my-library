@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 function Home() {
     return (
         <>
@@ -16,9 +18,13 @@ function Home() {
                     </p>
                     <div className="line"></div>
                 </section>
-                <footer>
-                    <div className="row">
-                        FIND MY LIBRARY Copyright @ 2025 - All rights reserved || Designed by Coleman, Jacob, Roy, and Tomas
+                <footer class="bg-body-tertiary text-center">
+                    <div class="container p-4"></div>
+                    <div class="text-center p-3">
+                        © 2025 Copyright - Books Incorporated 
+                        <nav>
+                            <Link className="aboutFooter" to={'/about-us'}>About Us</Link>
+                        </nav>
                     </div>
                 </footer>
             </div>

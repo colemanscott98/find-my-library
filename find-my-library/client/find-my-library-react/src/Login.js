@@ -1,6 +1,6 @@
 import { useState } from "react";
 import axios from "axios";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 const LOGIN_INFORMATION_DEFAULT = {
     username: "",
@@ -40,6 +40,9 @@ function Login() {
             localStorage.setItem("roles", JSON.stringify(roles));
             localStorage.setItem("appUserId", userId)
 
+            // Dispatch custom event to notify Navbar of login
+            window.dispatchEvent(new Event("storageChange"));
+            
             if (roles.includes("ROLE_ADMIN")) {
                 navigate("/account/admin");
             } else if (roles.includes("ROLE_USER")) {
@@ -58,6 +61,14 @@ function Login() {
             <section>
                 <div className="line"></div>
                 <h2>Sign In</h2>
+                {errors.length > 0 &&
+                <div id = "errors" className="alert alert-danger">
+                    <h3>Errors: </h3>
+                    <ul>
+                        {errors.map((error)=>(<li key = {error}>{error}</li>))}
+                    </ul>
+                </div>
+                }
                 <form onSubmit={authenticateLoginInformation}>
                     <div className="container">
                         <label htmlFor="username">Username</label>
@@ -86,7 +97,10 @@ function Login() {
                         >
                             Submit
                         </button>
-
+                        <hr/>
+                        <Link to="/register" className="btn btn-success">
+                            Register a new User
+                        </Link>
                     </div>
                 </form>
             </section>

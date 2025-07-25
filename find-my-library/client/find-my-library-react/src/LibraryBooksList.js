@@ -125,12 +125,14 @@ function LibraryBooksList() {
             <section>
                 <div className="line"></div>
                 <h2 className="mb-4">Books</h2>
+                {localStorage.getItem("roles") && localStorage.getItem("roles").includes("ROLE_ADMIN") &&
                 <Link 
                     className="btn btn-success mb-4 ml-2"
                     to={'/account/admin/manage/books/add'}
                 >
                     Add a Book
                 </Link>
+                }
                 <table className="table table-striped table-dark">
                     <thead className="thead-dark">
                         <tr>

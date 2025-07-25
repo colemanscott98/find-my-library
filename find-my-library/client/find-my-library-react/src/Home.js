@@ -18,9 +18,9 @@ function Home() {
                     </p>
                     <div className="line"></div>
                 </section>
-                <footer class="bg-body-tertiary text-center">
-                    <div class="container p-4"></div>
-                    <div class="text-center p-3">
+                <footer className="bg-body-tertiary text-center">
+                    <div className="container p-4"></div>
+                    <div className="text-center p-3">
                         © 2025 Copyright - Books Incorporated 
                         <nav>
                             <Link className="aboutFooter" to={'/about-us'}>About Us</Link>

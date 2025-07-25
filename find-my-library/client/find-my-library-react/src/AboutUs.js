@@ -3,7 +3,7 @@ function AboutUs() {
         <>
             <header id="aboutUs"/>
             <section>
-                <div class="line"></div>
+                <div className="line"></div>
                 <h2>AboutUs</h2>
                 <p>
                     Find My Library is a web application mad to give users the ability to find nearbye outdoor libraries. We aim to improve the experience of 

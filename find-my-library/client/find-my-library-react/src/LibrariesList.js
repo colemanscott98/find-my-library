@@ -71,7 +71,7 @@ function LibrariesList() {
                 <APIProvider apiKey={process.env.REACT_APP_GOOGLE_MAPS_API_KEY}>
                     <GoogleMap libraries={libraries}/>
                 </APIProvider>
-                <div class="line"></div>
+                <div className="line"></div>
                 <h2 className="mb-4">Libraries</h2>
                 <Link
                     className="btn btn-success mb-4 ml-2"

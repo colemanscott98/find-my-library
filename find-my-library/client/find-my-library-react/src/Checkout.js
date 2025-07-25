@@ -42,7 +42,6 @@ function Checkout() {
                 return;
             }
             const book = books.find((b) => b.bookId === bookId);
-            console.log(book);
             if (!book || !book.libraryBooks || book.libraryBooks.length === 0) {
                 setError('No library book available for checkout.');
                 return;

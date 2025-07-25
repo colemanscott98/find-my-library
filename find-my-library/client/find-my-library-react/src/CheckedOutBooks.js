@@ -155,7 +155,7 @@ function CheckedOutBooks() {
     return (
         <>
             <section>
-                <div class="line"></div>
+                <div className="line"></div>
                 <h2>Checked Out Books</h2>
                 <button
                     className="btn btn-success mb-4 ml-2"

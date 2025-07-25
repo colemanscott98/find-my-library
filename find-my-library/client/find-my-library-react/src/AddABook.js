@@ -74,7 +74,7 @@ function AddBook() {
         <>
             <header id="addBook"/>
             <section className="container">
-                <div class="line"></div>
+                <div className="line"></div>
                 <h2 className="mb-4">
                     Add a Book
                 </h2>

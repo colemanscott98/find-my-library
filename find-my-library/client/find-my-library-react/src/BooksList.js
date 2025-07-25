@@ -57,7 +57,7 @@ function BooksList() {
     return (
         <>
             <section>
-                <div class="line"></div>
+                <div className="line"></div>
                 <h2 className="mb-4">Books</h2>
                 <Link 
                     className="btn btn-success mb-4 ml-2"

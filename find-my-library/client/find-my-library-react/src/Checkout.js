@@ -1,10 +1,13 @@
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 import {jwtDecode} from 'jwt-decode';
+import { Link, useNavigate } from 'react-router-dom';
 
 function Checkout() {
     const [books, setBooks] = useState([]);
     const [error, setError] = useState(null);
+    const navigate = useNavigate();
+    const roles = JSON.parse(localStorage.getItem("roles") || "[]");
 
     useEffect(() => {
         const fetchBooks = async () => {
@@ -92,6 +95,20 @@ function Checkout() {
     return (
         <div>
             <h2>Available Books</h2>
+            <button
+                    className="btn btn-success mb-4 ml-2"
+                    onClick={() => {
+                        if (roles.includes("ROLE_ADMIN")) {
+                            navigate("/account/admin");
+                        } else if (roles.includes("ROLE_USER")) {
+                            navigate("/account/user");
+                        } else {
+                            navigate("/login");
+                        }
+                    }}
+                >
+                    Return
+                </button>
             {books.length === 0 ? (
                 <p>No books available.</p>
             ) : (
@@ -121,6 +138,14 @@ function Checkout() {
                     </tbody>
                 </table>
             )}
+            <div class="footer2">
+                <div className="text-center p-3">
+                    © 2025 Copyright - Books Incorporated
+                    <nav>
+                        <Link className="aboutFooter" to={'/about-us'}>About Us</Link>
+                    </nav>
+                </div>
+            </div>
         </div>
     );
 }

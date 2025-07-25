@@ -51,6 +51,14 @@ function UserAccount() {
                     </button>
                 </div>
             </section>
+            <div class="footer2">
+                <div className="text-center p-3">
+                    © 2025 Copyright - Books Incorporated
+                    <nav>
+                        <Link className="aboutFooter" to={'/about-us'}>About Us</Link>
+                    </nav>
+                </div>
+            </div>
         </>
     )
 }

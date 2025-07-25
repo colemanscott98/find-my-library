@@ -1,5 +1,6 @@
 import { useState, useEffect} from 'react';
 import axios from 'axios';
+import { Link } from 'react-router-dom';
 
 const BookSearch = () => {
     const [query, setQuery] = useState('');
@@ -235,6 +236,14 @@ const BookSearch = () => {
                     </tbody>
                 </table>
             )}
+            <div class="footer2">
+                <div className="text-center p-3">
+                    © 2025 Copyright - Books Incorporated
+                    <nav>
+                        <Link className="aboutFooter" to={'/about-us'}>About Us</Link>
+                    </nav>
+                </div>
+            </div>
         </div>
     );
 };

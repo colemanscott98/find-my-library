@@ -60,7 +60,6 @@ function Login() {
             <header id="login"/>
             <section>
                 <div className="line"></div>
-                <h2>Sign In</h2>
                 {errors.length > 0 &&
                 <div id = "errors" className="alert alert-danger">
                     <h3>Errors: </h3>
@@ -70,8 +69,11 @@ function Login() {
                 </div>
                 }
                 <form onSubmit={authenticateLoginInformation}>
+
                     <div className="container">
-                        <label htmlFor="username">Username</label>
+                        <h2>Sign In</h2>
+                        <hr/>
+                        <h4>Username</h4>
                         <input 
                             id="username"
                             name="username"
@@ -81,7 +83,8 @@ function Login() {
                             required
                         >
                         </input>
-                        <label htmlFor="password">Password</label>
+                        <div>&nbsp;</div>
+                        <h4>Password</h4>
                         <input
                             id="password"
                             name="password"
@@ -104,6 +107,14 @@ function Login() {
                     </div>
                 </form>
             </section>
+            <div class="footer2">
+                <div className="text-center p-3">
+                    © 2025 Copyright - Books Incorporated
+                    <nav>
+                        <Link className="aboutFooter" to={'/about-us'}>About Us</Link>
+                    </nav>
+                </div>
+            </div>
         </>
     )
 }

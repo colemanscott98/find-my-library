@@ -88,13 +88,19 @@ function DonateBook() {
             .then((response) => {
                 //if book already exists, just donate another copy
                 if(response.status === 200){
-                    handleDonation(book);
+                    return response.json();
                 }
                 else if(response.status === 404){
                     addBook(book);
+                    return null;
                 }
                 else{
                     return Promise.reject(`Unexpected Status Code of ${response.status}`);
+                }
+            })
+            .then((data)=>{
+                if(data){
+                    addLibraryBook(data)
                 }
             })
         }

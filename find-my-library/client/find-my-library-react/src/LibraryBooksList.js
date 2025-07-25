@@ -33,9 +33,11 @@ function LibraryBooksList() {
                         return Promise.reject(`Unexpected Status Code: ${response.status}`);
                     }
                 })
-                .then(data => 
+                .then(data => {
+                    console.log(data);
                     // Set form state with the existing state data
                     setLibraryBooks(data)
+                    }
                 )
                 .catch(console.log)
             }
@@ -147,7 +149,8 @@ function LibraryBooksList() {
                     </thead>
                     <tbody>
                     {books.map((book) => (
-                        <tr key={book.bookId}>
+                        //UUID is to ensure each book has a unique key; it's not actually used outside of this
+                        <tr key={crypto.randomUUID()}>
                             <td>{book.isbn}</td>
                             <td>{book.title}</td>
                             <td>{book.author}</td>

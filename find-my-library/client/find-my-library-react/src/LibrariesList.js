@@ -36,7 +36,10 @@ function LibrariesList() {
         if (window.confirm( 
             `Delete library?`)) {
             const init = {
-                method: 'DELETE'
+                method: 'DELETE',
+                headers: {
+                Authorization: `Bearer ${token}`
+                }
             }
 
             fetch(`${url}/${libraryId}`, init)

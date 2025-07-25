@@ -102,23 +102,21 @@ function LibraryForm() {
                 }
             })
             .then(data => {
-                if (data) { // Successfully updated a library
-                    // Navigate back to our libraries list
-                } else { // Did not update a library
+                if (data) { 
+                    // Did not update a library
                     // Validation Errors
                     setErrors(data);
+                } else { 
+                    // Successfully updated a library
+                    // Navigate back to our libraries list
+                    navigate('/find-a-library');
                 }
-                navigate('/find-a-library');
-
             })
             .catch(console.log);
 
     }
 
     const addLibrary = () => {
-        // Assign the ID from the URL parameter
-        library.library_id = id;
-
         const init = {
             method: 'POST',
             headers: {
@@ -130,13 +128,10 @@ function LibraryForm() {
 
         fetch(`${url}`, init)
             .then(response => {
-                if (response.status === 201) {
-                    // 204 - No Content (Success)
-                    // The API doesn't automatically return the updated object
-                    // So we need to return ourselves
-                    return null;
-                } else if (response.status === 400) {
+                if (response.status === 201 || response.status === 400) {
+                    // 201 - Created
                     // 400 - Validation Error
+                    //In either case we need the data
                     return response.json();
                 } else {
                     // Unexpected Error
@@ -146,11 +141,11 @@ function LibraryForm() {
             .then(data => {
                 if (data.libraryId) { // Successfully updated a library
                     // Navigate back to our libraries list
+                    navigate('/find-a-library');
                 } else { // Did not update a library
                     // Validation Errors
                     setErrors(data);
                 }
-                navigate('/find-a-library');
 
             })
             .catch(console.log);
@@ -168,7 +163,7 @@ function LibraryForm() {
                 </h2>
                     {errors.length > 0 && (
                         <div className="alert alert-danger">
-                            <p>The following errors where found:</p>
+                            <p>The following errors were found:</p>
                             <ul>
                                 {errors.map((error) => (
                                     <li key={error}>{error}</li>

@@ -39,6 +39,9 @@ function Login() {
             localStorage.setItem("jwt_token", jwt_token);
             localStorage.setItem("roles", JSON.stringify(roles));
             localStorage.setItem("appUserId", userId)
+
+            // Dispatch custom event to notify Navbar of login
+            window.dispatchEvent(new Event("storageChange"));
             
             if (roles.includes("ROLE_ADMIN")) {
                 navigate("/account/admin");

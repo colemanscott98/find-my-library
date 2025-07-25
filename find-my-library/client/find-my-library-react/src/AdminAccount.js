@@ -5,17 +5,19 @@ function AdminAccount() {
 
     const signOut = () => {
         if (window.confirm(
-            'Are you sure you want to sign out?')){
-                // Remove token and roles from localStorage
-                localStorage.removeItem("jwt_token");
-                localStorage.removeItem("roles");
-                navigate("/");
-            }
+            'Are you sure you want to sign out?')) {
+            // Remove token and roles from localStorage
+            localStorage.removeItem("jwt_token");
+            localStorage.removeItem("roles");
+            // Dispatch custom event to notify Navbar of login
+            window.dispatchEvent(new Event("storageChange"));
+            navigate("/");
+        }
     }
 
     return (
         <>
-            <header id="admin"/>
+            <header id="admin" />
             <section>
                 <div className="line"></div>
                 <h2>Donation Total</h2>

@@ -28,21 +28,21 @@ function BooksList() {
     }, [])
 
     // Handle Delete
-    const handleDeleteBook = (bookId) => {
+    const handleDeleteBook = (book) => {
         
         if (window.confirm (
-            `Delete book: ${books.title} ${books.publication_year} by ${books.author}`)) {
+            `Delete book: ${book.title} ${book.publicationYear} by ${book.author}`)) {
                 const init = {
                     method: 'DELETE',
                     headers: authorizationHeaders
                 }
 
-            fetch(`${url}/${bookId}`, init) 
+            fetch(`${url}/${book.bookId}`, init) 
                 .then(response => {
                     if (response.status === 204) {
                         // Create a copy of the array
                         // Remove the book from our library
-                        const newBooks = books.filter(b => b.book_id !== bookId);
+                        const newBooks = books.filter(b => b.bookId !== book.bookId);
 
                         // Update the book state
                         setBooks(newBooks);
@@ -96,7 +96,7 @@ function BooksList() {
                             <td>
                                 <button
                                     className="btn btn-danger mr-4 ml-2"
-                                    onClick={() => handleDeleteBook(book.book_id)}
+                                    onClick={() => handleDeleteBook(book)}
                                 >
                                     Delete
                                 </button>
